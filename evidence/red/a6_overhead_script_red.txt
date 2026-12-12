@@ -1,0 +1,4 @@
+FAIL: test_an_errored_trial_carries_the_supervisor_and_robot_logs (test_overhead_script.TrialErrorEvidenceTests.test_an_errored_trial_carrie
+AssertionError: 'sup.log:' not found in 'TRIAL_ERROR variant=off index=7 status=1 FIXTURE_ERROR not_running_at_fault '
+Ran 2 tests in 6.071s
+FAILED (failures=1)

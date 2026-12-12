@@ -75,7 +75,9 @@ run_one() {
     if [ "$status" = 0 ]; then
         echo "TRIAL variant=$v index=$i $(sed -n 's/^TRIALDATA //p' fault.log)"
     else
-        echo "TRIAL_ERROR variant=$v index=$i status=$status $(tr '\n' ' ' < fault.log)"
+        echo "TRIAL_ERROR variant=$v index=$i status=$status $(tr '\n' ' ' < fault.log)" \
+            "sup.log: $(tr '\n' ' ' < sup.log) robot.log: $(tr '\n' ' ' < robot.log)" \
+            "cmds.log: $(tr '\n' ' ' < cmds.log) drain.log: $(if [ -f drain.log ]; then tr '\n' ' ' < drain.log; fi)"
     fi
     sleep 1
     for p in $cmds $robot $drain $sup; do kill -CONT "$p" 2>/dev/null || :; kill -KILL "$p" 2>/dev/null || :; done
