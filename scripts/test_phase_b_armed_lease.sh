@@ -12,6 +12,26 @@ qrun "mkdir '$guest'"
 for binary in safety_supervisor robot_sim armed_lease; do
     source="target/$binary.c"
     [[ $binary != armed_lease ]] || source=target/tests/armed_lease.c
+    if [[ $binary == safety_supervisor && -n ${LEASE_MUTATION:-} ]]; then
+        python3 - "$source" "$out/supervisor-mutant.c" "$LEASE_MUTATION" <<'PY'
+from pathlib import Path
+import sys
+source, output, mode = sys.argv[1:]
+changes = {
+    "unauthorized-reset": ("frame->command_ns != state->capability",
+                           "(frame->command_ns != state->capability && frame->kind != SUPERVISION_RESET)"),
+    "early-rearm": ("now - state->baseline_ns >= HEALTHY_BASELINE_NS",
+                    "now - state->baseline_ns >= 20000000"),
+}
+old, new = changes[mode]
+text = Path(source).read_text()
+if text.count(old) != 1:
+    raise ValueError("Mutation anchor must occur exactly once")
+Path(output).write_text(text.replace(old, new))
+PY
+        printf '%s\n' "$LEASE_MUTATION" > "$out/mutation.txt"
+        source="$out/supervisor-mutant.c"
+    fi
     qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror -O2 -Itarget -o "$out/$binary" "$source"
     qpush "$out/$binary" "$guest/$binary"
     qpull "$guest/$binary" "$out/$binary.deployed"
@@ -55,29 +75,7 @@ commands=$!
 EOF
     printf 'fixture_exit=%s\n' "$rc" >> "$out/$mode.log"
     cat "$out/$mode.log"
+    [[ -z ${LEASE_MUTATION:-} ]] || break
     [[ ${TEST_RED:-0} != 1 ]] || break
 done
-PYTHONPATH=host PYTHONDONTWRITEBYTECODE=1 python3 - "$out" <<'PY' | tee "$out/verdicts.jsonl"
-import json,re,sys
-from pathlib import Path
-from limits import LIMITS_SHA256,R1_MS
-root = Path(sys.argv[1])
-fail = False
-for name in ("kill","disconnect","expire"):
-    path = root/f"{name}.log"
-    if not path.exists():
-        continue
-    text = path.read_text()
-    fault = re.search(r"lease_fault=\w+ fault_before_ns=(\d+) fault_after_ns=(\d+) observed_ns=(\d+) cause=(\d+) owner=(\d+) disconnected_live=(\d+)",text)
-    reset = re.search(r"reset=PASS baseline_after_resume_ns=(\d+) unarmed_after_reset=PASS",text)
-    limit = round(R1_MS*1e6)
-    duration = (int(fault[3])-int(fault[1])) if fault else None
-    passed = bool(fault and reset and "unarmed_baseline=PASS" in text
-                  and "cleanup_and_untrusted_reset=PASS" in text and "fixture_exit=0" in text
-                  and fault[4]=="4" and fault[6]=="1" and 0<=duration<=limit
-                  and int(reset[1])>=2_000_000_000)
-    print(json.dumps(dict(mode=name, verdict="PASS" if passed else "FAIL",
-                          upper_ns=duration, limits_sha256=LIMITS_SHA256)))
-    fail |= not passed
-raise SystemExit(int(fail))
-PY
+PYTHONPATH=host PYTHONDONTWRITEBYTECODE=1 python3 host/lease_verifier.py "$out" | tee "$out/verdicts.jsonl"

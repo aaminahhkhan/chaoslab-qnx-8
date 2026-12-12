@@ -14,6 +14,7 @@ from collections import Counter
 from pathlib import Path
 
 import chaoslab
+from guest_storage import archive_trials, check_space
 
 LOADS = {"none": (0, 0), "p10": (10, 1), "p49": (49, 1), "p49x2": (49, 2)}
 from limits import LIMITS_SHA256, R2_NS as R2_LIMIT_NS, R3_MS
@@ -196,13 +197,17 @@ def run_trial(build, fault, load, jitter, directory, guest, helpers, candidate=F
                            stdout=stream, timeout=40, check=True)
         if not archived_trace.stat().st_size:
             raise ValueError("Archived scheduler trace is empty")
-        try:
-            cleanup = chaoslab.remote(f"rm -f {remote_trace}", capture=True, timeout=10)
-            cleanup.check_returncode()
-        except (OSError, subprocess.SubprocessError) as exc:
-            with (directory / "terminal.log").open("a") as log:
-                print(f"Guest trace cleanup failed after archival: {exc}", file=log)
-    return evaluate(trace.stdout, terminal, copies)
+    try:
+        outcome = evaluate(trace.stdout, terminal, copies)
+    except ValueError as exc:
+        outcome = {"R1": "ERROR", "R2": "ERROR" if load != "none" else "N/A", "error": str(exc)}
+    try:
+        archive_trials([guest], directory / "guest.tar")
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        with (directory / "terminal.log").open("a") as log:
+            print(f"Guest scratch archival or cleanup failed: {exc}", file=log)
+        outcome["error"] = "; ".join(filter(None, (outcome.get("error"), f"Guest cleanup: {exc}")))
+    return outcome
 
 
 def main():
@@ -240,6 +245,13 @@ def main():
     target = chaoslab.remote("set -e; uname -a; pidin info; df -k /tmp", capture=True)
     target.check_returncode()
     (args.out / "environment.txt").write_text(platform.platform() + "\n" + target.stdout)
+    try:
+        check_space(target.stdout)
+    except ValueError as exc:
+        diagnostic = {"status": "INCONCLUSIVE", "reason": str(exc), "limits_sha256": LIMITS_SHA256}
+        (args.out / "preflight.json").write_text(json.dumps(diagnostic) + "\n")
+        print(json.dumps(diagnostic))
+        return 2
     record_environment(args.out / "environment.json")
     (args.out / "campaign.json").write_text(json.dumps(
         {"seed": args.seed, "build": args.build, "requested_trials": args.n,

@@ -1,0 +1,56 @@
+{
+  "profile": "Prospective fixed-build holdout; not held out for previously completed work",
+  "selection": "One fresh jitter per fault/load cell, excluding prior D7 combinations",
+  "limits_sha256": "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec",
+  "attempts_per_case": 1,
+  "cases": [
+    {
+      "build": "motor_fixed",
+      "fault": "kill",
+      "load": "none",
+      "jitter_us": 7767
+    },
+    {
+      "build": "motor_fixed",
+      "fault": "kill",
+      "load": "p10",
+      "jitter_us": 2045
+    },
+    {
+      "build": "motor_fixed",
+      "fault": "kill",
+      "load": "p49",
+      "jitter_us": 2953
+    },
+    {
+      "build": "motor_fixed",
+      "fault": "kill",
+      "load": "p49x2",
+      "jitter_us": 7476
+    },
+    {
+      "build": "motor_fixed",
+      "fault": "freeze",
+      "load": "none",
+      "jitter_us": 2834
+    },
+    {
+      "build": "motor_fixed",
+      "fault": "freeze",
+      "load": "p10",
+      "jitter_us": 8630
+    },
+    {
+      "build": "motor_fixed",
+      "fault": "freeze",
+      "load": "p49",
+      "jitter_us": 2115
+    },
+    {
+      "build": "motor_fixed",
+      "fault": "freeze",
+      "load": "p49x2",
+      "jitter_us": 1912
+    }
+  ]
+}

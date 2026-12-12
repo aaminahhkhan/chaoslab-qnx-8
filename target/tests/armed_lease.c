@@ -149,7 +149,11 @@ int main(int argc, char **argv)
     int denied = supervision_control(untrusted, SUPERVISION_RESET, token ^ 1);
     const int denial = errno;
     ConnectDetach(untrusted);
-    if (denied != -1 || denial != EPERM || !remains(device, &timer, SAFE_ESTOP, 100000000))
+    if (denied != -1) {
+        puts("assertion_failed=unauthorized_reset_accepted");
+        return 1;
+    }
+    if (denial != EPERM || !remains(device, &timer, SAFE_ESTOP, 100000000))
         return 1;
     puts("cleanup_and_untrusted_reset=PASS");
 
@@ -160,7 +164,12 @@ int main(int argc, char **argv)
     }
     puts("explicit_reset_accepted=YES");
     ConnectDetach(control);
-    if (!remains(device, &timer, ACTUATOR_STOPPED, 250000000) || kill(command_source, SIGSTOP) == -1)
+    if (!remains(device, &timer, ACTUATOR_STOPPED, 250000000)) {
+        if (atomic_load_explicit(&device->mode, memory_order_acquire) == ACTUATOR_RUNNING)
+            puts("assertion_failed=early_rearm");
+        return 1;
+    }
+    if (kill(command_source, SIGSTOP) == -1)
         return 1;
     const bool interrupted = remains(device, &timer, ACTUATOR_STOPPED, 100000000);
     const uint64_t resumed = now_ns();

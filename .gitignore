@@ -1,0 +1,8 @@
+# Local campaign captures and guest archives. Explicitly retain reviewed summaries.
+/results/runs/*
+!/results/runs/phase_a_kvm_provenance/
+/results/runs/phase_a_kvm_provenance/*
+!/results/runs/phase_a_kvm_provenance/phase-b/
+/results/runs/phase_a_kvm_provenance/phase-b/*
+!/results/runs/phase_a_kvm_provenance/phase-b/phase-b-exit-review.md
+!/results/runs/phase_a_kvm_provenance/phase-b/target-and-clock-evidence.json
