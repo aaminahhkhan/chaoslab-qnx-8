@@ -4,6 +4,19 @@
 #include <sys/mman.h>
 #include <unistd.h>
 #include "supervision_control.h"
+#ifndef CHAOSLAB_NO_RECORDER
+#include "flight_recorder.h"
+#define RECORDER 1
+#else
+#define RECORDER 0
+#endif
+
+#if RECORDER
+#define FR_NOTE(state, type, peer, a, b) \
+    do { if ((state)->ring) fr_record((state)->ring, (type), (peer), (a), (b)); } while (0)
+#else
+#define FR_NOTE(state, type, peer, a, b) ((void)0)
+#endif
 
 typedef struct {
     simulated_actuator_t *actuator;
@@ -17,6 +30,10 @@ typedef struct {
     uint64_t last_control_ns;
     pid_t injector_pid;
     int injector_scoid;
+#if RECORDER
+    fr_ring_t *ring;
+#endif
+    uint64_t last_tick_ns;
 } supervisor_t;
 
 static void latch(supervisor_t *state, enum stop_cause cause)
@@ -24,8 +41,13 @@ static void latch(supervisor_t *state, enum stop_cause cause)
     if (atomic_load_explicit(&state->actuator->mode, memory_order_relaxed) == SAFE_ESTOP)
         return;
     const unsigned count = atomic_load_explicit(&state->actuator->stop_count, memory_order_relaxed);
+    const clock_stamp_t decision = sample_clocks();
+#if RECORDER
+    if (state->ring)
+        fr_trigger_at(state->ring, FR_STOP, 0, cause, decision.after, decision.before, decision.cycles);
+#endif
     if (count < ACTUATOR_MAX_STOPS) {
-        state->actuator->stops[count] = (actuator_stop_t){cause, sample_clocks()};
+        state->actuator->stops[count] = (actuator_stop_t){cause, decision};
         atomic_store_explicit(&state->actuator->stop_count, count + 1, memory_order_release);
     }
     atomic_store_explicit(&state->actuator->mode, SAFE_ESTOP, memory_order_release);
@@ -58,9 +80,17 @@ static void receive_heartbeat(supervisor_t *state, const supervision_frame_t *fr
         (state->robot_pid && (info->pid != state->robot_pid ||
                              frame->sequence <= state->sequence ||
                              frame->sent_ns <= state->heartbeat_ns))) {
+#if RECORDER
+        if (state->ring)
+            fr_record(state->ring, FR_REJECT, info->pid, frame->kind, EINVAL);
+#endif
         MsgError(rcvid, EINVAL);
         return;
     }
+#if RECORDER
+    if (state->ring)
+        fr_record(state->ring, FR_HEARTBEAT, info->pid, frame->sequence, now - frame->sent_ns);
+#endif
     state->robot_pid = info->pid;
     state->sequence = frame->sequence;
     state->heartbeat_ns = frame->sent_ns;
@@ -89,11 +119,13 @@ static void receive_control(supervisor_t *state, const supervision_frame_t *fram
                             const struct _msg_info *info, int rcvid, uint64_t now)
 {
     if (!state->capability || frame->command_ns != state->capability) {
+        FR_NOTE(state, FR_REJECT, info->pid, frame->kind, EPERM);
         MsgError(rcvid, EPERM);
         return;
     }
     if (!supervision_fresh(now, frame->sent_ns, INJECTOR_LEASE_NS) ||
         frame->sent_ns <= state->last_control_ns) {
+        FR_NOTE(state, FR_REJECT, info->pid, frame->kind, EINVAL);
         MsgError(rcvid, EINVAL);
         return;
     }
@@ -124,14 +156,20 @@ static void receive_control(supervisor_t *state, const supervision_frame_t *fram
         clear_lease(state);
         state->baseline_ns = 0;
         atomic_store_explicit(&state->actuator->mode, ACTUATOR_STOPPED, memory_order_release);
+#if RECORDER
+        if (state->ring && fr_rearm(state->ring) != 0)
+            FR_NOTE(state, FR_REJECT, info->pid, SUPERVISION_RESET, EBUSY);
+#endif
         break;
     default:
         goto rejected;
     }
     state->last_control_ns = frame->sent_ns;
+    FR_NOTE(state, FR_CONTROL, info->pid, frame->kind, 0);
     MsgReply(rcvid, 0, NULL, 0);
     return;
 rejected:
+    FR_NOTE(state, FR_REJECT, info->pid, frame->kind, EBUSY);
     MsgError(rcvid, EBUSY);
 }
 
@@ -165,6 +203,23 @@ int main(int argc, char **argv)
     actuator->owner_pid = getpid();
     actuator->cycles_per_sec = cycle_frequency();
     supervisor_t state = { .actuator = actuator, .capability = capability, .injector_scoid = -1 };
+#if RECORDER
+    char ring_name[NAME_MAX];
+    if (snprintf(ring_name, sizeof ring_name, "%s-fr", argv[1]) >= (int)sizeof ring_name)
+        return 1;
+    const int ring_fd = shm_open(ring_name, O_CREAT | O_EXCL | O_RDWR, 0644);
+    if (ring_fd == -1 || ftruncate(ring_fd, (off_t)fr_ring_bytes(FR_CAPACITY)) == -1) {
+        shm_unlink(argv[1]);
+        return 1;
+    }
+    state.ring = mmap(NULL, fr_ring_bytes(FR_CAPACITY), PROT_READ | PROT_WRITE, MAP_SHARED, ring_fd, 0);
+    close(ring_fd);
+    if (state.ring == MAP_FAILED) {
+        shm_unlink(argv[1]);
+        return 1;
+    }
+    fr_init(state.ring, FR_CAPACITY, actuator->cycles_per_sec);
+#endif
     const int channel = ChannelCreate(_NTO_CHF_FIXED_PRIORITY | _NTO_CHF_DISCONNECT);
     if (channel == -1 || !atomic_is_lock_free(&actuator->mode) || !actuator->cycles_per_sec ||
         supervision_periodic_timer(channel, SUPERVISOR_PRIORITY, SUPERVISOR_PERIOD_NS) == -1) {
@@ -190,6 +245,10 @@ int main(int argc, char **argv)
             break;
         }
         if (rcvid == 0) {
+            if (input.pulse.code == SUPERVISION_TICK) {
+                FR_NOTE(&state, FR_TICK, 0, state.last_tick_ns ? now - state.last_tick_ns : 0, 0);
+                state.last_tick_ns = now;
+            }
             if (input.pulse.code == _PULSE_CODE_DISCONNECT) {
                 if (state.injector_pid && state.injector_scoid == input.pulse.scoid)
                     latch(&state, CAUSE_INJECTOR_LOSS);
