@@ -16,6 +16,22 @@ fixture_exit=0
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_invalid_baseline_value_is_not_pass(self):
+        text = fixture("kill").replace("unarmed_baseline=PASS", "unarmed_baseline=PASS_INVALID")
+        self.assertEqual(verify({"kill": text})[0]["verdict"], "INCONCLUSIVE")
+
+    def test_quoted_reset_with_explicit_denial_is_not_pass(self):
+        text = fixture("kill").replace("explicit_reset_accepted=YES",
+            'diagnostic="explicit_reset_accepted=YES"\nexplicit_reset_accepted=NO')
+        self.assertEqual(verify({"kill": text})[0]["verdict"], "INCONCLUSIVE")
+
+    def test_extra_duplicate_conflict_or_diagnostic_rejects_complete_ledger(self):
+        for extra in ("explicit_reset_accepted=NO", "fixture_exit=error",
+                      "unarmed_baseline=PASS", "diagnostic=unexpected"):
+            with self.subTest(extra=extra):
+                self.assertEqual(verify({"kill": fixture("kill") + extra + "\n"})[0]["verdict"],
+                                 "INCONCLUSIVE")
+
     def test_empty_reports_all_three_modes_inconclusive(self):
         self.assertEqual([r["verdict"] for r in verify({})], ["INCONCLUSIVE"] * 3)
 
