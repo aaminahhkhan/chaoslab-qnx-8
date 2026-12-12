@@ -380,6 +380,7 @@ int main(int argc, char **argv)
 
     int running = 1;
     int failed = 0;
+    uint64_t main_deadline = 0;
 
     atomic_store(&g_tick_running, 1);
 
@@ -413,9 +414,23 @@ int main(int argc, char **argv)
 
     while (running) {
 
+        /*
+         * MsgReceive leaves the thread at the last sender's priority, including nav's.
+         * Timeout wakes must run at the motor's own priority, so restore it every pass.
+         */
+        if (pthread_setschedprio(pthread_self(), MOTOR_PRIO) != 0) {
+            perror("motor: restore main priority");
+            failed = 1;
+            break;
+        }
+
         uint64_t wait = STALE_NS;
         pthread_mutex_lock(&g_state_mutex);
         uint64_t now = now_ns();
+
+        /* Reaching the loop top after the previous pass's deadline is main-loop lateness (R2). */
+        if (main_deadline && now > main_deadline)
+            log_ev(now, EV_MAIN_LATE, 0, now - main_deadline);
         enforce_stale_locked(now);
 
         if (g_state == MOTOR_RUNNING) {
@@ -428,7 +443,7 @@ int main(int argc, char **argv)
             wait = 1000;
 
         /* Absolute receive deadline: a timeout wake later than this measures main-loop starvation. */
-        const uint64_t main_deadline = now_ns() + wait;
+        main_deadline = now_ns() + wait;
 
         if (TimerTimeout(
             CLOCK_MONOTONIC,
@@ -449,13 +464,7 @@ int main(int argc, char **argv)
         );
 
         if (rcvid == -1) {
-            if (errno == ETIMEDOUT) {
-                /* b = main-loop wake lateness in nanoseconds, scored by R2. */
-                const uint64_t woke = now_ns();
-                log_ev(woke, EV_MAIN_LATE, 0, woke > main_deadline ? woke - main_deadline : 0);
-                continue;
-            }
-            if (errno == EINTR)
+            if (errno == ETIMEDOUT || errno == EINTR)
                 continue;
 
             perror("motor: MsgReceive");

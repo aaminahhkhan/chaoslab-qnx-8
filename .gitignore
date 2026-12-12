@@ -6,3 +6,22 @@
 /results/runs/phase_a_kvm_provenance/phase-b/*
 !/results/runs/phase_a_kvm_provenance/phase-b/phase-b-exit-review.md
 !/results/runs/phase_a_kvm_provenance/phase-b/target-and-clock-evidence.json
+
+# Machine-local builds, handoffs, backup snapshots, and Windows download metadata.
+/build/
+/backups/
+/hanoffs/
+/results_backup_*/
+__pycache__/
+.pytest_cache/
+*.backup
+*Zone.Identifier
+
+# Output paths from the original single-build runner.
+/results/logs/
+/results/motor_buggy_j0.csv
+/results/motor_fixed_j0.csv
+/results/results_motor_buggy.csv
+/results/results_motor_fixed.csv
+/results/counterexample_motor_buggy.json
+/results/stop_latency.png

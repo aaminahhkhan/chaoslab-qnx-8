@@ -1,6 +1,6 @@
 # Phase C requalification
 
-**Closed on the dedicated QNX KVM profile.** Raw evidence remains local in
+**Historical campaign on the dedicated QNX KVM profile.** The subsequent integrity audit withheld closure. Its two open mutation scopes and the missing STOP-side cycle timestamps are evaluated in the [supervised successor review](phase-c-supervised-review.md). Raw evidence from this earlier campaign remains local in
 `results/runs/phase_c_d7_repaired_qG1D4Q`. The original storage-limited campaign
 and Phase B audit findings remain separate historical evidence.
 
