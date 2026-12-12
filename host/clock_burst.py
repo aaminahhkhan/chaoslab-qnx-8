@@ -1,6 +1,7 @@
 """Bound QNX ClockCycles and monotonic time against the WSL monotonic clock."""
 
 import argparse
+from bisect import bisect_left, bisect_right
 import csv
 from dataclasses import astuple, dataclass
 from fractions import Fraction
@@ -74,6 +75,26 @@ def order_window(samples, guest_ns):
     if not before or not after or max(before) > min(after):
         raise ValueError("Event lacks a valid ordered pair of probes")
     return max(before), min(after)
+
+
+def interval_coverage(samples, start, end):
+    """Return the widest ordered host window anywhere in the guest interval."""
+    if start >= end:
+        raise ValueError("Expected a nonempty guest load interval")
+    describe(samples)
+    before = [sample.guest_before for sample in samples]
+    after = [sample.guest_after for sample in samples]
+    changes = {start, end}
+    changes.update(ns + 1 for ns in before if start <= ns < end)
+    changes.update(ns for ns in after if start <= ns <= end)
+    widest = 0
+    for event in changes:
+        left = bisect_right(after, event) - 1
+        right = bisect_left(before, event)
+        if left < 0 or right >= len(samples):
+            raise ValueError("Load interval is not fully bracketed")
+        widest = max(widest, samples[right].host_after - samples[left].host_before)
+    return widest
 
 
 def collect(out, port, seconds, probe_timeout, pace):

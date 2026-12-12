@@ -228,3 +228,83 @@ R2 result observed with the separate UDP clock observer.
 coverage during the actual fault workload, one observer-active R2 violation
 is open, and the four-layer controls and D1/cross-vCPU and independent
 supervision gates are not fully qualified. Phase C remains pending.
+
+## Load alignment, cross-vCPU D1 and independent-supervision follow-up
+
+**Decision: Phase B remains open at the independent-supervision gate.**
+Section 14 permits retaining both late ticks as open defects. Their measured
+pre-expiry intervals and raw evidence are preserved above. Host preemption
+and virtual interrupt delivery remain hypotheses alongside guest timer
+service. This diagnosis does not require repeating either historical miss.
+
+### Direct UDP under load
+
+QNX scheduling inspection showed the FIFO-51 probe could still depend on
+io-sock workers at RR 21 while both FIFO-49 CPU workers were runnable. In one
+separate control, only the test guest's io-sock threads were temporarily set
+to RR 50. The real watchdog and both load-worker priorities were left alone.
+The guard verified original settings, applied the alternate profile, then
+restored and verified RR 21. QMP removed the temporary loopback-only forward.
+
+The widest guest-to-WSL ordering bracket across the full overlap of both
+workers was **5.672337 ms**. The deadline and wake of the worst loaded tick
+were bracketed within **2.771718 ms**. R2 passed at 0.805907 ms and R1 passed
+at 6.006497 ms. One of 4,697 requests timed out, and its delayed reply was
+logged. The timeout began after the last possible loaded endpoint, so the
+loaded coverage calculation includes the complete loaded interval. The
+capture retained its nonzero integrity status. Whole-run cycle-minus-guest
+monotonic disagreement was bounded by −238.504 to +487.496 ns. The whole-run
+guest-vs-WSL drift bound was +43,732.542 to +43,923.491 ppm. These are span
+bounds for the temporary-priority profile. No claim is made that the same
+coverage holds under the stock RR-21 profile.
+
+See the [loaded ordering bounds](../../phase_b_burst_tmpi13iyzqm/loaded-event-brackets.json),
+[raw packets and span bounds](../../phase_b_burst_tmpi13iyzqm/bursts/),
+and [verified priority restoration](../../phase_b_burst_tmpi13iyzqm/network-priority.log).
+
+### 1 ms observer controls and inference
+
+All three observers ran absolute 1 ms grids and counted missed slots. In the
+idle control their median intervals were Windows 1.07 ms, WSL 1.00 ms and
+QNX 1.00 ms. They missed 30, 0 and 1 slots respectively. Windows used QPC
+and QNX used a monotonic pulse timer with requested 1 ns tolerance. Five
+scoped controls completed with no harness errors. Maxima come from the
+individual observers' native clocks. The table describes measured signatures
+and does not infer exact cross-layer overlap from independent clock readings.
+
+| Control | Windows maximum gap | WSL maximum gap | QNX maximum gap | What the control distinguishes |
+| --- | ---: | ---: | ---: | --- |
+| Idle negative control | 3.53 ms | 1.51 ms | 1.69 ms | Normal per-observer scheduling jitter. |
+| Hold QNX heartbeat process | 2.19 ms | 1.66 ms | 26.57 ms | A QNX-only process hold can produce a guest-only gap. |
+| QMP pause of QEMU guest | 1.94 ms | 1.59 ms | 34.57 ms | Verified QEMU pause also produces a guest-only gap. Use QMP or vCPU evidence to distinguish these first two signatures. |
+| Hold WSL observer process | 1.86 ms | 26.00 ms | 1.84 ms | A WSL observer can gap while the QNX guest advances. This is a negative control for inferring an entire WSL stall from its observer alone. |
+| Four scoped Windows CPU workers | 3.50 ms | 2.08 ms | 1.81 ms | Bounded Windows load completed without a pause-sized gap. This did not emulate suspending Windows or the WSL VM. |
+
+Whole-layer WSL stall attribution remains unverified. The scoped WSL control
+does not justify pausing an active shared WSL instance. See the [raw observer
+controls](../../phase_b_observers_f579608b/) and the earlier decision table.
+
+### D1 and independent supervision
+
+- **D1 cross-vCPU check passed.** The target verified actual CPU placement,
+  sampled both clocks at each interval boundary, and exercised 0→0, 0→1,
+  1→0, and 1→1, ten times each. All 40 nominal 20 ms samples met the frozen
+  4.584871 ms allowance. Maximum absolute bounded error was 1.143754 ms.
+  See [raw samples and analysis](../../phase_b_cross_cpu_2qvKPC/).
+- **Independent supervision is unqualified during a motor-process hold.** The
+  staged simulated motor had reported RUNNING before the hold. Both its
+  main and watchdog threads were then confirmed STOPPED in QNX scheduler
+  state. The held dump timed out. The hold was at least 331.238 ms, and the
+  first recorded simulated STOP came 343.108 ms after the held state was
+  bracketed, after resume. There was no independent actuator observation
+  during the hold. This is INCONCLUSIVE for actuator state, and the observed
+  STOP provides no evidence of meeting the 50 ms gate in that scenario.
+  During the hold the main motor thread also showed FIFO 30 after serving
+  the FIFO-30 nav client, while the watchdog remained FIFO 50. Startup
+  policy verification alone therefore does not verify main-thread priority
+  under IPC. See the [negative supervision evidence](../../phase_b_supervision_XQzIqP/).
+
+The local host suite passed 39 tests and 29 subtests. The unchanged limits
+hash remains in the execution fingerprints and [raw evidence inventory](target-and-clock-evidence.json).
+Phase C remains gated by the independent-supervision and unqualified
+whole-layer controls.
