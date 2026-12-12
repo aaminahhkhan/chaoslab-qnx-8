@@ -68,9 +68,11 @@ def verify(logs):
                             unarmed_after_reset="PASS", fixture_exit="0")
             if any(f[k] != v for k, v in expected.items()):
                 continue
-            before, after, observed, owner, cycles, baseline = (
-                int(f[k]) for k in ("fault_before_ns", "fault_after_ns", "observed_ns",
-                                    "owner", "fault_cycles", "baseline_after_resume_ns"))
+            numeric = [f[k] for k in ("fault_before_ns", "fault_after_ns", "observed_ns",
+                                      "owner", "fault_cycles", "baseline_after_resume_ns")]
+            if any(not re.fullmatch(r"[0-9]+", value) for value in numeric):
+                continue
+            before, after, observed, owner, cycles, baseline = map(int, numeric)
         except ValueError:
             continue
         if not (0 < before <= after <= observed and owner == supervisor and cycles > 0):

@@ -40,7 +40,13 @@ def inspect_trial(root, trial, record):
     low_host_span, high_host_span = last[1] - first[2], last[2] - first[1]
     print(f"{trial}: {len(probes)} probes, guest/WSL elapsed-time ratio "
           f"{guest_span/high_host_span:.5f}–{guest_span/low_host_span:.5f}")
-    check_trial(guest, R2_NS)
+    attributed = True
+    try:
+        check_trial(guest, R2_NS)
+    except ValueError as error:
+        attributed = False
+        print(f"  Guest trace attribution unavailable: {error}")
+        print("  Host windows below use only ordered clock probes.")
 
     tasks = {}
     for row in read_csv(host / "schedstat.csv"):
@@ -92,21 +98,26 @@ def inspect_trial(root, trial, record):
                   f"sampled states {''.join(sorted({row[5] for row in core}))}")
         if not covered:
             print("    Fewer than two host samples definitely inside the clock-aligned window.")
+    return attributed
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("capture", type=Path)
     args = parser.parse_args()
-    for line in (args.capture / "results.jsonl").read_text().splitlines():
+    records = (args.capture / "results.jsonl").read_text().splitlines()
+    complete = bool(records)
+    for line in records:
         record = json.loads(line)
         if record["sampler_errors"]:
             raise ValueError(f'{record["trial"]}: {record["sampler_errors"]}')
         if record.get("error"):
+            complete = False
             print(f'{record["trial"]}: capture error: {record["error"]}')
             continue
-        inspect_trial(args.capture, record["trial"], record)
+        complete &= inspect_trial(args.capture, record["trial"], record)
+    return 0 if complete else 2
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

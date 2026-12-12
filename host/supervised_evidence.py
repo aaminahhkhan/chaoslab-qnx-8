@@ -30,7 +30,17 @@ def stop_bounds(csv_text, terminal):
     def bounds(stamp):
         if min(hz, stamp.cycles, fault_before.cycles, fault_after.cycles) <= 0:
             raise ValueError("Missing cycle timestamp")
-        result = latency_bounds(fault_before, fault_after, stamp, hz)
+        if stamp.after < fault_before.before:
+            if not 0 < stamp.before <= stamp.after or stamp.cycles >= fault_before.cycles:
+                raise ValueError("Regressing pre-fault clocks")
+            lower = stamp.before - fault_after.after
+            upper = stamp.after - fault_before.before
+            cycle_lo = (stamp.cycles - fault_after.cycles) * 1e9 / hz
+            cycle_hi = (stamp.cycles - fault_before.cycles) * 1e9 / hz
+            result = dict(mono_ns=[lower, upper], cycle_ns=[cycle_lo, cycle_hi],
+                          cycle_minus_mono_ns=[cycle_lo - upper, cycle_hi - lower])
+        else:
+            result = latency_bounds(fault_before, fault_after, stamp, hz)
         if max(map(abs, result["cycle_minus_mono_ns"])) > ALLOWANCE_NS:
             raise ValueError("Clock disagreement exceeds frozen D1 cross-vCPU allowance")
         return {**result, "stop_before_ns": stamp.before, "stop_cycles": stamp.cycles,
@@ -47,6 +57,14 @@ def stop_bounds(csv_text, terminal):
         table[timestamp] = int(row["b"])
     if not stops or stops.keys() != cycle_rows.keys() or stops.keys() != before_rows.keys():
         raise ValueError("Unpaired stop-clock records")
-    return {"motor": [bounds(ClockStamp(before_rows[t], cycle_rows[t], t)) for t in sorted(stops)],
-            "actuator": bounds(ClockStamp(before, cycles, after)), "actuator_cause": cause,
-            "actuator_observation_upper_ns": observed - fault_before.before}
+    if before < fault_after.after:
+        raise ValueError("Actuator was already latched or its decision overlaps fault onset")
+    result = {"motor": [], "actuator": bounds(ClockStamp(before, cycles, after)),
+              "actuator_cause": cause, "actuator_observation_upper_ns": observed - fault_before.before}
+    for t in sorted(stops):
+        stamp = bounds(ClockStamp(before_rows[t], cycle_rows[t], t))
+        key = "prefault_motor" if t < fault_before.before else "motor"
+        result.setdefault(key, []).append(stamp)
+    if not result["motor"]:
+        raise ValueError("No motor STOP after fault")
+    return result

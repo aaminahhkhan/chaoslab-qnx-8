@@ -36,8 +36,8 @@
 #endif
 #define STALE_NS      ((uint64_t)STALE_TIMEOUT_MS * 1000000ULL)
 
-enum { EV_CMD_RX = 1, EV_STOP = 2, EV_RESUME = 3, EV_MARKER = 4, EV_TICK_LATE = 5, EV_TICK_MISSED = 6, EV_TRACE_ANCHOR, EV_WATCHDOG_ERROR, EV_STOP_CYCLES, EV_STOP_MONO_BEFORE };
-static const char *EV_NAME[] = { "?", "CMD_RX", "STOP", "RESUME", "MARKER", "TICK_LATE", "TICK_MISSED", "TRACE_ANCHOR", "WATCHDOG_ERROR", "STOP_CYCLES", "STOP_MONO_BEFORE" };
+enum { EV_CMD_RX = 1, EV_STOP = 2, EV_RESUME = 3, EV_MARKER = 4, EV_TICK_LATE = 5, EV_TICK_MISSED = 6, EV_TRACE_ANCHOR, EV_WATCHDOG_ERROR, EV_STOP_CYCLES, EV_STOP_MONO_BEFORE, EV_MAIN_LATE };
+static const char *EV_NAME[] = { "?", "CMD_RX", "STOP", "RESUME", "MARKER", "TICK_LATE", "TICK_MISSED", "TRACE_ANCHOR", "WATCHDOG_ERROR", "STOP_CYCLES", "STOP_MONO_BEFORE", "MAIN_LATE" };
 
 typedef struct { uint64_t t; uint32_t ev; uint32_t a; uint64_t b; } log_row_t;
 static log_row_t g_log[LOG_MAX];
@@ -427,6 +427,9 @@ int main(int argc, char **argv)
         if (wait < 1000)
             wait = 1000;
 
+        /* Absolute receive deadline: a timeout wake later than this measures main-loop starvation. */
+        const uint64_t main_deadline = now_ns() + wait;
+
         if (TimerTimeout(
             CLOCK_MONOTONIC,
             _NTO_TIMEOUT_RECEIVE,
@@ -446,7 +449,13 @@ int main(int argc, char **argv)
         );
 
         if (rcvid == -1) {
-            if (errno == ETIMEDOUT || errno == EINTR)
+            if (errno == ETIMEDOUT) {
+                /* b = main-loop wake lateness in nanoseconds, scored by R2. */
+                const uint64_t woke = now_ns();
+                log_ev(woke, EV_MAIN_LATE, 0, woke > main_deadline ? woke - main_deadline : 0);
+                continue;
+            }
+            if (errno == EINTR)
                 continue;
 
             perror("motor: MsgReceive");

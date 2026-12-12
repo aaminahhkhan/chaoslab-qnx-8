@@ -135,6 +135,7 @@ def evaluate(contents, terminal, copies):
         r1 = "FAIL"
     r2, tick_ms, deadline_ns, wake_ns = "N/A", None, None, None
     preload_stops, stops_before_arming, stops_during_arming = None, None, None
+    main_ms = None
     error = "Motor did not start the fault in RUNNING" if r1 == "INVALID" else ""
     if copies:
         starts = [b for _, event, a, b in rows if event == "MARKER" and a == 101]
@@ -152,11 +153,15 @@ def evaluate(contents, terminal, copies):
         preload_stops = stops_before_arming + stops_during_arming
         ticks = [(b, t) for t, event, _, b in rows
                  if event == "TICK_LATE" and start <= t and t - b <= end]
+        # Main-loop timeout wakes are scored by the same frozen R2 limit as watchdog ticks.
+        main_loop = [b for t, event, _, b in rows
+                     if event == "MAIN_LATE" and start <= t and t - b <= end]
+        main_ms = max(main_loop) / 1e6 if main_loop else None
         if ticks:
             worst, wake_ns = max(ticks)
             deadline_ns = wake_ns - worst
             tick_ms = worst / 1e6
-            r2 = "PASS" if worst <= R2_LIMIT_NS else "FAIL"
+            r2 = "PASS" if worst <= R2_LIMIT_NS and max(main_loop, default=0) <= R2_LIMIT_NS else "FAIL"
         else:
             r2 = "ERROR"
             error = "; ".join(filter(None, (error, "No watchdog ticks overlapping load")))
@@ -166,7 +171,7 @@ def evaluate(contents, terminal, copies):
                 stops_before_arming=stops_before_arming, stops_during_arming=stops_during_arming,
                 max_prefault_stop_age_ms=(max(age for _, age in prefault_stops) / 1e6
                                           if prefault_stops else None),
-                max_tick_late_ms=tick_ms, worst_tick_deadline_ns=deadline_ns,
+                max_tick_late_ms=tick_ms, max_main_late_ms=main_ms, worst_tick_deadline_ns=deadline_ns,
                 worst_tick_wake_ns=wake_ns, R1=r1, R2=r2, error=error)
 
 

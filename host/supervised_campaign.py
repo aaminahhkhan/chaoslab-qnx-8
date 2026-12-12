@@ -1,5 +1,6 @@
 """Run the predeclared supervised motor campaign on the dedicated local KVM guest."""
 import argparse
+from contextlib import ExitStack
 import fcntl
 import hashlib
 import json
@@ -12,7 +13,7 @@ import tarfile
 import tempfile
 
 import chaoslab
-from guest_storage import archive_trials, check_space
+from guest_storage import archive_deployment, archive_trials, check_space, deployment_path
 from limits import LIMITS_SHA256, ROOT, R1_MS
 from matrix import LOADS, evaluate, scenarios
 from run_fingerprint import record_environment
@@ -28,9 +29,10 @@ def checked(command):
     reply.check_returncode()
     return reply.stdout
 
-def stage(output):
-    guest = "/tmp/" + output.name
+def stage(output, cleanup):
+    guest = deployment_path(output)
     checked("mkdir " + guest)
+    cleanup.callback(archive_deployment, output)
     inputs = {name: (ROOT / "target" / (name + ".c"), []) for name in
               ("nav", "safety_supervisor", "inject", "hog_ms", "load_marker", "injector_lease")}
     inputs["d7_actuator"] = (ROOT / "target/tests/d7_actuator.c", [])
@@ -102,7 +104,7 @@ def main():
     if LIMITS_SHA256!="8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec":
         raise ValueError("Frozen specification changed")
     root=Path(os.environ.get("CHAOSLAB_RESULTS",str(ROOT/"results/runs"))).resolve()
-    with (root/"phase_c_d7.lock").open("a") as lock:
+    with (root/"phase_c_d7.lock").open("a") as lock, ExitStack() as cleanup:
         fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
         out=Path(tempfile.mkdtemp(prefix="supervised_smoke_" if args.smoke else "supervised_d7_",dir=root))
         print(out,flush=True)
@@ -119,7 +121,7 @@ def main():
         import re
         if re.search(r"^\s*\d+\s+/[^ ]*/(?:motor_[^ /]+|nav|safety_supervisor|robot_sim|hog_ms)(?: |$)",processes,re.M):
             raise ValueError("Guest already has a test workload")
-        guest=stage(out)
+        guest=stage(out, cleanup)
         script=(ROOT/"scripts/d7_guest.sh").read_text()
         (out/"guest-runner.sh").write_text(script)
         clean=True
@@ -131,7 +133,7 @@ def main():
                     print(json.dumps(row),file=ledger,flush=True)
                     clean &= (row["R1"]==("FAIL" if build=="motor_buggy" else "PASS") and
                               row["R2"] in ("PASS","N/A") and row["actuator_R1"]=="PASS" and
-                              row.get("actuator_cause")==2 and not row.get("error"))
+                              row.get("actuator_cause")==2 and not row.get("prefault_stops") and not row.get("error"))
         save(out/"completion.json",dict(attempts=len(cases)*2, qualified=clean, limits_sha256=LIMITS_SHA256))
         return 0 if clean else 1
 

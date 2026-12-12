@@ -1,5 +1,6 @@
 """Compile and run isolated QNX mutation/control pairs in one dedicated KVM session."""
 import csv
+from contextlib import ExitStack
 import fcntl
 import hashlib
 import io
@@ -121,6 +122,13 @@ cat /tmp/motor.csv"""
             return dict(expired_reply=int(expired[0]),first_resume=seq)
     raise ValueError("Missing resume")
 
+def m7_rules(evidence):
+    """M7 is scored by R1 and R2, and R2 must include main-loop wake lateness evidence."""
+    rules = [evidence["R1"], evidence["R2"]]
+    if evidence["error"] or evidence["max_main_late_ms"] is None or any(v not in ("PASS", "FAIL") for v in rules):
+        raise ValueError("Incomplete raw rules or missing main-loop evidence: " + str(evidence))
+    return rules
+
 def observe(out, guest, mode, label, index, prefix):
     work=out/label
     if mode in ("M3","M7"):
@@ -133,9 +141,12 @@ def observe(out, guest, mode, label, index, prefix):
             if (re.findall(r"^motor scheduling: FIFO priority=(\d+)$",raw,re.M)!=[str(expected)]
                     or re.findall(r"^motor watchdog scheduling: FIFO priority=(\d+)$",raw,re.M)!=["50"]):
                 raise ValueError("Effective startup priorities differ from the declared mutation")
-        rules=[evidence["R1"]] if mode=="M3" else [evidence["R1"],evidence["R2"]]
-        if evidence["error"] or any(v not in ("PASS","FAIL") for v in rules):
-            raise ValueError("Incomplete raw rules: "+str(evidence))
+        if mode=="M7":
+            rules=m7_rules(evidence)
+        else:
+            rules=[evidence["R1"]]
+            if evidence["error"] or any(v not in ("PASS","FAIL") for v in rules):
+                raise ValueError("Incomplete raw rules: "+str(evidence))
         return ("FAIL" if "FAIL" in rules else "PASS"), evidence
     if mode in ("M4","M9","M10"):
         data=command_trial(guest,label,work)
@@ -158,7 +169,7 @@ def main():
     if (chaoslab.QIP,os.environ.get("QPORT"))!=("127.0.0.1","2226"):
         raise ValueError("Dedicated local QNX guest required")
     results=Path(os.environ.get("CHAOSLAB_RESULTS",str(ROOT/"results/runs"))).resolve()
-    with (results/"phase_c_d7.lock").open("a") as lock:
+    with (results/"phase_c_d7.lock").open("a") as lock, ExitStack() as cleanup:
         fcntl.flock(lock,fcntl.LOCK_EX)
         out=Path(tempfile.mkdtemp(prefix="p7_supervised_",dir=results))
         print(out,flush=True)
@@ -167,7 +178,7 @@ def main():
         if not accelerator["enabled"] or accelerator["vcpus"]!=2:
             raise ValueError("Requires two-vCPU KVM")
         check_space(checked("df -k /tmp"))
-        guest=stage(out)
+        guest=stage(out, cleanup)
         command=out/"command"
         subprocess.run(["qcc","-Vgcc_ntox86_64","-Wall","-Wextra","-Werror","-O2","-I"+str(SOURCE),
                         "-o",str(command),str(TESTS/"p7_commands.c")],check=True)

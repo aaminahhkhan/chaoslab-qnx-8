@@ -1,6 +1,7 @@
 """Guard QNX scratch space and archive trial files before reclaiming them."""
 import hashlib
 import io
+import json
 import re
 import shlex
 import subprocess
@@ -30,6 +31,29 @@ def validate_trial_path(path):
 
 def archive_trials(paths, destination):
     names = {PurePosixPath(validate_trial_path(path)).name for path in paths}
+    _archive(names, destination, {})
+
+
+def deployment_path(output):
+    if not re.fullmatch(r"(?:supervised_(?:smoke|d7)|p7_supervised)_[a-z0-9_]{8}", output.name):
+        raise ValueError("Unrecognized deployment directory")
+    return "/tmp/" + output.name
+
+
+def archive_deployment(output):
+    """Preserve all tool files and verify any recorded deployed binaries before removal."""
+    name = PurePosixPath(deployment_path(output)).name
+    manifest = output / "deployed.json"
+    expected = {}
+    if manifest.is_file():
+        for binary, entry in json.loads(manifest.read_bytes()).items():
+            expected[f"{name}/{binary}"] = entry["sha256"]
+    for build in output.glob("*/build.json"):
+        expected[f"{name}/{build.parent.name}"] = json.loads(build.read_bytes())["sha256"]
+    _archive({name}, output / "deployment.tar", expected)
+
+
+def _archive(names, destination, expected):
     if not names:
         raise ValueError("No trial directories to archive")
     cmd = "tar -cf - -C /tmp " + shlex.join(sorted(names))
@@ -37,6 +61,7 @@ def archive_trials(paths, destination):
                             capture_output=True, timeout=60)
     result.check_returncode()
     files, directories = set(), set()
+    verified = set()
     with tarfile.open(fileobj=io.BytesIO(result.stdout), mode="r:") as archive:
         for member in archive:
             path = PurePosixPath(member.name)
@@ -46,13 +71,19 @@ def archive_trials(paths, destination):
                 directories.add(path.name)
             elif member.isfile() and len(path.parts) == 2:
                 payload = archive.extractfile(member).read()
-                if len(payload) != member.size:
-                    raise ValueError(f"Short guest member {member.name}")
+                if len(payload) != member.size or path.as_posix() in files:
+                    raise ValueError(f"Short or duplicate guest member {member.name}")
                 files.add(path.as_posix())
+                if path.as_posix() in expected:
+                    if hashlib.sha256(payload).hexdigest() != expected[path.as_posix()]:
+                        raise ValueError(f"Deployed binary changed: {member.name}")
+                    verified.add(path.as_posix())
             else:
                 raise ValueError(f"Unsupported guest archive entry {member.name}")
     if directories != names:
         raise ValueError("Guest archive omitted a requested directory")
+    if verified != set(expected):
+        raise ValueError("Guest archive omitted a deployed binary")
     with destination.open("xb") as stream:
         stream.write(result.stdout)
         stream.flush()
