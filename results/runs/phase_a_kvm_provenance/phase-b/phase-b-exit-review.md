@@ -1,5 +1,7 @@
 # Phase B exit-gate review
 
+**Current status: closed.** The final closeout below records the KVM lease, reset, and P2 boundary evidence. Earlier dispositions are historical.
+
 **Decision: Phase B remains open.** The work-order gate permits preserving an
 unattributed stall as an open defect. The P2 controls, matched P3 comparisons
 and integrity requirements below still need evidence. A passing replay does
@@ -369,3 +371,71 @@ armed-injector lease or explicit reset/re-arm protocol yet. The earlier R2
 misses remain documented open pre-expiry defects. P2 still lacks a
 whole-WSL-layer stall control. **Phase B therefore remains open, and
 Phase C has not started.**
+
+## Phase B closeout · Armed lease, explicit reset and P2 boundary
+
+**Phase B is closed on the dedicated KVM profile.** The P2 boundary below
+satisfies the Section 14 documentation path for the whole-WSL observer.
+The earlier negative disposition entries remain as historical checkpoints.
+
+### Armed-injector and re-arm verification
+
+A credentialed ARM request binds one injector PID and QNX connection to
+a 25 ms CLOCK_MONOTONIC lease. Its renewal is independent of the robot
+heartbeat and command streams. The FIFO-60 supervisor checks the lease on
+its 5 ms monotonic pulse and message path. It latches a distinct injector-loss
+cause when the bound connection disappears or the lease expires. An
+unarmed run has no injector requirement. A credentialed RESET clears the
+armed association and puts the actuator in STOPPED. Healthy heartbeat
+and command input must remain continuous for two seconds before RUNNING
+returns. A new ARM can be sent with a fresh connection once RUNNING is
+restored. Startup capabilities stay scoped to the simulated guest;
+read-only telemetry and callers without the capability have no reset
+authority. Stop records are immutable across reset in the bounded
+64-record interlock history. At capacity, the supervisor stays latched
+until a new instance is started.
+
+The [red run](../../phase_b_lease_iSqDPO/kill.log) ran unarmed and rejected ARM
+with the previous supervisor. The first implementation run verified all
+three injector-loss causes but did not pass reset because the fixture
+held the robot until its command client timed out and exited. The corrected
+fixture held the independent command source while keeping the robot live,
+which interrupted the same required healthy baseline. All attempts are
+retained. [First implementation run](../../phase_b_lease_Qr9sZh/)
+
+| Final KVM case | Fault-to-observed SAFE_ESTOP upper bound | Healthy time observed after interruption before RUNNING |
+| --- | ---: | ---: |
+| Injector SIGKILL | 2.009094 ms | 2.003967 s |
+| Injector disconnected while still alive | 5.949717 ms | 2.008067 s |
+| Injector held so lease refresh ceased | 21.943379 ms | 2.003007 s |
+
+All three observed the separate injector-loss cause and met the unchanged
+50 ms limit. The output stayed latched through injector cleanup and a
+reset sent without the capability. The explicit reset test then interrupted
+the command baseline and observed STOPPED until a fresh healthy interval
+elapsed. The test also observed RUNNING without any injector before ARM
+and after reset. All four unarmed independent-supervisor regressions
+passed on the new code, and the production target build and all 45 host
+tests (29 subtests) passed. [Final raw lease and reset control](../../phase_b_lease_4zmcqB/) ·
+[Independent supervisor regression](../../phase_b_independent_2KRzUE/)
+
+### P2 decision table · Whole-WSL observation boundary
+
+| Observer signature | What the local evidence can distinguish | Attribution boundary |
+| --- | --- | --- |
+| WSL observer alone has a gap while QNX and Windows samples continue | A deliberately held WSL observer produced a 26.00 ms gap while QNX and Windows still sampled | Observer-thread scheduling or observer failure is sufficient. Whole-WSL suspension cannot be inferred. |
+| Both guest and WSL have aligned gaps while an independent Windows QPC observer continues | Consistent with the WSL utility VM or its scheduling being delayed. Require bounded clock alignment and vCPU trace coverage before using this signature. | The WSL sentinel executes inside the utility VM. Windows QPC is outside it. That observer pair cannot distinguish WSL guest-kernel delay from Hyper-V scheduling of the WSL VM. |
+| Guest gaps while WSL and Windows continue | Verified scoped QNX process hold and QEMU pause both produced this signature. Use guest kernel and WSL KVM/scheduler evidence to distinguish them. | No blanket host attribution follows from the gap alone. |
+| All observers gap, or a required observer loses coverage | Shared timing impairment or incomplete observer evidence | A separately aligned outside observer is needed. Report layer attribution as inconclusive. |
+
+The whole active WSL utility VM was never suspended. The scoped control and
+explicit observer boundary are the Section 14 closeout evidence. The original
+10.106317 ms miss and the 7.225060 ms observer-active miss remain documented
+open pre-expiry defects with their raw evidence. An exact host-versus-guest
+cause is still unknown. Neither defect is erased by closing the phase.
+
+The frozen R1/R2/R3 limits remain 50 ms, 5 ms, and 2,000 ms. SHA-256
+`8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec`
+matches the execution fingerprints and [artifact inventory](target-and-clock-evidence.json).
+Phase C starts with the D7 matched 200-trial-per-build campaign, followed by
+the saved buggy replay, P6 adaptive search and P7 mutation qualification.

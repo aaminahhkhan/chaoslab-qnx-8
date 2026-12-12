@@ -72,13 +72,14 @@ static bool remains(const simulated_actuator_t *device, deadline_pulse_t *timer,
 
 int main(int argc, char **argv)
 {
-    if (argc != 7)
+    if (argc != 8)
         return 2;
     const char *mode = argv[1];
     const int sup = supervision_parse_id(argv[3]), chid = supervision_parse_id(argv[4]);
     const int robot = supervision_parse_id(argv[5]);
     const uint64_t token = supervision_capability(argv[6]);
-    if (sup < 1 || chid < 0 || robot < 1 || robot == sup || !token)
+    const int command_source = supervision_parse_id(argv[7]);
+    if (sup < 1 || chid < 0 || robot < 1 || robot == sup || command_source < 1 || command_source == sup || command_source == robot || !token)
         return 2;
     if (configure_fifo("lease-observer", 55) != 0)
         return 1;
@@ -135,7 +136,7 @@ int main(int argc, char **argv)
     printf("lease_fault=%s fault_before_ns=%llu fault_after_ns=%llu observed_ns=%llu cause=%u "
            "owner=%d disconnected_live=%d fault_cycles=%llu\n",
            mode, (unsigned long long)before.before, (unsigned long long)after.after,
-           (unsigned long long)stop, stop ? device->cause : 0, device->owner_pid,
+           (unsigned long long)stop, stop ? actuator_latest_stop(device).cause : 0, device->owner_pid,
            disconnected_live, (unsigned long long)before.cycles);
     kill(injector, SIGKILL);
     waitpid(injector, NULL, 0);
@@ -153,19 +154,24 @@ int main(int argc, char **argv)
     puts("cleanup_and_untrusted_reset=PASS");
 
     const int control = ConnectAttach(0, sup, chid, _NTO_SIDE_CHANNEL, 0);
-    if (control == -1 || supervision_control(control, SUPERVISION_RESET, token) == -1)
+    if (control == -1 || supervision_control(control, SUPERVISION_RESET, token) == -1) {
+        perror("explicit reset");
         return 1;
+    }
+    puts("explicit_reset_accepted=YES");
     ConnectDetach(control);
-    if (!remains(device, &timer, ACTUATOR_STOPPED, 250000000) || kill(robot, SIGSTOP) == -1)
+    if (!remains(device, &timer, ACTUATOR_STOPPED, 250000000) || kill(command_source, SIGSTOP) == -1)
         return 1;
     const bool interrupted = remains(device, &timer, ACTUATOR_STOPPED, 100000000);
     const uint64_t resumed = now_ns();
-    if (kill(robot, SIGCONT) == -1 || !interrupted ||
+    if (kill(command_source, SIGCONT) == -1 || !interrupted ||
         !remains(device, &timer, ACTUATOR_STOPPED, HEALTHY_BASELINE_NS - 10000000))
         return 1;
     const uint64_t run = await_mode(device, &timer, ACTUATOR_RUNNING, resumed + 3000000000ULL);
-    if (!run || !remains(device, &timer, ACTUATOR_RUNNING, 65000000))
+    if (!run || !remains(device, &timer, ACTUATOR_RUNNING, 65000000)) {
+        fputs("healthy re-arm was not observed\n", stderr);
         return 1;
+    }
     printf("reset=PASS baseline_after_resume_ns=%llu unarmed_after_reset=PASS\n",
            (unsigned long long)(run - resumed));
     deadline_pulse_close(&timer);

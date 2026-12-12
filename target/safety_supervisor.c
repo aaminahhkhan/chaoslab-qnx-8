@@ -3,7 +3,7 @@
 #include <fcntl.h>
 #include <sys/mman.h>
 #include <unistd.h>
-#include "supervision.h"
+#include "supervision_control.h"
 
 typedef struct {
     simulated_actuator_t *actuator;
@@ -12,14 +12,22 @@ typedef struct {
     uint64_t heartbeat_ns;
     uint64_t command_ns;
     uint64_t baseline_ns;
+    uint64_t capability;
+    uint64_t lease_ns;
+    uint64_t last_control_ns;
+    pid_t injector_pid;
+    int injector_scoid;
 } supervisor_t;
 
 static void latch(supervisor_t *state, enum stop_cause cause)
 {
     if (atomic_load_explicit(&state->actuator->mode, memory_order_relaxed) == SAFE_ESTOP)
         return;
-    state->actuator->decision = sample_clocks();
-    state->actuator->cause = cause;
+    const unsigned count = atomic_load_explicit(&state->actuator->stop_count, memory_order_relaxed);
+    if (count < ACTUATOR_MAX_STOPS) {
+        state->actuator->stops[count] = (actuator_stop_t){cause, sample_clocks()};
+        atomic_store_explicit(&state->actuator->stop_count, count + 1, memory_order_release);
+    }
     atomic_store_explicit(&state->actuator->mode, SAFE_ESTOP, memory_order_release);
 }
 
@@ -31,7 +39,9 @@ static void check_deadlines(supervisor_t *state, uint64_t now)
     const bool heartbeat = supervision_fresh(now, state->heartbeat_ns, HEARTBEAT_BUDGET_NS);
     const bool command = supervision_fresh(now, state->command_ns, ACTUATOR_COMMAND_BUDGET_NS);
     if (mode == ACTUATOR_RUNNING) {
-        if (!heartbeat || !command)
+        if (state->injector_pid && !supervision_fresh(now, state->lease_ns, INJECTOR_LEASE_NS))
+            latch(state, CAUSE_INJECTOR_LOSS);
+        else if (!heartbeat || !command)
             latch(state, !heartbeat ? CAUSE_HEARTBEAT : CAUSE_COMMAND);
     } else if (!heartbeat || !command) {
         state->baseline_ns = 0;
@@ -68,9 +78,69 @@ static void receive_heartbeat(supervisor_t *state, const supervision_frame_t *fr
     MsgReply(rcvid, 0, NULL, 0);
 }
 
+static void clear_lease(supervisor_t *state)
+{
+    state->injector_pid = 0;
+    state->injector_scoid = -1;
+    state->lease_ns = 0;
+}
+
+static void receive_control(supervisor_t *state, const supervision_frame_t *frame,
+                            const struct _msg_info *info, int rcvid, uint64_t now)
+{
+    if (!state->capability || frame->command_ns != state->capability) {
+        MsgError(rcvid, EPERM);
+        return;
+    }
+    if (!supervision_fresh(now, frame->sent_ns, INJECTOR_LEASE_NS) ||
+        frame->sent_ns <= state->last_control_ns) {
+        MsgError(rcvid, EINVAL);
+        return;
+    }
+    const unsigned mode = atomic_load_explicit(&state->actuator->mode, memory_order_relaxed);
+    const bool owner = state->injector_pid == info->pid && state->injector_scoid == info->scoid;
+    switch (frame->kind) {
+    case SUPERVISION_ARM:
+        if (mode != ACTUATOR_RUNNING || state->injector_pid)
+            goto rejected;
+        state->injector_pid = info->pid;
+        state->injector_scoid = info->scoid;
+        state->lease_ns = frame->sent_ns;
+        break;
+    case SUPERVISION_RENEW:
+        if (mode != ACTUATOR_RUNNING || !owner)
+            goto rejected;
+        state->lease_ns = frame->sent_ns;
+        break;
+    case SUPERVISION_DISARM:
+        if (mode != ACTUATOR_RUNNING || !owner)
+            goto rejected;
+        clear_lease(state);
+        break;
+    case SUPERVISION_RESET:
+        if (mode != SAFE_ESTOP ||
+            atomic_load_explicit(&state->actuator->stop_count, memory_order_relaxed) >= ACTUATOR_MAX_STOPS)
+            goto rejected;
+        clear_lease(state);
+        state->baseline_ns = 0;
+        atomic_store_explicit(&state->actuator->mode, ACTUATOR_STOPPED, memory_order_release);
+        break;
+    default:
+        goto rejected;
+    }
+    state->last_control_ns = frame->sent_ns;
+    MsgReply(rcvid, 0, NULL, 0);
+    return;
+rejected:
+    MsgError(rcvid, EBUSY);
+}
+
 int main(int argc, char **argv)
 {
-    if (argc != 2 || argv[1][0] != '/')
+    if ((argc != 2 && argc != 3) || argv[1][0] != '/')
+        return 2;
+    const uint64_t capability = argc == 3 ? supervision_capability(argv[2]) : 0;
+    if (argc == 3 && !capability)
         return 2;
     if (configure_fifo("safety_supervisor", SUPERVISOR_PRIORITY) != 0)
         return 1;
@@ -90,10 +160,11 @@ int main(int argc, char **argv)
         return 1;
     }
     atomic_init(&actuator->mode, ACTUATOR_STOPPED);
+    atomic_init(&actuator->stop_count, 0);
     actuator->abi = ACTUATOR_ABI;
     actuator->owner_pid = getpid();
     actuator->cycles_per_sec = cycle_frequency();
-    supervisor_t state = { .actuator = actuator };
+    supervisor_t state = { .actuator = actuator, .capability = capability, .injector_scoid = -1 };
     const int channel = ChannelCreate(_NTO_CHF_FIXED_PRIORITY | _NTO_CHF_DISCONNECT);
     if (channel == -1 || !atomic_is_lock_free(&actuator->mode) || !actuator->cycles_per_sec ||
         supervision_periodic_timer(channel, SUPERVISOR_PRIORITY, SUPERVISOR_PERIOD_NS) == -1) {
@@ -119,11 +190,20 @@ int main(int argc, char **argv)
             break;
         }
         if (rcvid == 0) {
-            if (input.pulse.code == _PULSE_CODE_DISCONNECT)
+            if (input.pulse.code == _PULSE_CODE_DISCONNECT) {
+                if (state.injector_pid && state.injector_scoid == input.pulse.scoid)
+                    latch(&state, CAUSE_INJECTOR_LOSS);
                 ConnectDetach(input.pulse.scoid);
+            }
             continue;
         }
-        receive_heartbeat(&state, &input.frame, &info, rcvid, now);
+        if (info.msglen != sizeof input.frame || info.srcmsglen != sizeof input.frame) {
+            MsgError(rcvid, EINVAL);
+        } else if (input.frame.kind == SUPERVISION_HEARTBEAT) {
+            receive_heartbeat(&state, &input.frame, &info, rcvid, now);
+        } else {
+            receive_control(&state, &input.frame, &info, rcvid, now);
+        }
     }
     latch(&state, CAUSE_SUPERVISOR);
     return 1;

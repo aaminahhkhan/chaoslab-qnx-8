@@ -51,7 +51,7 @@ robot_chid=$(sed -n "s/^ROBOT_READY pid=$robot chid=\([0-9][0-9]*\)$/\1/p" robot
 test -n "$robot_chid"
 ./robot_sim command "$robot" "$robot_chid" > commands.log 2>&1 &
 commands=$!
-./armed_lease "$MODE" "$SHM" "$sup" "$sup_chid" "$robot" "$CAP"
+./armed_lease "$MODE" "$SHM" "$sup" "$sup_chid" "$robot" "$CAP" "$commands"
 EOF
     printf 'fixture_exit=%s\n' "$rc" >> "$out/$mode.log"
     cat "$out/$mode.log"

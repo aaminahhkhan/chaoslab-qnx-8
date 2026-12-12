@@ -19,11 +19,12 @@ enum {
     ACTUATOR_COMMAND_BUDGET_NS = 40000000,
     HEALTHY_BASELINE_NS = 2000000000,
     SUPERVISION_TICK = _PULSE_CODE_MINAVAIL,
-    ACTUATOR_ABI = 0x434c5301,
+    ACTUATOR_ABI = 0x434c5302,
+    ACTUATOR_MAX_STOPS = 64,
 };
 
 enum actuator_mode { ACTUATOR_STOPPED, ACTUATOR_RUNNING, SAFE_ESTOP };
-enum stop_cause { CAUSE_NONE, CAUSE_HEARTBEAT, CAUSE_COMMAND, CAUSE_SUPERVISOR };
+enum stop_cause { CAUSE_NONE, CAUSE_HEARTBEAT, CAUSE_COMMAND, CAUSE_SUPERVISOR, CAUSE_INJECTOR_LOSS };
 enum supervision_kind { SUPERVISION_COMMAND = 0x5100, SUPERVISION_HEARTBEAT };
 typedef struct {
     uint32_t kind;
@@ -33,15 +34,27 @@ typedef struct {
 } supervision_frame_t;
 
 typedef struct {
+    unsigned cause;
+    clock_stamp_t decision;
+} actuator_stop_t;
+
+typedef struct {
     uint32_t abi;
     int owner_pid;
     uint64_t cycles_per_sec;
-    /* Only the supervisor writes. Decision and cause are immutable after the
-       one release-store that latches SAFE_ESTOP. RUNNING alone permits output. */
+    /* Only the supervisor writes. Published entries are immutable across
+       reset and re-arm. A release-store to mode latches the physical model. */
     _Atomic unsigned mode;
-    unsigned cause;
-    clock_stamp_t decision;
+    _Atomic unsigned stop_count;
+    actuator_stop_t stops[ACTUATOR_MAX_STOPS];
 } simulated_actuator_t;
+
+static inline actuator_stop_t actuator_latest_stop(const simulated_actuator_t *actuator)
+{
+    const unsigned count = atomic_load_explicit(&actuator->stop_count, memory_order_acquire);
+    return count && count <= ACTUATOR_MAX_STOPS ? actuator->stops[count - 1] :
+           (actuator_stop_t){0};
+}
 
 static inline timer_t supervision_periodic_timer(int chid, int priority, uint64_t period)
 {

@@ -158,8 +158,9 @@ int main(int argc, char **argv)
     if (wait_for_pulse_deadline(&observer, now_ns() + 100000000) != 0)
         held = false;
     const unsigned final = atomic_load_explicit(&actuator->mode, memory_order_acquire);
-    const clock_stamp_t decision = observed ? actuator->decision : (clock_stamp_t){0};
-    const unsigned cause = observed ? actuator->cause : CAUSE_NONE;
+    const actuator_stop_t stop = observed ? actuator_latest_stop(actuator) : (actuator_stop_t){0};
+    const clock_stamp_t decision = stop.decision;
+    const unsigned cause = stop.cause;
     printf("{\"mode\":\"%s\",\"supervisor_pid\":%d,\"output_owner_pid\":%d,\"robot_pid\":%d,"
            "\"fault_before_ns\":%llu,\"fault_after_ns\":%llu,\"decision_before_ns\":%llu,"
            "\"decision_after_ns\":%llu,\"observed_before_ns\":%llu,\"observed_after_ns\":%llu,"

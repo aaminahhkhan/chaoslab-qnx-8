@@ -12,4 +12,5 @@ qcc $V $FLAGS -o build/nav    target/nav.c
 qcc $V $FLAGS -o build/inject target/inject.c
 qcc $V $FLAGS -o build/safety_supervisor target/safety_supervisor.c
 qcc $V $FLAGS -o build/robot_sim target/robot_sim.c
+qcc $V $FLAGS -o build/injector_lease target/injector_lease.c
 echo "Built: $(ls build | tr '\n' ' ')"
