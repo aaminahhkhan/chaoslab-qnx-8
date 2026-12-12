@@ -177,6 +177,7 @@ def main(argv=None):
                     clean &= qualified(target, row)
         save(out / "completion.json", dict(attempts=len(cases) * len(builds), qualified=clean,
                                            rules_sha256=target.sha256,
+                                           results_sha256=hashlib.sha256((out / "results.jsonl").read_bytes()).hexdigest(),
                                            limits_sha256=LIMITS_SHA256 if target.frozen_limits else None))
         return 0 if clean else 1
 

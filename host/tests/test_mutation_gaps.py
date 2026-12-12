@@ -15,6 +15,7 @@ import recorder_overhead as ro
 import rules as rl
 import suite_verdict as sv
 import test_flight_recorder_dump as fr
+import test_ledger_trust as tlt
 import test_recorder_overhead as tro
 import test_suite_cli as tsc
 import timeline as tl
@@ -24,34 +25,31 @@ ROOT = Path(__file__).resolve().parents[2]
 BUNDLED = ROOT / "targets" / "navmotor.toml"
 
 
-def recorded_run(rows, rules_sha_override=None):
-    """A run directory that holds its own copy of the rules file, as every new run does."""
-    run = tsc.write_run(rows, n=30)
-    shutil.copy(BUNDLED, run / "rules.toml")
-    target = rl.load(run / "rules.toml")
-    for r in rows:
-        r["rules_sha256"] = rules_sha_override or target.sha256
-    (run / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-    return run, target
+def recorded_run(rows=None, rules_sha_override=None):
+    """A run directory that holds its own copy of the rules file and raw logs, as every new run does."""
+    run, built = tlt.h1_run()
+    if rules_sha_override:
+        built = [dict(r, rules_sha256=rules_sha_override) for r in built]
+        tlt.write_rows(run, built)
+    return run, built
 
 
 class RulesHashCheckTests(unittest.TestCase):  # M07
-    both = ("motor_buggy", "motor_fixed")
+    both = tlt.BUILDS
 
     def test_matching_hash_is_accepted(self):
-        run, _ = recorded_run(tsc.good(30))
-        self.assertEqual(sv.evaluate_run(run, self.both, 30)["verdicts"]["motor_fixed"], "PASS")
+        run, _ = recorded_run()
+        self.assertEqual(sv.evaluate_run(run, self.both, 30)["verdicts"]["guard_fast"], "PASS")
 
     def test_rows_from_another_rules_file_are_infrastructure_errors(self):
-        run, _ = recorded_run(tsc.good(30), rules_sha_override="0" * 64)
+        run, _ = recorded_run(rules_sha_override="0" * 64)
         with self.assertRaises(sv.InfraError):
             sv.evaluate_run(run, self.both, 30)
 
     def test_one_foreign_row_is_enough(self):
-        rows = tsc.good(30)
-        run, target = recorded_run(rows)
+        run, rows = recorded_run()
         rows[7]["rules_sha256"] = "f" * 64
-        (run / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        tlt.write_rows(run, rows)
         with self.assertRaises(sv.InfraError):
             sv.evaluate_run(run, self.both, 30)
 
@@ -144,10 +142,10 @@ class AdapterTests(unittest.TestCase):  # M30, M31
 
 class ReportSelfCheckTests(unittest.TestCase):  # M34, M17
     def test_report_that_fails_its_own_claims_check_is_refused(self):
-        run, _ = recorded_run(tsc.good(30))
+        run, _ = recorded_run()
         with mock.patch.object(claims_lint, "lint", return_value=[{"line": 1, "rule": "x", "text": "y"}]):
             with self.assertRaises(sv.InfraError) as caught:
-                evidence_report.build_report(run, 30, ("motor_buggy", "motor_fixed"))
+                evidence_report.build_report(run, 30, tlt.BUILDS)
         self.assertIn("claims check", str(caught.exception))
 
     def test_wcet_is_flagged_unless_negated(self):  # M17

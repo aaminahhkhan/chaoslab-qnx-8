@@ -1,8 +1,11 @@
 """Fail-closed evaluation of a campaign ledger into per-build verdicts and an exit code.
 
 Which rules exist, which build is the planted bug and whether limits are frozen all come from the run's rules file."""
+import hashlib
 import json
 from pathlib import Path
+
+import adapters
 
 from intervals import cp_lower, cp_upper
 from limits import LIMITS_SHA256
@@ -51,7 +54,8 @@ def evaluate_run(run_dir, builds, cases):
     ids = target.rule_ids
     ledger = Path(run_dir) / "results.jsonl"
     try:
-        lines = ledger.read_text().splitlines()
+        raw_ledger = ledger.read_bytes()
+        lines = raw_ledger.decode().splitlines()
         rows = [json.loads(line) for line in lines]
     except (OSError, ValueError) as error:
         raise InfraError(f"Unreadable ledger: {error}") from error
@@ -77,6 +81,7 @@ def evaluate_run(run_dir, builds, cases):
         ids_seen = sorted(r.get("scenario_id") for r in items)
         if ids_seen != list(range(cases)):
             raise InfraError(f"{build}: expected trials 0..{cases - 1} exactly once, found {len(ids_seen)} rows")
+    ledger_checks = check_ledger(Path(run_dir), target, per_build, raw_ledger, provenance)
     verdicts = {b: build_verdict(items, ids, target.campaign["min_trials"]) for b, items in per_build.items()}
     counts = {b: {v: sum(row_verdict(r, ids) == v for r in items) for v in VERDICTS} for b, items in per_build.items()}
     roles = {b: target.roles[b].replace("_", "-") for b in per_build}
@@ -90,7 +95,49 @@ def evaluate_run(run_dir, builds, cases):
             "headline": headline(target, builds, verdicts, counts, measures),
             "target": target.name, "rules_sha256": None if provenance == "legacy" else target.sha256,
             "rules_provenance": provenance, "adapter_level": target.adapter_level,
-            "limits_sha256": LIMITS_SHA256 if target.frozen_limits else None, "ledger": str(ledger)}
+            "limits_sha256": LIMITS_SHA256 if target.frozen_limits else None, "ledger_path": str(ledger), "ledger": ledger_checks}
+
+
+def check_ledger(run, target, per_build, raw_ledger, provenance):
+    """The ledger is not trusted on its own: its recorded hash must match, and every row without an error must give
+    the same verdicts when re-derived from that trial's own raw logs. Any difference is an integrity failure."""
+    recorded = None
+    try:
+        recorded = json.loads((run / "completion.json").read_text()).get("results_sha256")
+    except (OSError, ValueError):
+        pass
+    actual = hashlib.sha256(raw_ledger).hexdigest()
+    if recorded is not None and recorded != actual:
+        raise InfraError("results.jsonl does not match the SHA-256 recorded in completion.json (ledger was changed)")
+    rederived = skipped = 0
+    problems = []
+    if provenance == "legacy" and not (run / "trials").is_dir():
+        # A run from before rules files that kept no raw logs cannot be re-derived; the report says so.
+        return {"rederived_rows": 0, "skipped_error_rows": 0, "not_rederivable": True,
+                "hash": "verified" if recorded is not None else "not recorded", "results_sha256": actual}
+    for build, items in per_build.items():
+        for row in items:
+            where = f"{build}/{row.get('scenario_id', 0):03d}" if isinstance(row.get("scenario_id"), int) else build
+            if row.get("error"):
+                skipped += 1
+                continue
+            work = run / "trials" / build / f"{row['scenario_id']:03d}"
+            try:
+                terminal = (work / "terminal.log").read_text()
+                raw = (work / target.adapter["file"]).read_text()
+                _, verdicts, _ = adapters.evaluate_trial(target, row["fault"], target.load_spec(row["load"])["copies"],
+                                                         terminal, raw)
+            except (OSError, ValueError, KeyError) as error:
+                problems.append(f"{where}: raw logs unusable ({type(error).__name__})")
+                continue
+            rederived += 1
+            diff = [f"{r}: ledger {row.get(r)}, raw logs {verdicts[r]}" for r in target.rule_ids if row.get(r) != verdicts[r]]
+            if diff:
+                problems.append(f"{where}: " + "; ".join(diff))
+    if problems:
+        raise InfraError(f"{len(problems)} ledger row(s) do not match their raw logs; first: {problems[0]}")
+    return {"rederived_rows": rederived, "skipped_error_rows": skipped,
+            "hash": "verified" if recorded is not None else "not recorded", "results_sha256": actual}
 
 
 def _tally(rows, key):

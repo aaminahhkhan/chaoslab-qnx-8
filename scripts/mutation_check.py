@@ -28,7 +28,7 @@ MUTANTS = [
     ("M09", "host/rules.py", 'if "spec_key" not in item:', 'if False:', "spec_key not required under frozen limits"),
     ("M10", "host/rules.py", 'if frozen != item.get("limit_ms"):', 'if False:', "frozen limit mismatch accepted"),
     ("M11", "host/supervised_campaign.py", 'if "expect_cause" in rule and row.get("actuator_cause") != rule["expect_cause"]:', 'if False:', "expected cause ignored in qualified"),
-    ("M12", "host/chaoslab_cli.py", 'if any(args.out.iterdir()):', 'if False:', "non-empty --out accepted"),
+    ("M12", "host/chaoslab_cli.py", '(not args.out.is_dir() or any(args.out.iterdir())):', 'False):', "non-empty --out accepted"),
     ("M20", "host/recorder_dump.py", 'if b["mono_ns"] < a["mono_ns"] or (a["cycles"] and b["cycles"] and b["cycles"] < a["cycles"]):', 'if False:', "clock regression not detected"),
     ("M21", "host/recorder_dump.py", 'if any(b <= a for a, b in zip(seqs, seqs[1:])):', 'if False:', "non-increasing sequence accepted"),
     ("M22", "host/recorder_dump.py", 'if gaps != head["gaps"]:', 'if False:', "unreported gaps accepted"),

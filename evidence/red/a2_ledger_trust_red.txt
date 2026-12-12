@@ -1,0 +1,20 @@
+ERROR: test_a_run_without_a_recorded_hash_says_so (test_ledger_trust.LedgerHashTests.test_a_run_without_a_recorded_hash_says_so)
+TypeError: string indices must be integers, not 'str'
+ERROR: test_error_rows_are_not_rederived_and_stay_inconclusive (test_ledger_trust.RederivationTests.test_error_rows_are_not_rederived_and_stay_inconcl
+TypeError: string indices must be integers, not 'str'
+ERROR: test_untouched_run_is_evaluated_and_says_what_was_checked (test_ledger_trust.RederivationTests.test_untouched_run_is_evaluated_and_says_what_wa
+TypeError: string indices must be integers, not 'str'
+FAIL: test_a_changed_ledger_fails_the_recorded_hash (test_ledger_trust.LedgerHashTests.test_a_changed_ledger_fails_the_recorded_hash)
+AssertionError: InfraError not raised
+FAIL: test_campaign_records_the_hash_at_completion (test_ledger_trust.LedgerHashTests.test_campaign_records_the_hash_at_completion)
+AssertionError: 'results_sha256' not found in 'def main(argv=None):\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argumen
+FAIL: test_the_report_states_both_checks (test_ledger_trust.LedgerHashTests.test_the_report_states_both_checks)
+AssertionError: 're-derived from raw logs: 60 rows' not found in '# ChaosLab evidence report\n\nHeadline: planted bug detected in guard_slow: stop FAI
+FAIL: test_a_hand_edited_verdict_is_an_integrity_failure (test_ledger_trust.RederivationTests.test_a_hand_edited_verdict_is_an_integrity_failure)
+AssertionError: InfraError not raised
+FAIL: test_a_trial_without_raw_logs_cannot_be_trusted (test_ledger_trust.RederivationTests.test_a_trial_without_raw_logs_cannot_be_trusted)
+AssertionError: InfraError not raised
+FAIL: test_an_edited_raw_log_no_longer_matches_the_ledger (test_ledger_trust.RederivationTests.test_an_edited_raw_log_no_longer_matches_the_ledger)
+AssertionError: InfraError not raised
+Ran 9 tests in 0.360s
+FAILED (failures=6, errors=3)

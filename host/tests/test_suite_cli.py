@@ -159,6 +159,32 @@ class HeadlineTests(unittest.TestCase):
         self.assertIn("R1 PASS 3/3", result["headline"])
 
 
+class OutputDirectoryTests(unittest.TestCase):
+    """A7: a run never goes into a directory that already holds anything (an abandoned or duplicate launch)."""
+
+    def test_non_empty_out_is_refused_before_any_run_and_left_untouched(self):
+        from unittest import mock
+        out = Path(tempfile.mkdtemp()) / "out"
+        (out / "supervised_d7_old").mkdir(parents=True)
+        (out / "supervised_d7_old" / "results.jsonl").write_text('{"scenario_id": 0}\n')
+        before = sorted(str(p.relative_to(out)) for p in out.rglob("*"))
+        with mock.patch.object(chaoslab_cli.subprocess, "Popen", side_effect=AssertionError("a run was started")):
+            code = chaoslab_cli.main(["run", "--suite", "safety", "--seed", "1", "--cases", "3", "--out", str(out)])
+        self.assertEqual(code, 3)
+        self.assertEqual(sorted(str(p.relative_to(out)) for p in out.rglob("*")), before)   # no verdict file added
+        self.assertEqual((out / "supervised_d7_old" / "results.jsonl").read_text(), '{"scenario_id": 0}\n')
+
+    def test_the_refusal_names_the_reason(self):
+        import contextlib
+        import io
+        out = Path(tempfile.mkdtemp())
+        (out / "x").write_text("keep")
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer), contextlib.redirect_stderr(buffer):
+            chaoslab_cli.main(["run", "--suite", "safety", "--seed", "1", "--cases", "3", "--out", str(out)])
+        self.assertIn("not empty", buffer.getvalue())
+
+
 class CommandTests(unittest.TestCase):
     def test_evaluate_only_writes_a_verdict_file_and_returns_the_exit_code(self):
         run = write_run(good(3))

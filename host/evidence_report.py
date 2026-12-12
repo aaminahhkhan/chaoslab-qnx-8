@@ -57,7 +57,7 @@ def build_report(run_dir, cases, builds=None):
                        "content": json.loads(environment.read_text())}
     data = {"limits_sha256": s1["limits_sha256"], "seed": declared.get("seed"), "cases_per_build": cases,
             "target": target.name, "rules_sha256": s1["rules_sha256"], "rules_provenance": provenance,
-            "adapter_level": target.adapter_level, "primary_rule": target.primary_rule,
+            "adapter_level": target.adapter_level, "primary_rule": target.primary_rule, "ledger_checks": s1["ledger"],
             "rules": [{"id": r["id"], "kind": r["kind"], "limit_ms": r.get("limit_ms"), "when_loaded": r["when_loaded"]}
                       for r in target.rules],
             "builds": {}, "excluded": 0, "retried": 0, "fingerprint": fingerprint,
@@ -120,6 +120,10 @@ def _markdown(data, run_name):
              + ")"]
     if data["limits_sha256"]:
         lines.append(f"- Limits sha256: {data['limits_sha256']}")
+    checks = data["ledger_checks"]
+    lines.append("- Ledger: " + ("not re-derived (this run kept no raw logs)" if checks.get("not_rederivable") else
+                 f"re-derived from raw logs: {checks['rederived_rows']} rows ({checks['skipped_error_rows']} "
+                 f"error rows not re-derivable)") + f"; results.jsonl SHA-256: {checks['hash']}")
     lines.append("- Rules: " + "; ".join(
         f"{r['id']} {r['kind']} limit {r['limit_ms']} ms" + (" (loaded trials only)" if r["when_loaded"] else "")
         for r in data["rules"] if r["limit_ms"] is not None) or "none")

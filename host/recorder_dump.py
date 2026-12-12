@@ -173,7 +173,9 @@ def replay_plan(dump):
 def compare_replay(original, rerun):
     reasons = [f"{name} differs" for name in ("seed", "scenario", "limits_sha256")
                if original.get(name) != rerun.get(name)]
-    if original.get("key_events") != rerun.get("key_events"):
+    if not original.get("key_events") and not rerun.get("key_events"):
+        reasons.append("no key events to compare")  # two empty lists agree on nothing
+    elif original.get("key_events") != rerun.get("key_events"):
         reasons.append("key event order differs")
     return {"match": not reasons, "reasons": reasons}
 

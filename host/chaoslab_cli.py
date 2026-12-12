@@ -174,6 +174,10 @@ def main(argv=None):
         print("INFRASTRUCTURE ERROR:", error)
         return 3
     builds = tuple(b["name"] for b in target.builds if b["role"] in ROLE_CHOICES[args.build])
+    if not args.evaluate_only and args.out.exists() and (not args.out.is_dir() or any(args.out.iterdir())):
+        # Refused before anything is written, so an earlier or duplicate launch is never mixed with this one.
+        print(f"INFRASTRUCTURE ERROR: --out {args.out} is not empty; use a new directory (nothing was changed)")
+        return 3
     try:
         if args.suite != "safety" or args.cases < 1:
             raise suite_verdict.InfraError(f"Unknown suite {args.suite!r} or bad --cases")
@@ -181,8 +185,6 @@ def main(argv=None):
         if args.evaluate_only:
             run_dir = args.evaluate_only
         else:
-            if any(args.out.iterdir()):
-                raise suite_verdict.InfraError("--out must be empty")
             env = dict(os.environ, CHAOSLAB_RESULTS=str(args.out.resolve()))
             proc = subprocess.Popen(["bash", str(ROOT / "scripts/run_supervised_campaign.sh"), "--target",
                                      str(args.target), "--seed", str(args.seed), "--cases", str(args.cases),

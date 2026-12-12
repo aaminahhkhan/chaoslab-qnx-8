@@ -1,0 +1,6 @@
+FAIL: test_non_empty_out_is_refused_before_any_run_and_left_untouched (test_suite_cli.OutputDirectoryTests.test_non_empty_out_is_r
+AssertionError: Lists differ: ['suite-verdict.json', 'supervised_d7_old', 'supervised_d7_old/results.jsonl'] != ['supervised_d7_ol
+FAIL: test_the_refusal_names_the_reason (test_suite_cli.OutputDirectoryTests.test_the_refusal_names_the_reason)
+AssertionError: 'not empty' not found in 'INFRASTRUCTURE ERROR: --out must be empty\nnote: with this few trials every scenario com
+Ran 21 tests in 0.126s
+FAILED (failures=2)

@@ -221,6 +221,16 @@ class TraceAndReplayTests(unittest.TestCase):
         self.assertFalse(rd.compare_replay(base, dict(base, seed=43))["match"])
         self.assertFalse(rd.compare_replay(base, dict(base, key_events=list(reversed(base["key_events"])) + ["X"]))["match"])
 
+    def test_two_empty_key_event_lists_are_not_a_match(self):
+        head, rows = healthy()
+        base = rd.replay_plan(dump(head, rows))
+        empty = dict(base, key_events=[])
+        result = rd.compare_replay(empty, dict(empty))
+        self.assertFalse(result["match"])
+        self.assertIn("no key events to compare", result["reasons"])
+        self.assertTrue(rd.compare_replay(base, dict(base))["match"])      # non-empty equal lists still match
+        self.assertFalse(rd.compare_replay(base, empty)["match"])
+
     def test_replay_requires_a_seed(self):
         head, rows = healthy()
         parsed = dump(head, rows)
