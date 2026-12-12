@@ -1,0 +1,4 @@
+FAIL: test_logs_from_an_earlier_trial_do_not_leak_into_a_later_error (test_overhead_script.TrialErrorEvidenceTests.test_
+AssertionError: 'DRAIN_READY' unexpectedly found in 'TRIAL_ERROR variant=ring index=2 status=1 FIXTURE_ERROR never_runni
+Ran 3 tests in 12.157s
+FAILED (failures=1)

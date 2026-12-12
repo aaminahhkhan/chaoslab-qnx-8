@@ -57,6 +57,7 @@ run_one() {
     sup=$!
     sleep 1
     chid=$(sed -n "s/^SUPERVISOR_READY pid=$sup chid=\([0-9][0-9]*\)$/\1/p" sup.log)
+    rm -f drain.log   # a log left by an earlier trial must never be read as this trial's
     if [ "$v" = on ]; then
         ./flight_drain "$shm-fr" "d-$i.txt" --once --meta build_id="$COMMIT" --meta source_commit="$COMMIT" \
             --meta limits_sha256=x --meta environment_sha256=x --meta seed=42 --meta scenario=overhead \

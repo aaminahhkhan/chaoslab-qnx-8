@@ -24,18 +24,18 @@ def stub(path, body):
     path.chmod(path.stat().st_mode | stat.S_IXUSR)
 
 
-def run_guest(fault_body):
+def run_guest(fault_body, schedule="7:off:0"):
     work = Path(tempfile.mkdtemp())
     stub(work / "pidin", "echo ''\n")
     for name in ("sup_on", "sup_off"):
         stub(work / name, 'echo "SUPERVISOR_READY pid=$$ chid=1"\necho "supervisor note: heartbeat late"\nsleep 30\n')
     stub(work / "robot_sim", 'echo "ROBOT_READY pid=$$ chid=2"\necho "robot note: mode changed to SAFE"\nsleep 30\n')
-    stub(work / "flight_drain", "sleep 30\n")
+    stub(work / "flight_drain", 'echo "DRAIN_READY from this trial"\nsleep 30\n')
     stub(work / "flight_fault", fault_body)
     script = work / "guest.sh"
     script.write_text(guest_part() + "\n")
     proc = subprocess.run(["sh", str(script)], cwd=work, capture_output=True, text=True, timeout=60,
-                          env={"PATH": f"{work}:/usr/bin:/bin", "N": "1", "COMMIT": "c", "SCHEDULE": "7:off:0"})
+                          env={"PATH": f"{work}:/usr/bin:/bin", "N": "1", "COMMIT": "c", "SCHEDULE": schedule})
     return proc.stdout + proc.stderr
 
 
@@ -49,6 +49,15 @@ class TrialErrorEvidenceTests(unittest.TestCase):
         self.assertIn("supervisor note: heartbeat late", line)
         self.assertIn("robot.log:", line)
         self.assertIn("robot note: mode changed to SAFE", line)
+
+    def test_logs_from_an_earlier_trial_do_not_leak_into_a_later_error(self):
+        # trial 1 is variant "on" (starts a drain and succeeds); trial 2 is "ring" (no drain) and errors
+        body = ('if [ -f ok_once ]; then echo "FIXTURE_ERROR never_running"; exit 1; fi\n'
+                'touch ok_once; echo "TRIALDATA hz=1 before=1,2,3"\n')
+        out = run_guest(body, schedule="1:on:0 2:ring:0")
+        line = next(l for l in out.splitlines() if l.startswith("TRIAL_ERROR"))
+        self.assertIn("variant=ring index=2", line)
+        self.assertNotIn("DRAIN_READY", line)
 
     def test_a_good_trial_line_is_unchanged(self):
         out = run_guest('echo "TRIALDATA hz=1 before=1,2,3"\n')

@@ -52,6 +52,12 @@ MUTANTS = [
     ("M51", "host/recorder_overhead.py", 'elif high >= threshold_ms:', 'elif False:', "straddling overhead not INCONCLUSIVE"),
     ("M52", "host/recorder_overhead.py", 'elif notes or not comparisons:', 'elif not comparisons:', "notes do not stop a PASS"),
     ("M53", "host/recorder_overhead.py", 'verdict_fail |= fails > 0', 'verdict_fail |= False', "R1 failures in a variant ignored"),
+    ("M60", "host/suite_verdict.py", 'if diff:', 'if False:', "ledger row that differs from its raw logs accepted"),
+    ("M61", "host/suite_verdict.py", 'if recorded is not None and recorded != actual:', 'if False:', "changed results.jsonl accepted"),
+    ("M62", "host/suite_verdict.py", 'if row.get("error"):\n                skipped += 1', 'if True:\n                skipped += 1', "every row skipped from re-derivation"),
+    ("M63", "host/recorder_dump.py", 'if not original.get("key_events") and not rerun.get("key_events"):', 'if False:', "empty replay lists match"),
+    ("M64", "host/supersede_check.py", 'if passes and short:', 'if False:', "short PASS runs not listed"),
+    ("M65", "host/chaoslab_cli.py", '        return 3\n    try:\n        if args.suite', '        return 0\n    try:\n        if args.suite', "refusal exits 0"),
 ]
 MUTANTS = [m for m in MUTANTS if m[2] is not None]
 
