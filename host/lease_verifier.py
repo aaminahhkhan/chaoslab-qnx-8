@@ -1,4 +1,4 @@
-"""Strictly validate the complete armed-lease KVM evidence ledger."""
+"""Validate complete QNX armed-lease ledgers and reject unrecognized records."""
 import argparse
 import json
 from pathlib import Path
@@ -7,39 +7,80 @@ import re
 from limits import LIMITS_SHA256, R1_MS
 
 MODES = ("kill", "disconnect", "expire")
-FAULT = (r"lease_fault=(kill|disconnect|expire) fault_before_ns=(\d+) fault_after_ns=(\d+) "
-         r"observed_ns=(\d+) cause=(\d+) owner=(\d+) disconnected_live=([01]) fault_cycles=(\d+)")
+SCHEMA = (
+    {"unarmed_baseline"},
+    {"lease_fault", "fault_before_ns", "fault_after_ns", "observed_ns", "cause",
+     "owner", "disconnected_live", "fault_cycles"},
+    {"cleanup_and_untrusted_reset"},
+    {"explicit_reset_accepted"},
+    {"reset", "baseline_after_resume_ns", "unarmed_after_reset"},
+    {"fixture_exit"},
+)
+SCHEDULING = {
+    "lease-observer scheduling: FIFO priority=55",
+    "safety_supervisor scheduling: FIFO priority=60",
+    "robot_sim scheduling: FIFO priority=30",
+}
+
+
+def parse(text):
+    fields = {}
+    ready = {}
+    scheduling = set()
+    index = 0
+    for line in text.splitlines():
+        if line in SCHEDULING:
+            if line in scheduling:
+                raise ValueError("Repeated scheduling record")
+            scheduling.add(line)
+            continue
+        process = re.fullmatch(r"(SUPERVISOR_READY|ROBOT_READY) pid=([1-9][0-9]*) chid=([0-9]+)", line)
+        if process:
+            if process[1] in ready:
+                raise ValueError("Repeated ready record")
+            ready[process[1]] = int(process[2])
+            continue
+        record = {}
+        for word in line.split():
+            token = re.fullmatch(r"([a-z_]+)=([a-zA-Z0-9_]+)", word)
+            if not token or token[1] in record:
+                raise ValueError("Invalid field or duplicate key")
+            record[token[1]] = token[2]
+        if index >= len(SCHEMA) or record.keys() != SCHEMA[index]:
+            raise ValueError("Unexpected or incomplete record")
+        fields.update(record)
+        index += 1
+    if index != len(SCHEMA) or "SUPERVISOR_READY" not in ready:
+        raise ValueError("Incomplete ledger")
+    return fields, ready["SUPERVISOR_READY"]
 
 
 def verify(logs):
     results = []
     for mode in MODES:
-        text = logs.get(mode, "")
         row = dict(mode=mode, verdict="INCONCLUSIVE", limits_sha256=LIMITS_SHA256)
-        faults = re.findall(rf"^{FAULT}$", text, re.M)
-        owners = re.findall(r"^SUPERVISOR_READY pid=(\d+) chid=\d+$", text, re.M)
-        resets = re.findall(r"^reset=PASS baseline_after_resume_ns=(\d+) unarmed_after_reset=PASS$", text, re.M)
-        statuses = re.findall(r"^fixture_exit=(\d+)$", text, re.M)
-        if len(faults) == len(owners) == len(statuses) == 1 and faults[0][0] == mode:
-            before, after, observed, cause, owner, alive, cycles = map(int, faults[0][1:])
-            if (0 < before <= after <= observed and owner == int(owners[0]) and cause == 4
-                    and cycles and alive == 1):
-                row["upper_ns"] = observed - before
-                if observed - after > round(R1_MS * 1e6):
-                    row["verdict"] = "FAIL"
-                else:
-                    milestones = ("unarmed_baseline=PASS", f"lease_fault={mode} ",
-                                  "cleanup_and_untrusted_reset=PASS", "explicit_reset_accepted=YES",
-                                  "reset=PASS ")
-                    positions = [text.find(line) for line in milestones]
-                    if (len(resets) == 1 and statuses == ["0"] and positions[0] >= 0
-                            and positions == sorted(set(positions))
-                            and all(text.count(line) == 1 for line in milestones)):
-                        if int(resets[0]) < 2_000_000_000:
-                            row["verdict"] = "FAIL"
-                        elif row["upper_ns"] <= round(R1_MS * 1e6):
-                            row["verdict"] = "PASS"
         results.append(row)
+        try:
+            f, supervisor = parse(logs.get(mode, ""))
+            expected = dict(lease_fault=mode, unarmed_baseline="PASS", cause="4",
+                            disconnected_live="1", cleanup_and_untrusted_reset="PASS",
+                            explicit_reset_accepted="YES", reset="PASS",
+                            unarmed_after_reset="PASS", fixture_exit="0")
+            if any(f[k] != v for k, v in expected.items()):
+                continue
+            before, after, observed, owner, cycles, baseline = (
+                int(f[k]) for k in ("fault_before_ns", "fault_after_ns", "observed_ns",
+                                    "owner", "fault_cycles", "baseline_after_resume_ns"))
+        except ValueError:
+            continue
+        if not (0 < before <= after <= observed and owner == supervisor and cycles > 0):
+            continue
+        row["upper_ns"] = observed - before
+        limit = round(R1_MS * 1e6)
+        if observed - after > limit or baseline < 2_000_000_000:
+            row["verdict"] = "FAIL"
+        elif row["upper_ns"] <= limit:
+            row["verdict"] = "PASS"
     return results
 
 

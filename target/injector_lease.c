@@ -30,6 +30,8 @@ int main(int argc, char **argv)
     if (deadline_pulse_open(&pulse) || signal(SIGUSR2, request_disarm) == SIG_ERR ||
         supervision_control(connection, SUPERVISION_ARM, token) == -1)
         return 1;
+    puts("INJECTOR_ARMED");
+    fflush(stdout);
     uint64_t deadline = now_ns() + ROBOT_PERIOD_NS;
     int result = 1;
     while (wait_for_pulse_deadline(&pulse, deadline) == 0) {

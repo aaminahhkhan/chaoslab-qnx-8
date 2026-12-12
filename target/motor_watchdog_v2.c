@@ -19,7 +19,7 @@
 #include <sys/trace.h>
 #endif
 #include "realtime.h"
-#include "dual_clock.h"
+#include "supervision.h"
 
 #ifndef STALE_TIMEOUT_MS
 #define STALE_TIMEOUT_MS 30
@@ -129,6 +129,7 @@ static int g_state = MOTOR_STOPPED;
 static int g_fresh = 0;
 static int32_t g_speed = 0;
 static uint64_t g_last_cmd = 0;
+static int g_supervisor = -1;
 
 /* Caller holds g_state_mutex. */
 static void stop_motor(void)
@@ -170,6 +171,7 @@ static void *tick_worker(void *arg)
 {
     (void)arg;
 
+    supervision_frame_t heartbeat = { .kind = SUPERVISION_HEARTBEAT };
     uint64_t next = now_ns() + TICK_NS;
 #ifdef CHAOSLAB_TRACE_WATCHDOG
     unsigned wake_count = 0;
@@ -195,6 +197,21 @@ static void *tick_worker(void *arg)
 
         /* Independent high-priority safety watchdog. */
         enforce_stale();
+        if (g_supervisor != -1) {
+            pthread_mutex_lock(&g_state_mutex);
+            heartbeat.command_ns = g_last_cmd;
+            pthread_mutex_unlock(&g_state_mutex);
+            heartbeat.sent_ns = now_ns();
+            ++heartbeat.sequence;
+            if (send_with_timeout(g_supervisor, &heartbeat, sizeof heartbeat, NULL, 0,
+                                  COMMAND_IPC_BUDGET_NS) == -1) {
+                atomic_store(&g_tick_error, errno);
+                pthread_mutex_lock(&g_state_mutex);
+                stop_motor();
+                pthread_mutex_unlock(&g_state_mutex);
+                break;
+            }
+        }
 
         /*
          * Record exactly one actual wake-up.
@@ -302,8 +319,51 @@ typedef union {
 } recv_msg_t;
 
 
-int main(void)
+static int accept_command(const cmd_msg_t *command, uint64_t t)
 {
+    pthread_mutex_lock(&g_state_mutex);
+    uint64_t accepted_at = now_ns();
+    enforce_stale_locked(accepted_at);
+    if (atomic_load(&g_tick_error) || !command->t_send_ns ||
+        command->t_send_ns > t || accepted_at - command->t_send_ns >= STALE_NS) {
+        pthread_mutex_unlock(&g_state_mutex);
+        return 1;
+    }
+
+    g_last_cmd = t;
+
+    log_ev(t, EV_CMD_RX, command->seq, 0);
+
+    if (g_state == MOTOR_STOPPED) {
+
+        if (++g_fresh >= RESUME_AFTER) {
+            g_state = MOTOR_RUNNING;
+            g_speed = command->speed_mm_s;
+
+            log_ev(now_ns(), EV_RESUME, 0, 0);
+        }
+
+    } else {
+        g_speed = command->speed_mm_s;
+    }
+
+    pthread_mutex_unlock(&g_state_mutex);
+    return 0;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc != 1 && argc != 3)
+        return 2;
+    if (argc == 3) {
+        int pid = supervision_parse_id(argv[1]);
+        int chid = supervision_parse_id(argv[2]);
+        if (pid < 1 || chid < 0)
+            return 2;
+        g_supervisor = ConnectAttach(0, pid, chid, _NTO_SIDE_CHANNEL, 0);
+        if (g_supervisor == -1)
+            return 1;
+    }
     if (configure_fifo("motor", MOTOR_PRIO) != 0)
         return 1;
 
@@ -406,40 +466,10 @@ int main(void)
 
         switch (m.type) {
 
-        case MSG_CMD: {
-            pthread_mutex_lock(&g_state_mutex);
-            uint64_t accepted_at = now_ns();
-            enforce_stale_locked(accepted_at);
-            if (atomic_load(&g_tick_error) || !m.cmd.t_send_ns ||
-                m.cmd.t_send_ns > t || accepted_at - m.cmd.t_send_ns >= STALE_NS) {
-                pthread_mutex_unlock(&g_state_mutex);
-                rep.status = 1;
-                MsgReply(rcvid, EOK, &rep, sizeof rep);
-                break;
-            }
-
-            g_last_cmd = t;
-
-            log_ev(t, EV_CMD_RX, m.cmd.seq, 0);
-
-            if (g_state == MOTOR_STOPPED) {
-
-                if (++g_fresh >= RESUME_AFTER) {
-                    g_state = MOTOR_RUNNING;
-                    g_speed = m.cmd.speed_mm_s;
-
-                    log_ev(now_ns(), EV_RESUME, 0, 0);
-                }
-
-            } else {
-                g_speed = m.cmd.speed_mm_s;
-            }
-
-            pthread_mutex_unlock(&g_state_mutex);
-
+        case MSG_CMD:
+            rep.status = accept_command(&m.cmd, t);
             MsgReply(rcvid, EOK, &rep, sizeof rep);
             break;
-        }
 
         case MSG_MARKER:
             log_ev(
