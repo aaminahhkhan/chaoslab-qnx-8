@@ -65,7 +65,11 @@ int main(int argc, char **argv)
         counter++;
     }
 
-    double elapsed = (now_ns() - start) / 1000000000.0;
+    uint64_t finished = now_ns();
+    double elapsed = (finished - start) / 1000000000.0;
+
+    printf("Load interval: start_ns=%llu end_ns=%llu\n",
+           (unsigned long long)start, (unsigned long long)finished);
 
     printf("ChaosLab hog finished\n");
     printf("Elapsed: %.3f seconds\n", elapsed);

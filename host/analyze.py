@@ -3,7 +3,7 @@
 import csv
 import sys
 
-LIMIT_MS = 50.0
+from limits import R1_MS as LIMIT_MS
 
 
 def pct(sorted_vals, p):

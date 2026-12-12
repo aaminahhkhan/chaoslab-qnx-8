@@ -13,7 +13,7 @@ try:
 except ImportError:
     sys.exit("matplotlib is missing. Run: sudo apt install -y python3-matplotlib")
 
-LIMIT = 50.0
+from limits import R1_MS as LIMIT
 res = Path("results")
 fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
 for ax, build, color in zip(axes, ["motor_buggy", "motor_fixed"], ["tab:red", "tab:green"]):

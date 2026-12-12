@@ -25,7 +25,7 @@ import analyze  # noqa: E402
 
 QIP = os.environ.get("QIP", "192.168.122.163")
 QPATH = "export PATH=/system/bin:/proc/boot:/usr/bin:/bin"
-SSH = ["ssh", "-o", "StrictHostKeyChecking=accept-new", "-o", "ConnectTimeout=10", f"root@{QIP}"]
+SSH = ["ssh", "-p", os.environ.get("QPORT", "22"), "-o", "StrictHostKeyChecking=accept-new", "-o", "ConnectTimeout=10", f"root@{QIP}"]
 LIMIT_MS = analyze.LIMIT_MS
 
 
@@ -93,6 +93,8 @@ def main():
 
     out = Path(a.out)
     out.mkdir(exist_ok=True)
+    from run_fingerprint import record_environment
+    record_environment(out / "environment.json")
     scen = make_scenarios(a.n, a.seed, a.faults.split(","))
     print(f"build={a.build} seed={a.seed} scenarios={len(scen)} target=root@{QIP}")
 
