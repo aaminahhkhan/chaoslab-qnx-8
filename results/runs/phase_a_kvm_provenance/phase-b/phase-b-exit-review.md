@@ -231,7 +231,7 @@ supervision gates are not fully qualified. Phase C remains pending.
 
 ## Load alignment, cross-vCPU D1 and independent-supervision follow-up
 
-**Decision: Phase B remains open at the independent-supervision gate.**
+**At this checkpoint, independent supervision was unqualified.**
 Section 14 permits retaining both late ticks as open defects. Their measured
 pre-expiry intervals and raw evidence are preserved above. Host preemption
 and virtual interrupt delivery remain hypotheses alongside guest timer
@@ -308,3 +308,64 @@ The local host suite passed 39 tests and 29 subtests. The unchanged limits
 hash remains in the execution fingerprints and [raw evidence inventory](target-and-clock-evidence.json).
 Phase C remains gated by the independent-supervision and unqualified
 whole-layer controls.
+
+## Standalone simulated actuator and supervision follow-up
+
+**Independent heartbeat and command supervision passes for the new profile.**
+The earlier [in-process motor hold](../../phase_b_supervision_XQzIqP/) remains
+the red baseline. That run found both motor threads held and first recorded a
+STOP after resume.
+
+The new `safety_supervisor` runs at verified FIFO 60 and owns the simulated
+actuator mode in shared memory. `robot_sim` runs at FIFO 30, and its separate
+command source runs at FIFO 25. The fixed-priority IPC channel keeps the
+supervisor policy independent of message sender priority. A 5 ms absolute
+monotonic pulse drives supervisor checks. The heartbeat budget is 25 ms
+and the independent command-freshness budget is 40 ms. Output starts
+STOPPED, requires two continuous seconds of healthy input to run, and
+latches SAFE_ESTOP after a deadline. The observer maps the actuator
+read-only in a separate process and does not query the stopped robot.
+
+| KVM fault | Conservative guest-monotonic latency interval | Converted cycle sample difference | Verdict |
+| --- | ---: | ---: | --- |
+| Robot SIGSTOP | 21.822324–21.905308 ms | 21.905288 ms | PASS |
+| Robot SIGKILL | 20.960647–21.960205 ms | 21.960174 ms | PASS |
+| Robot starvation, one FIFO-49 worker on each vCPU | 22.920467–22.935403 ms | 22.934468 ms | PASS |
+| Hold separate command source | 34.062997–35.973617 ms | 35.973596 ms | PASS |
+
+The upper bound uses the timestamp immediately before fault injection and
+the timestamp immediately after observing the interlock state. For the
+freeze case the hold lasted at least 339.192 ms, and QNX explicitly recorded
+the held robot as STOPPED before release. The E-stop remained latched
+afterward. The kill and starvation cases identified heartbeat loss, and the
+command-source hold identified command loss. The supervisor refused startup
+when a fixture injected EPERM at FIFO setup. The normal build and both
+independent actuator attempts were retained. The intervening suite replay
+stopped at an unused test helper cross-build warning before launching
+independent trials. The targeted follow-up removed that unused helper and
+executed all four cases, including the stricter kernel STOPPED check.
+
+See [first independent measurements](../../phase_b_independent_B5wEvC/),
+[final KVM measurements and startup denial](../../phase_b_independent_SlhpQq/),
+and the [test runner](../../../../scripts/test_phase_b_independent.sh).
+
+### Regression checks and remaining closure gates
+
+The rebuild and fresh target acceptance suite passed scheduling denial,
+bounded SEND/REPLY, the IPC stall motor tests, and the dual-clock target
+freeze. The legacy watchdog stopped on an omitted pulse at 11.038 ms.
+The separate D1 check passed all 40 samples, with a maximum bounded error
+of 0.288367 ms against 4.584871 ms. The host suite passed 45 tests and
+29 subtests. All three matched legacy watchdog load replays passed R1 and
+R2, with a maximum loaded wake of 1.205988 ms. See the [target and host
+rerun logs](../../phase_b_independent_verification/) and [loaded watchdog
+replays](../../joint_schedule_lA3M9r/capture/). Frozen R1, R2 and R3 limits remain 50, 5 and 2,000 ms, and the
+same SHA-256 is recorded in the run fingerprints and evidence inventory.
+
+This verifies the independent 50 ms interlock for the four tested fault
+classes. The new profile has a permanent latch for each execution and
+moves through a fresh baseline only on a new supervisor start. It has no
+armed-injector lease or explicit reset/re-arm protocol yet. The earlier R2
+misses remain documented open pre-expiry defects. P2 still lacks a
+whole-WSL-layer stall control. **Phase B therefore remains open, and
+Phase C has not started.**

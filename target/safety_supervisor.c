@@ -1,0 +1,130 @@
+/* Independent owner of the simulated actuator's normally-off interlock. */
+#include <stdbool.h>
+#include <fcntl.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#include "supervision.h"
+
+typedef struct {
+    simulated_actuator_t *actuator;
+    pid_t robot_pid;
+    uint32_t sequence;
+    uint64_t heartbeat_ns;
+    uint64_t command_ns;
+    uint64_t baseline_ns;
+} supervisor_t;
+
+static void latch(supervisor_t *state, enum stop_cause cause)
+{
+    if (atomic_load_explicit(&state->actuator->mode, memory_order_relaxed) == SAFE_ESTOP)
+        return;
+    state->actuator->decision = sample_clocks();
+    state->actuator->cause = cause;
+    atomic_store_explicit(&state->actuator->mode, SAFE_ESTOP, memory_order_release);
+}
+
+static void check_deadlines(supervisor_t *state, uint64_t now)
+{
+    const unsigned mode = atomic_load_explicit(&state->actuator->mode, memory_order_relaxed);
+    if (mode == SAFE_ESTOP)
+        return;
+    const bool heartbeat = supervision_fresh(now, state->heartbeat_ns, HEARTBEAT_BUDGET_NS);
+    const bool command = supervision_fresh(now, state->command_ns, ACTUATOR_COMMAND_BUDGET_NS);
+    if (mode == ACTUATOR_RUNNING) {
+        if (!heartbeat || !command)
+            latch(state, !heartbeat ? CAUSE_HEARTBEAT : CAUSE_COMMAND);
+    } else if (!heartbeat || !command) {
+        state->baseline_ns = 0;
+    }
+}
+
+static void receive_heartbeat(supervisor_t *state, const supervision_frame_t *frame,
+                              const struct _msg_info *info, int rcvid, uint64_t now)
+{
+    if (info->msglen != sizeof *frame || info->srcmsglen != sizeof *frame ||
+        frame->kind != SUPERVISION_HEARTBEAT ||
+        !supervision_fresh(now, frame->sent_ns, HEARTBEAT_BUDGET_NS) ||
+        frame->command_ns > frame->sent_ns ||
+        (state->robot_pid && (info->pid != state->robot_pid ||
+                             frame->sequence <= state->sequence ||
+                             frame->sent_ns <= state->heartbeat_ns))) {
+        MsgError(rcvid, EINVAL);
+        return;
+    }
+    state->robot_pid = info->pid;
+    state->sequence = frame->sequence;
+    state->heartbeat_ns = frame->sent_ns;
+    state->command_ns = frame->command_ns;
+    if (atomic_load_explicit(&state->actuator->mode, memory_order_relaxed) == ACTUATOR_STOPPED) {
+        if (!supervision_fresh(now, frame->command_ns, ACTUATOR_COMMAND_BUDGET_NS)) {
+            state->baseline_ns = 0;
+        } else {
+            if (!state->baseline_ns)
+                state->baseline_ns = now;
+            if (now - state->baseline_ns >= HEALTHY_BASELINE_NS)
+                atomic_store_explicit(&state->actuator->mode, ACTUATOR_RUNNING, memory_order_release);
+        }
+    }
+    MsgReply(rcvid, 0, NULL, 0);
+}
+
+int main(int argc, char **argv)
+{
+    if (argc != 2 || argv[1][0] != '/')
+        return 2;
+    if (configure_fifo("safety_supervisor", SUPERVISOR_PRIORITY) != 0)
+        return 1;
+    const int storage = shm_open(argv[1], O_CREAT | O_EXCL | O_RDWR, 0644);
+    if (storage == -1)
+        return 1;
+    if (ftruncate(storage, sizeof(simulated_actuator_t)) == -1) {
+        close(storage);
+        shm_unlink(argv[1]);
+        return 1;
+    }
+    simulated_actuator_t *actuator = mmap(NULL, sizeof *actuator, PROT_READ | PROT_WRITE,
+                                         MAP_SHARED, storage, 0);
+    close(storage);
+    if (actuator == MAP_FAILED) {
+        shm_unlink(argv[1]);
+        return 1;
+    }
+    atomic_init(&actuator->mode, ACTUATOR_STOPPED);
+    actuator->abi = ACTUATOR_ABI;
+    actuator->owner_pid = getpid();
+    actuator->cycles_per_sec = cycle_frequency();
+    supervisor_t state = { .actuator = actuator };
+    const int channel = ChannelCreate(_NTO_CHF_FIXED_PRIORITY | _NTO_CHF_DISCONNECT);
+    if (channel == -1 || !atomic_is_lock_free(&actuator->mode) || !actuator->cycles_per_sec ||
+        supervision_periodic_timer(channel, SUPERVISOR_PRIORITY, SUPERVISOR_PERIOD_NS) == -1) {
+        latch(&state, CAUSE_SUPERVISOR);
+        return 1;
+    }
+    printf("SUPERVISOR_READY pid=%d chid=%d\n", actuator->owner_pid, channel);
+    fflush(stdout);
+    for (;;) {
+        union { struct _pulse pulse; supervision_frame_t frame; } input;
+        struct _msg_info info;
+        uint64_t deadline = now_ns() + 2 * SUPERVISOR_PERIOD_NS;
+        if (TimerTimeout(CLOCK_MONOTONIC, TIMER_ABSTIME | _NTO_TIMEOUT_RECEIVE,
+                         NULL, &deadline, NULL) == -1)
+            break;
+        int rcvid = MsgReceive(channel, &input, sizeof input, &info);
+        int error = errno;
+        const uint64_t now = now_ns();
+        check_deadlines(&state, now);
+        if (rcvid == -1) {
+            if (error == EINTR)
+                continue;
+            break;
+        }
+        if (rcvid == 0) {
+            if (input.pulse.code == _PULSE_CODE_DISCONNECT)
+                ConnectDetach(input.pulse.scoid);
+            continue;
+        }
+        receive_heartbeat(&state, &input.frame, &info, rcvid, now);
+    }
+    latch(&state, CAUSE_SUPERVISOR);
+    return 1;
+}

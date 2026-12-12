@@ -10,4 +10,6 @@ qcc $V $FLAGS -DSTALE_TIMEOUT_MS=100 -o build/motor_buggy target/motor.c
 qcc $V $FLAGS -DSTALE_TIMEOUT_MS=30  -o build/motor_fixed target/motor.c
 qcc $V $FLAGS -o build/nav    target/nav.c
 qcc $V $FLAGS -o build/inject target/inject.c
+qcc $V $FLAGS -o build/safety_supervisor target/safety_supervisor.c
+qcc $V $FLAGS -o build/robot_sim target/robot_sim.c
 echo "Built: $(ls build | tr '\n' ' ')"
