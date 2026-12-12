@@ -14,6 +14,27 @@ def single(pattern, text):
     return found[0]
 
 
+def stamp_bounds(stamp, hz, fault_before, fault_after):
+    """Interval bounds on one safe-state stamp relative to the fault interval, on both clocks."""
+    if min(hz, stamp.cycles, fault_before.cycles, fault_after.cycles) <= 0:
+        raise ValueError("Missing cycle timestamp")
+    if stamp.after < fault_before.before:
+        if not 0 < stamp.before <= stamp.after or stamp.cycles >= fault_before.cycles:
+            raise ValueError("Regressing pre-fault clocks")
+        lower = stamp.before - fault_after.after
+        upper = stamp.after - fault_before.before
+        cycle_lo = (stamp.cycles - fault_after.cycles) * 1e9 / hz
+        cycle_hi = (stamp.cycles - fault_before.cycles) * 1e9 / hz
+        result = dict(mono_ns=[lower, upper], cycle_ns=[cycle_lo, cycle_hi],
+                      cycle_minus_mono_ns=[cycle_lo - upper, cycle_hi - lower])
+    else:
+        result = latency_bounds(fault_before, fault_after, stamp, hz)
+    if max(map(abs, result["cycle_minus_mono_ns"])) > ALLOWANCE_NS:
+        raise ValueError("Clock disagreement exceeds frozen D1 cross-vCPU allowance")
+    return {**result, "stop_before_ns": stamp.before, "stop_cycles": stamp.cycles,
+            "stop_after_ns": stamp.after}
+
+
 def stop_bounds(csv_text, terminal):
     hz, *samples = map(int, single(r"^FAULT_CLOCK hz=(\d+) before=(\d+),(\d+),(\d+) after=(\d+),(\d+),(\d+)$", terminal))
     fault_before, fault_after = ClockStamp(*samples[:3]), ClockStamp(*samples[3:])
@@ -28,23 +49,7 @@ def stop_bounds(csv_text, terminal):
         raise ValueError("Independent actuator ownership, clock or latch data invalid")
 
     def bounds(stamp):
-        if min(hz, stamp.cycles, fault_before.cycles, fault_after.cycles) <= 0:
-            raise ValueError("Missing cycle timestamp")
-        if stamp.after < fault_before.before:
-            if not 0 < stamp.before <= stamp.after or stamp.cycles >= fault_before.cycles:
-                raise ValueError("Regressing pre-fault clocks")
-            lower = stamp.before - fault_after.after
-            upper = stamp.after - fault_before.before
-            cycle_lo = (stamp.cycles - fault_after.cycles) * 1e9 / hz
-            cycle_hi = (stamp.cycles - fault_before.cycles) * 1e9 / hz
-            result = dict(mono_ns=[lower, upper], cycle_ns=[cycle_lo, cycle_hi],
-                          cycle_minus_mono_ns=[cycle_lo - upper, cycle_hi - lower])
-        else:
-            result = latency_bounds(fault_before, fault_after, stamp, hz)
-        if max(map(abs, result["cycle_minus_mono_ns"])) > ALLOWANCE_NS:
-            raise ValueError("Clock disagreement exceeds frozen D1 cross-vCPU allowance")
-        return {**result, "stop_before_ns": stamp.before, "stop_cycles": stamp.cycles,
-                "stop_after_ns": stamp.after}
+        return stamp_bounds(stamp, hz, fault_before, fault_after)
 
     stops, cycle_rows, before_rows = {}, {}, {}
     for row in csv.DictReader(io.StringIO(csv_text)):

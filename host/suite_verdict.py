@@ -1,22 +1,22 @@
-"""Fail-closed evaluation of a supervised-campaign ledger into per-build verdicts and an exit code."""
+"""Fail-closed evaluation of a campaign ledger into per-build verdicts and an exit code.
+
+Which rules exist, which build is the planted bug and whether limits are frozen all come from the run's rules file."""
 import json
 from pathlib import Path
 
 from intervals import cp_lower, cp_upper
 from limits import LIMITS_SHA256
-
-PLANTED_BUILDS = ('motor_buggy',)
+import rules as rules_module
 
 VERDICTS = ("PASS", "FAIL", "INCONCLUSIVE")
-CHECKED = ("R1", "R2", "actuator_R1")
 
 
 class InfraError(Exception):
     """The run itself is unusable (exit code 3), as opposed to a verdict about the system under test."""
 
 
-def row_verdict(row):
-    values = [row.get(key) for key in CHECKED]
+def row_verdict(row, rule_ids):
+    values = [row.get(key) for key in rule_ids]
     if "FAIL" in values:
         return "FAIL"
     if row.get("error") or any(v not in ("PASS", "N/A") for v in values):
@@ -24,8 +24,8 @@ def row_verdict(row):
     return "PASS"
 
 
-def build_verdict(rows):
-    verdicts = {row_verdict(r) for r in rows}
+def build_verdict(rows, rule_ids):
+    verdicts = {row_verdict(r, rule_ids) for r in rows}
     if "FAIL" in verdicts:
         return "FAIL"
     if not rows or "INCONCLUSIVE" in verdicts:
@@ -41,6 +41,11 @@ def exit_code(verdicts, infra=False):
 
 
 def evaluate_run(run_dir, builds, cases):
+    try:
+        target, provenance = rules_module.for_run(run_dir)
+    except rules_module.RulesError as error:
+        raise InfraError(f"Unusable rules file for this run: {error}") from error
+    ids = target.rule_ids
     ledger = Path(run_dir) / "results.jsonl"
     try:
         lines = ledger.read_text().splitlines()
@@ -49,28 +54,40 @@ def evaluate_run(run_dir, builds, cases):
         raise InfraError(f"Unreadable ledger: {error}") from error
     if not rows or not all(isinstance(r, dict) for r in rows):
         raise InfraError("Ledger is empty or malformed")
-    if any(r.get("limits_sha256") != LIMITS_SHA256 for r in rows):
+    if target.frozen_limits and any(r.get("limits_sha256") != LIMITS_SHA256 for r in rows):
         raise InfraError("Ledger was not produced under the frozen limits")
+    hashes = {r.get("rules_sha256") for r in rows}
+    if provenance == "legacy":
+        if hashes != {None}:
+            raise InfraError("Ledger carries a rules-file hash but the run holds no copy of the rules file")
+    elif hashes != {target.sha256}:
+        raise InfraError("Ledger rows were not all produced under the rules file stored with the run")
     per_build = {b: [] for b in builds}
     for r in rows:
         if r.get("build") not in per_build:
             raise InfraError(f"Unexpected build {r.get('build')!r}")
         per_build[r["build"]].append(r)
+    for build in per_build:
+        if build not in target.roles:
+            raise InfraError(f"Build {build!r} is not declared in the rules file")
     for build, items in per_build.items():
-        ids = sorted(r.get("scenario_id") for r in items)
-        if ids != list(range(cases)):
-            raise InfraError(f"{build}: expected trials 0..{cases - 1} exactly once, found {len(ids)} rows")
-    verdicts = {b: build_verdict(items) for b, items in per_build.items()}
-    counts = {b: {v: sum(row_verdict(r) == v for r in items) for v in VERDICTS} for b, items in per_build.items()}
-    roles = {b: "planted-bug" if b in PLANTED_BUILDS else "candidate" for b in per_build}
-    measures = {b: {"r1": _tally(items, "R1"), "r2": _tally([r for r in items if r.get("R2") != "N/A"], "R2")}
+        ids_seen = sorted(r.get("scenario_id") for r in items)
+        if ids_seen != list(range(cases)):
+            raise InfraError(f"{build}: expected trials 0..{cases - 1} exactly once, found {len(ids_seen)} rows")
+    verdicts = {b: build_verdict(items, ids) for b, items in per_build.items()}
+    counts = {b: {v: sum(row_verdict(r, ids) == v for r in items) for v in VERDICTS} for b, items in per_build.items()}
+    roles = {b: target.roles[b].replace("_", "-") for b in per_build}
+    measures = {b: {rid: _tally([r for r in items if r.get(rid) != "N/A"], rid) for rid in ids}
                 for b, items in per_build.items()}
-    expectation = {b: ("expected: bug detected" if measures[b]["r1"]["FAIL"] else "UNEXPECTED: bug not detected")
-                   for b in per_build if roles[b] == "planted-bug"}
+    expectation = {b: ("expected: bug detected" if measures[b][target.detected_by(b)]["FAIL"]
+                       else "UNEXPECTED: bug not detected")
+                   for b in per_build if target.roles[b] == "planted_bug"}
     return {"verdicts": verdicts, "counts": counts, "exit_code": exit_code(verdicts), "roles": roles,
             "expectation": expectation, "measures": measures,
-            "headline": headline(builds, verdicts, counts, roles, measures),
-            "limits_sha256": LIMITS_SHA256, "ledger": str(ledger)}
+            "headline": headline(target, builds, verdicts, counts, measures),
+            "target": target.name, "rules_sha256": None if provenance == "legacy" else target.sha256,
+            "rules_provenance": provenance, "adapter_level": target.adapter_level,
+            "limits_sha256": LIMITS_SHA256 if target.frozen_limits else None, "ledger": str(ledger)}
 
 
 def _tally(rows, key):
@@ -84,34 +101,43 @@ def _pct(value):
     return f"{100 * value:.2f}%"
 
 
-def headline(builds, verdicts, counts, roles, measures):
+def headline(target, builds, verdicts, counts, measures):
     """Plain-words summary: the planted bug's failure is the expected result, the candidate keeps its own numbers."""
     parts = []
     for build in builds:
-        r1, r2 = measures[build]["r1"], measures[build]["r2"]
-        decided = r1["PASS"] + r1["FAIL"]
-        if roles[build] == "planted-bug":
-            if r1["FAIL"]:
-                parts.append(f"planted bug detected in {build}: R1 FAIL {r1['FAIL']}/{decided} decided trials "
-                             f"(95% lower bound on detection {_pct(cp_lower(r1['FAIL'], decided))}), as expected")
+        if target.roles[build] == "planted_bug":
+            rule = target.detected_by(build)
+            m = measures[build][rule]
+            decided = m["PASS"] + m["FAIL"]
+            if m["FAIL"]:
+                parts.append(f"planted bug detected in {build}: {rule} FAIL {m['FAIL']}/{decided} decided trials "
+                             f"(95% lower bound on detection {_pct(cp_lower(m['FAIL'], decided))}), as expected")
             else:
-                parts.append(f"planted bug NOT detected in {build}: R1 FAIL 0/{decided} decided trials "
+                parts.append(f"planted bug NOT detected in {build}: {rule} FAIL 0/{decided} decided trials "
                              f"(95% lower bound on detection {_pct(0.0)})")
             continue
+        rule = target.primary_rule
+        r1 = measures[build][rule]
+        decided = r1["PASS"] + r1["FAIL"]
         if decided:
             word = "FAIL" if r1["FAIL"] else "PASS"
             k = r1["FAIL"] if r1["FAIL"] else r1["PASS"]
-            text = (f"{build}: R1 {word} {k}/{decided} decided trials "
+            text = (f"{build}: {rule} {word} {k}/{decided} decided trials "
                     f"(95% upper bound on failures {_pct(cp_upper(r1['FAIL'], decided))})")
         else:
-            text = f"{build}: R1 has no decided trials"
+            text = f"{build}: {rule} has no decided trials"
         if counts[build]["INCONCLUSIVE"]:
             text += f", {counts[build]['INCONCLUSIVE']} INCONCLUSIVE"
-        loaded = sum(r2.values())
-        if loaded:
-            word = "FAIL" if r2["FAIL"] else "PASS"
-            k = r2["FAIL"] if r2["FAIL"] else r2["PASS"]
-            text += (f"; R2 {word} {k}/{loaded} loaded trials "
-                     f"(95% upper bound on failures {_pct(cp_upper(r2['FAIL'], loaded))})")
+        for other in target.rules:
+            if other["id"] == rule or not other["headline"]:
+                continue
+            m = measures[build][other["id"]]
+            n = sum(m.values())
+            if n:
+                word = "FAIL" if m["FAIL"] else "PASS"
+                k = m["FAIL"] if m["FAIL"] else m["PASS"]
+                kind = "loaded" if other["when_loaded"] else "applicable"
+                text += (f"; {other['id']} {word} {k}/{n} {kind} trials "
+                         f"(95% upper bound on failures {_pct(cp_upper(m['FAIL'], n))})")
         parts.append(text + f"; build verdict {verdicts[build]}")
     return "; ".join(parts)

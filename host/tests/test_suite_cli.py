@@ -10,6 +10,9 @@ from limits import LIMITS_SHA256
 from matrix import scenarios
 
 
+IDS = ("R1", "R2", "actuator_R1")
+
+
 def row(i, build, r1="PASS", r2="N/A", act="PASS", error=""):
     return dict(scenario_id=i, build=build, fault="kill", load="none", jitter_us=0,
                 limits_sha256=LIMITS_SHA256, R1=r1, R2=r2, actuator_R1=act, error=error)
@@ -34,23 +37,23 @@ def write_run(rows, builds=("motor_buggy", "motor_fixed"), n=3, raw=None):
 
 class RowAndBuildTests(unittest.TestCase):
     def test_row_verdicts_are_fail_closed(self):
-        self.assertEqual(sv.row_verdict(row(0, "b")), "PASS")
-        self.assertEqual(sv.row_verdict(row(0, "b", r1="FAIL")), "FAIL")
-        self.assertEqual(sv.row_verdict(row(0, "b", r2="FAIL")), "FAIL")
-        self.assertEqual(sv.row_verdict(row(0, "b", act="FAIL")), "FAIL")
-        self.assertEqual(sv.row_verdict(row(0, "b", r1="INCONCLUSIVE")), "INCONCLUSIVE")
-        self.assertEqual(sv.row_verdict(row(0, "b", error="ssh dropped")), "INCONCLUSIVE")
-        self.assertEqual(sv.row_verdict(row(0, "b", r1="MAYBE")), "INCONCLUSIVE")
+        self.assertEqual(sv.row_verdict(row(0, "b"), IDS), "PASS")
+        self.assertEqual(sv.row_verdict(row(0, "b", r1="FAIL"), IDS), "FAIL")
+        self.assertEqual(sv.row_verdict(row(0, "b", r2="FAIL"), IDS), "FAIL")
+        self.assertEqual(sv.row_verdict(row(0, "b", act="FAIL"), IDS), "FAIL")
+        self.assertEqual(sv.row_verdict(row(0, "b", r1="INCONCLUSIVE"), IDS), "INCONCLUSIVE")
+        self.assertEqual(sv.row_verdict(row(0, "b", error="ssh dropped"), IDS), "INCONCLUSIVE")
+        self.assertEqual(sv.row_verdict(row(0, "b", r1="MAYBE"), IDS), "INCONCLUSIVE")
         broken = row(0, "b")
         del broken["actuator_R1"]
-        self.assertEqual(sv.row_verdict(broken), "INCONCLUSIVE")
+        self.assertEqual(sv.row_verdict(broken, IDS), "INCONCLUSIVE")
 
     def test_build_verdict_fail_beats_inconclusive_beats_pass(self):
         p, i, f = row(0, "b"), row(1, "b", r1="INCONCLUSIVE"), row(2, "b", r1="FAIL")
-        self.assertEqual(sv.build_verdict([p, p]), "PASS")
-        self.assertEqual(sv.build_verdict([p, i]), "INCONCLUSIVE")
-        self.assertEqual(sv.build_verdict([p, i, f]), "FAIL")
-        self.assertEqual(sv.build_verdict([]), "INCONCLUSIVE")
+        self.assertEqual(sv.build_verdict([p, p], IDS), "PASS")
+        self.assertEqual(sv.build_verdict([p, i], IDS), "INCONCLUSIVE")
+        self.assertEqual(sv.build_verdict([p, i, f], IDS), "FAIL")
+        self.assertEqual(sv.build_verdict([], IDS), "INCONCLUSIVE")
 
     def test_exit_codes_for_all_four_values(self):
         self.assertEqual(sv.exit_code({"a": "PASS", "b": "PASS"}), 0)

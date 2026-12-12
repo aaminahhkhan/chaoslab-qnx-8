@@ -13,10 +13,11 @@ from pathlib import Path
 
 import evidence_report
 import suite_verdict
-from matrix import scenarios
-from limits import LIMITS_SHA256, ROOT
+import timeline
+import rules as rules_module
+from limits import ROOT
 
-BUILDS = {"both": ("motor_buggy", "motor_fixed"), "buggy": ("motor_buggy",), "fixed": ("motor_fixed",)}
+ROLE_CHOICES = {"both": ("planted_bug", "candidate"), "buggy": ("planted_bug",), "fixed": ("candidate",)}
 
 
 def _find_run(out):
@@ -39,6 +40,42 @@ def _report(args):
     return 0
 
 
+def _s3(args):
+    try:
+        if args.command == "counterexample":
+            cx = timeline.select_counterexample(args.run)
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(cx, indent=2, sort_keys=True) + "\n")
+            print("counterexample: scenario", cx["scenario_id"], cx["scenario"])
+            return 0
+        cx = json.loads(args.counterexample.read_text())
+        if args.command == "replay":
+            if args.repeats < 1 or any(args.out.iterdir() if args.out.exists() else []):
+                raise ValueError("--repeats must be >= 1 and --out empty")
+            args.out.mkdir(parents=True, exist_ok=True)
+            env = dict(os.environ, CHAOSLAB_RESULTS=str(args.out.resolve()))
+            s = cx["scenario"]
+            rules_file = cx.get("rules_file") or str(rules_module.DEFAULT_TARGET)
+            if rules_module.load(rules_file).sha256 != cx.get("rules_sha256"):
+                raise ValueError("The rules file changed since this counterexample was recorded")
+            subprocess.run(["bash", str(ROOT / "scripts/run_supervised_campaign.sh"), "--target", rules_file, "--repeat",
+                            f"{s['fault']}:{s['load']}:{s['jitter_us']}", "--cases", str(args.repeats),
+                            "--builds", "both"], env=env, cwd=ROOT, check=False)
+            run_dir = _find_run(args.out)
+            print("replay:", timeline.replay_count(run_dir, cx))
+            return 0
+        data = timeline.build_timeline(cx, timeline.replay_count(args.replay_run, cx))
+        args.out.mkdir(parents=True, exist_ok=True)
+        timeline.render_png(data, args.out / "timeline.png")
+        (args.out / "timeline.html").write_text(timeline.render_html(data))
+        (args.out / "timeline.json").write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+        print(timeline.caption(data))
+        return 0
+    except (ValueError, KeyError, OSError, suite_verdict.InfraError) as error:  # RulesError is a ValueError
+        print("INFRASTRUCTURE ERROR:", error)
+        return 3
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="chaoslab", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -48,7 +85,21 @@ def main(argv=None):
     run.add_argument("--seed", type=int, required=True)
     run.add_argument("--out", type=Path, required=True)
     run.add_argument("--cases", type=int, default=20, help="trials per build (default 20)")
-    run.add_argument("--build", choices=sorted(BUILDS), default="both")
+    run.add_argument("--build", choices=sorted(ROLE_CHOICES), default="both",
+                     help="buggy = the planted-bug build(s) only, fixed = the candidate build(s) only")
+    run.add_argument("--target", type=Path, default=rules_module.DEFAULT_TARGET,
+                     help="rules file (default: the bundled nav/motor example)")
+    cx = sub.add_parser("counterexample", help="pick a failing buggy trial and its fixed twin from a run")
+    cx.add_argument("--run", type=Path, required=True)
+    cx.add_argument("--out", type=Path, required=True)
+    tl = sub.add_parser("timeline", help="render timeline.png/html/json from a counterexample and a replay run")
+    tl.add_argument("--counterexample", type=Path, required=True)
+    tl.add_argument("--replay-run", type=Path, required=True)
+    tl.add_argument("--out", type=Path, required=True)
+    rp = sub.add_parser("replay", help="rerun a counterexample scenario on the guest")
+    rp.add_argument("--counterexample", type=Path, required=True)
+    rp.add_argument("--repeats", type=int, default=10)
+    rp.add_argument("--out", type=Path, required=True)
     report = sub.add_parser("report", help="write report.md and report.json from a campaign directory")
     report.add_argument("--run", type=Path, required=True)
     report.add_argument("--cases", type=int, required=True)
@@ -60,7 +111,16 @@ def main(argv=None):
         return 3 if stop.code else 0
     if args.command == "report":
         return _report(args)
-    builds = BUILDS[args.build]
+    if args.command in ("counterexample", "timeline", "replay"):
+        return _s3(args)
+    try:
+        # A rules problem ends the command here, before the guest or the output directory is touched.
+        target = (rules_module.for_run(args.evaluate_only)[0] if args.evaluate_only
+                  else rules_module.load(args.target))
+    except rules_module.RulesError as error:
+        print("INFRASTRUCTURE ERROR:", error)
+        return 3
+    builds = tuple(b["name"] for b in target.builds if b["role"] in ROLE_CHOICES[args.build])
     try:
         if args.suite != "safety" or args.cases < 1:
             raise suite_verdict.InfraError(f"Unknown suite {args.suite!r} or bad --cases")
@@ -71,16 +131,17 @@ def main(argv=None):
             if any(args.out.iterdir()):
                 raise suite_verdict.InfraError("--out must be empty")
             env = dict(os.environ, CHAOSLAB_RESULTS=str(args.out.resolve()))
-            subprocess.run(["bash", str(ROOT / "scripts/run_supervised_campaign.sh"), "--seed", str(args.seed),
-                            "--cases", str(args.cases), "--builds", args.build], env=env, cwd=ROOT, check=False)
+            subprocess.run(["bash", str(ROOT / "scripts/run_supervised_campaign.sh"), "--target", str(args.target),
+                            "--seed", str(args.seed), "--cases", str(args.cases), "--builds", args.build],
+                           env=env, cwd=ROOT, check=False)
             run_dir = _find_run(args.out)
         result = suite_verdict.evaluate_run(run_dir, builds, args.cases)
     except (suite_verdict.InfraError, OSError) as error:
-        result = {"verdicts": {}, "counts": {}, "exit_code": 3, "error": str(error),
-                  "limits_sha256": LIMITS_SHA256}
+        result = {"verdicts": {}, "counts": {}, "exit_code": 3, "error": str(error), "limits_sha256": None,
+                  "rules_sha256": target.sha256}
     result.update(suite=args.suite, seed=args.seed, cases=args.cases, builds=list(builds),
-                  seed_changes_scenarios=scenarios(max(args.cases, 1), args.seed) !=
-                  scenarios(max(args.cases, 1), args.seed + 1))
+                  seed_changes_scenarios=target.scenarios(max(args.cases, 1), args.seed) !=
+                  target.scenarios(max(args.cases, 1), args.seed + 1))
     try:
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / "suite-verdict.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
@@ -104,7 +165,8 @@ def main(argv=None):
         print("INFRASTRUCTURE ERROR:", result["error"])
     if not result["seed_changes_scenarios"]:
         print("note: with this few trials every scenario comes from the fixed grid, so --seed does not change them")
-    print(f"exit code {result['exit_code']}  (limits sha256 {LIMITS_SHA256[:12]}…)")
+    shown = result.get("limits_sha256") or result.get("rules_sha256") or "n/a"
+    print(f"exit code {result['exit_code']}  ({'limits' if result.get('limits_sha256') else 'rules file'} sha256 {shown[:12]}…)")
     return result["exit_code"]
 
 

@@ -8,7 +8,7 @@ from pathlib import Path
 import claims_lint
 from intervals import cp_lower, cp_upper  # noqa: F401  (re-exported)
 import suite_verdict
-from limits import LIMITS_SHA256, R1_MS, R2_MS
+import rules as rules_module
 
 QEMU_LINE = ("Limits: this ran under QEMU/KVM. It shows whether the logic and tests are right and whether the "
              "tool tells a good build from a bad one, not absolute timing on real hardware. Loaded tick "
@@ -43,40 +43,52 @@ def build_report(run_dir, cases, builds=None):
     run = Path(run_dir)
     try:
         declared = json.loads((run / "predeclared.json").read_text())
+        target, provenance = rules_module.for_run(run)
     except (OSError, ValueError) as error:
-        raise suite_verdict.InfraError(f"Unreadable predeclaration: {error}") from error
-    builds = tuple(builds or declared.get("builds") or ("motor_buggy", "motor_fixed"))
+        raise suite_verdict.InfraError(f"Unreadable predeclaration or rules file: {error}") from error
+    builds = tuple(builds or declared.get("builds") or [b["name"] for b in target.builds])
     s1 = suite_verdict.evaluate_run(run, builds, cases)
+    ids = target.rule_ids
     rows = [json.loads(line) for line in (run / "results.jsonl").read_text().splitlines()]
     environment = run / "environment.json"
     fingerprint = None
     if environment.is_file():
         fingerprint = {"sha256": hashlib.sha256(environment.read_bytes()).hexdigest(),
                        "content": json.loads(environment.read_text())}
-    data = {"limits_sha256": LIMITS_SHA256, "seed": declared.get("seed"), "cases_per_build": cases,
+    data = {"limits_sha256": s1["limits_sha256"], "seed": declared.get("seed"), "cases_per_build": cases,
+            "target": target.name, "rules_sha256": s1["rules_sha256"], "rules_provenance": provenance,
+            "adapter_level": target.adapter_level, "primary_rule": target.primary_rule,
+            "rules": [{"id": r["id"], "kind": r["kind"], "limit_ms": r.get("limit_ms"), "when_loaded": r["when_loaded"]}
+                      for r in target.rules],
             "builds": {}, "excluded": 0, "retried": 0, "fingerprint": fingerprint,
             "verdict": None, "exit_code": s1["exit_code"], "headline": s1["headline"],
             "roles": s1["roles"], "expectation": s1["expectation"]}
+    primary = target.primary_rule
     for build in builds:
         mine = sorted((r for r in rows if r["build"] == build), key=lambda r: r["scenario_id"])
-        r1 = _counts(mine, "R1")
-        decided = r1["PASS"] + r1["FAIL"]
-        loaded = [r for r in mine if r.get("R2") != "N/A"]
+        first = _counts(mine, primary)
+        decided = first["PASS"] + first["FAIL"]
+        inconclusive = [r for r in mine if suite_verdict.row_verdict(r, ids) == "INCONCLUSIVE"]
         entry = {"attempts": len(mine), "verdict": s1["verdicts"][build], "verdict_counts": s1["counts"][build],
-                 "r1": r1, "r2": _counts(loaded, "R2"), "r2_loaded_trials": len(loaded),
-                 "inconclusive_ids": [r["scenario_id"] for r in mine if suite_verdict.row_verdict(r) == "INCONCLUSIVE"],
+                 "primary": first, "primary_decided": decided,
+                 "other_rules": {rid: {"counts": _counts([r for r in mine if r.get(rid) != "N/A"], rid),
+                                       "trials": sum(r.get(rid) != "N/A" for r in mine)}
+                                 for rid in ids if rid != primary},
+                 "inconclusive_ids": [r["scenario_id"] for r in inconclusive],
                  "inconclusive_reasons": {str(r["scenario_id"]): r.get("error") or "a measure was INCONCLUSIVE"
-                                          for r in mine if suite_verdict.row_verdict(r) == "INCONCLUSIVE"},
-                 "r1_decided": decided,
+                                          for r in inconclusive},
                  "latency_ms": _latency([r["stop_latency_ms"] for r in mine
-                                         if isinstance(r.get("stop_latency_ms"), (int, float)) and r["R1"] in ("PASS", "FAIL")])}
+                                         if isinstance(r.get("stop_latency_ms"), (int, float))
+                                         and r[primary] in ("PASS", "FAIL")])}
         if decided:
-            entry["r1_fail_upper_bound"] = cp_upper(r1["FAIL"], decided)
-            entry["r1_detection_lower_bound"] = cp_lower(r1["FAIL"], decided)
+            entry["primary_fail_upper_bound"] = cp_upper(first["FAIL"], decided)
+            entry["primary_detection_lower_bound"] = cp_lower(first["FAIL"], decided)
         if len(mine):
-            entry["r1_fail_upper_bound_inconclusive_as_fail"] = cp_upper(min(len(mine), r1["FAIL"] + r1["INCONCLUSIVE"]), len(mine))
-        if loaded:
-            entry["r2_fail_upper_bound"] = cp_upper(entry["r2"]["FAIL"], len(loaded))
+            entry["primary_fail_upper_bound_inconclusive_as_fail"] = cp_upper(
+                min(len(mine), first["FAIL"] + first["INCONCLUSIVE"]), len(mine))
+        for rid, other in entry["other_rules"].items():
+            if other["trials"]:
+                other["fail_upper_bound"] = cp_upper(other["counts"]["FAIL"], other["trials"])
         data["builds"][build] = entry
     data["verdict"] = {0: "PASS", 1: "FAIL", 2: "INCONCLUSIVE"}[s1["exit_code"]]
     if fingerprint is None and data["verdict"] == "PASS":
@@ -94,14 +106,24 @@ def _pct(value):
 
 def _markdown(data, run_name):
     fp = data["fingerprint"]
+    primary = data["primary_rule"]
     lines = ["# ChaosLab evidence report", "",
              f"Headline: {data['headline']}.", "",
              f"Exit code {data['exit_code']} ({data['verdict']}); it includes the expected FAIL of the planted-bug build. "
              "A PASS means no violation in the trials run; it is not a proof.", "",
              f"- Run: {run_name}, seed {data['seed']}, {data['cases_per_build']} trials per build, each attempted once",
-             f"- Limits sha256: {data['limits_sha256']}",
-             f"- Rules: R1 limit {R1_MS} ms (motor stop after fault), R2 limit {R2_MS} ms (watchdog wake)",
-             f"- Trials retried: {data['retried']}; trials excluded: {data['excluded']}"]
+             f"- Target: {data['target']}; rules file sha256: "
+             + (data["rules_sha256"] or "not recorded (this run predates rules files; bundled example rules applied)"),
+             f"- Adapter level {data['adapter_level']} ("
+             + ("probe: the target reports its own safe-state time" if data["adapter_level"] == 1 else
+                "blackbox: an observed change, which includes the polling delay and is not the process's own decision time")
+             + ")"]
+    if data["limits_sha256"]:
+        lines.append(f"- Limits sha256: {data['limits_sha256']}")
+    lines.append("- Rules: " + "; ".join(
+        f"{r['id']} {r['kind']} limit {r['limit_ms']} ms" + (" (loaded trials only)" if r["when_loaded"] else "")
+        for r in data["rules"] if r["limit_ms"] is not None) or "none")
+    lines.append(f"- Trials retried: {data['retried']}; trials excluded: {data['excluded']}")
     if fp:
         env = fp["content"]
         acc = env.get("accelerator", {})
@@ -110,23 +132,29 @@ def _markdown(data, run_name):
     else:
         lines.append("- Environment fingerprint: MISSING, so the verdict cannot be PASS")
     for build, b in data["builds"].items():
-        c, r1 = b["verdict_counts"], b["r1"]
+        c, first = b["verdict_counts"], b["primary"]
         label = b["verdict"] + (f" ({data['expectation'][build]})" if build in data["expectation"] else "")
         lines += ["", f"## {build}", "",
                   f"- Verdict {label} over {b['attempts']} trials: {c['PASS']} PASS, {c['FAIL']} FAIL, "
                   f"{c['INCONCLUSIVE']} INCONCLUSIVE",
-                  f"- R1 decided trials {b['r1_decided']}: {r1['PASS']} PASS, {r1['FAIL']} FAIL, "
-                  f"{r1['INCONCLUSIVE']} INCONCLUSIVE"]
-        if "r1_fail_upper_bound" in b:
-            lines.append(f"- R1 failures {r1['FAIL']}/{b['r1_decided']} (95% upper bound {_pct(b['r1_fail_upper_bound'])})"
-                         + (f"; detection lower bound {_pct(b['r1_detection_lower_bound'])} (95% one-sided)" if r1["FAIL"] else ""))
-        if "r1_fail_upper_bound_inconclusive_as_fail" in b:
-            k = min(b["attempts"], r1["FAIL"] + r1["INCONCLUSIVE"])
+                  f"- {primary} decided trials {b['primary_decided']}: {first['PASS']} PASS, {first['FAIL']} FAIL, "
+                  f"{first['INCONCLUSIVE']} INCONCLUSIVE"]
+        if "primary_fail_upper_bound" in b:
+            lines.append(f"- {primary} failures {first['FAIL']}/{b['primary_decided']} "
+                         f"(95% upper bound {_pct(b['primary_fail_upper_bound'])})"
+                         + (f"; detection lower bound {_pct(b['primary_detection_lower_bound'])} (95% one-sided)"
+                            if first["FAIL"] else ""))
+        if "primary_fail_upper_bound_inconclusive_as_fail" in b:
+            k = min(b["attempts"], first["FAIL"] + first["INCONCLUSIVE"])
             lines.append(f"- Counting INCONCLUSIVE as a failure: {k}/{b['attempts']} failures "
-                         f"(95% upper bound {_pct(b['r1_fail_upper_bound_inconclusive_as_fail'])})")
-        if b["r2_loaded_trials"]:
-            lines.append(f"- R2 (loaded trials only): {b['r2']['FAIL']}/{b['r2_loaded_trials']} failures "
-                         f"(95% upper bound {_pct(b['r2_fail_upper_bound'])}), {b['r2']['INCONCLUSIVE']} INCONCLUSIVE")
+                         f"(95% upper bound {_pct(b['primary_fail_upper_bound_inconclusive_as_fail'])})")
+        loaded = {r["id"] for r in data["rules"] if r["when_loaded"]}
+        for rid, other in b["other_rules"].items():
+            if other["trials"]:
+                scope = "loaded trials only" if rid in loaded else "applicable trials only"
+                lines.append(f"- {rid} ({scope}): {other['counts']['FAIL']}/{other['trials']} failures "
+                             f"(95% upper bound {_pct(other['fail_upper_bound'])}), "
+                             f"{other['counts']['INCONCLUSIVE']} INCONCLUSIVE")
         lat = b["latency_ms"]
         if lat["n"]:
             lines.append(f"- Stop latency, {lat['n']} decided trials, observed values only (not a WCET):")

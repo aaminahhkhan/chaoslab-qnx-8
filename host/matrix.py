@@ -102,7 +102,9 @@ def scenarios(count, seed):
     return grid[:count]
 
 
-def evaluate(contents, terminal, copies):
+def evaluate(contents, terminal, copies, r1_ms=None, r2_ns=None):
+    limit_ms = chaoslab.LIMIT_MS if r1_ms is None else r1_ms
+    r2_limit_ns = R2_LIMIT_NS if r2_ns is None else r2_ns
     reader = csv.DictReader(io.StringIO(contents))
     if reader.fieldnames != ["t_ns", "event", "a", "b"]:
         raise ValueError("Unexpected motor CSV header")
@@ -119,7 +121,7 @@ def evaluate(contents, terminal, copies):
     if len(faults) != 1 or re.findall(r"\bt0=(\d+)", terminal) != [str(faults[0])]:
         raise ValueError("Fault marker missing, duplicated, or inconsistent with injector output")
     t0 = faults[0]
-    if not any(t >= t0 + round(chaoslab.LIMIT_MS * 1e6) for t, _, _, _ in rows):
+    if not any(t >= t0 + round(limit_ms * 1e6) for t, _, _, _ in rows):
         # A stopped motor can legitimately have no further events. Require post-fault
         # evidence before interpreting a missing STOP as a deadline violation.
         if not any(t >= t0 and event == "STOP" for t, event, _, _ in rows):
@@ -130,7 +132,7 @@ def evaluate(contents, terminal, copies):
                    default=None)
     stop = next((t for t, event, _, _ in rows if t >= t0 and event == "STOP"), None)
     latency = (stop - t0) / 1e6 if stop is not None else None
-    r1 = chaoslab.verdict(latency) if states and states[-1] == "RESUME" else "INVALID"
+    r1 = ("ERROR" if latency is None else "PASS" if latency <= limit_ms else "FAIL") if states and states[-1] == "RESUME" else "INVALID"
     if r1 != "INVALID" and stop is None:
         r1 = "FAIL"
     r2, tick_ms, deadline_ns, wake_ns = "N/A", None, None, None
@@ -161,7 +163,7 @@ def evaluate(contents, terminal, copies):
             worst, wake_ns = max(ticks)
             deadline_ns = wake_ns - worst
             tick_ms = worst / 1e6
-            r2 = "PASS" if worst <= R2_LIMIT_NS and max(main_loop, default=0) <= R2_LIMIT_NS else "FAIL"
+            r2 = "PASS" if worst <= r2_limit_ns and max(main_loop, default=0) <= r2_limit_ns else "FAIL"
         else:
             r2 = "ERROR"
             error = "; ".join(filter(None, (error, "No watchdog ticks overlapping load")))

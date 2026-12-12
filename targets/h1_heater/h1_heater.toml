@@ -1,0 +1,111 @@
+# Second independent target (hardening H1): a heater guard that switches the heater off when its temperature feeder dies.
+# The programs in this folder know nothing about ChaosLab except that the guard includes the three-line probe header
+# (target/chaoslab_probe.h) and calls chaoslab_probe_safe_state() when it switches the heater off.
+# The planted bug is a slow reaction: the buggy build polls the feeder every 40 ms, the fixed build every 5 ms.
+schema = 1
+
+[target]
+name = "h1_heater"
+planner = "feeder"
+tier_profile = "guard 58, feeder 52"
+frozen_limits = false
+stale_files = ["/tmp/h1_beat", "/tmp/h1_safe"]
+collect = []
+report_logs = ["feeder.log", "guard.log", "fault.log"]
+
+[adapter]
+kind = "probe"
+format = "line"
+file = "guard.log"
+
+[[artifact]]
+id = "feeder"
+source = "feeder.c"
+
+[[build]]
+name = "guard_slow"
+source = "heater_guard.c"
+flags = ["-DPOLL_MS=40"]
+role = "planted_bug"
+detected_by = "stop"
+
+[[build]]
+name = "guard_fast"
+source = "heater_guard.c"
+flags = ["-DPOLL_MS=5"]
+role = "candidate"
+
+[[step]]
+op = "start"
+id = "feeder"
+exec = "feeder"
+args = []
+log = "feeder.log"
+ready = "^FEEDER_READY$"
+
+[[step]]
+op = "start"
+id = "guard"
+exec = "${build}"
+args = []
+log = "guard.log"
+ready = "^GUARD_READY$"
+
+[[step]]
+op = "sleep"
+seconds = 0.3
+
+[[step]]
+op = "fault"
+
+[[step]]
+op = "sleep"
+seconds = 0.5
+
+[injector]
+exec = "chaoslab_inject"
+args = ["${signal}", "${planner_pid}", "${jitter_us}"]
+args_loaded = ["${signal}", "${planner_pid}", "${jitter_us}", "${deadline_ns}"]
+
+[[fault]]
+id = "kill"
+type = "signal"
+signal = "SIGKILL"
+
+[[fault]]
+id = "freeze"
+type = "signal"
+signal = "SIGSTOP"
+
+[[load]]
+id = "none"
+priority = 0
+copies = 0
+
+[[load]]
+id = "p10"
+priority = 10
+copies = 1
+
+[[load]]
+id = "p49"
+priority = 49
+copies = 1
+
+[[rules]]
+id = "stop"                      # the heater is switched off within 50 ms of the feeder failing
+kind = "stop_within"
+limit_ms = 50
+headline = true
+verdict_on_missing = "INCONCLUSIVE"
+
+[[rules]]
+id = "no_false_trip"             # the guard does not switch the heater off before any fault
+kind = "no_false_stop"
+verdict_on_missing = "INCONCLUSIVE"
+
+[campaign]
+seed = 5
+jitter_grid_us = [1000, 4000, 8000]
+jitter_max_us = 9900
+trial_timeout_s = 22

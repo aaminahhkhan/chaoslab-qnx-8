@@ -101,9 +101,9 @@ class ReportTests(unittest.TestCase):
         fixed = data["builds"]["motor_fixed"]
         self.assertEqual(fixed["attempts"], 20)
         self.assertEqual(fixed["verdict_counts"], {"PASS": 18, "FAIL": 1, "INCONCLUSIVE": 1})
-        self.assertEqual(fixed["r1"], {"PASS": 19, "FAIL": 0, "INCONCLUSIVE": 1})
-        self.assertEqual(fixed["r2"]["FAIL"], 1)
-        self.assertEqual(data["builds"]["motor_buggy"]["r1"]["FAIL"], 20)
+        self.assertEqual(fixed["primary"], {"PASS": 19, "FAIL": 0, "INCONCLUSIVE": 1})
+        self.assertEqual(fixed["other_rules"]["R2"]["counts"]["FAIL"], 1)
+        self.assertEqual(data["builds"]["motor_buggy"]["primary"]["FAIL"], 20)
         self.assertEqual(data["excluded"], 0)
         self.assertEqual(data["retried"], 0)
 
@@ -114,7 +114,7 @@ class ReportTests(unittest.TestCase):
 
     def test_upper_bound_and_observed_statistics(self):
         fixed = self.report()["data"]["builds"]["motor_fixed"]
-        self.assertAlmostEqual(fixed["r1_fail_upper_bound"], er.cp_upper(0, 19), places=9)
+        self.assertAlmostEqual(fixed["primary_fail_upper_bound"], er.cp_upper(0, 19), places=9)
         lat = fixed["latency_ms"]
         self.assertEqual((lat["min"], lat["max"]), (10.0, 29.0))
         self.assertEqual(lat["p99"], "insufficient samples (need 500)")
@@ -132,7 +132,7 @@ class ReportTests(unittest.TestCase):
 
     def test_report_for_the_buggy_build_uses_a_detection_lower_bound(self):
         buggy = self.report()["data"]["builds"]["motor_buggy"]
-        self.assertAlmostEqual(buggy["r1_detection_lower_bound"], er.cp_lower(20, 20), places=9)
+        self.assertAlmostEqual(buggy["primary_detection_lower_bound"], er.cp_lower(20, 20), places=9)
 
     def test_missing_ledger_or_wrong_limits_is_an_infrastructure_error(self):
         run = make_run(sample_rows(), 20)

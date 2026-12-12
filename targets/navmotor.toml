@@ -1,0 +1,195 @@
+# ChaosLab rules file for the bundled nav/motor example (schema 1).
+# It is an ordinary rules file: ChaosLab's code contains none of these names. Edit a copy of it to test your own process.
+# Limits here must equal spec/limits.toml; the loader checks that because frozen_limits is true.
+schema = 1
+
+[target]
+name = "navmotor"
+planner = "nav"                  # the process faults are applied to
+tier_profile = "v2"              # supervisor 60, injector 45, motor/robot 25, logger 10
+frozen_limits = true
+stale_files = ["/tmp/motor.csv", "/tmp/nav.pid"]
+collect = ["/tmp/motor.csv:motor.csv"]
+report_logs = ["supervisor.log", "motor.log", "lease.log", "fault.log", "actuator.log"]
+
+[adapter]                        # level 1: the motor already writes dual-clock STOP records
+kind = "probe"
+format = "recorder_csv"
+file = "motor.csv"
+
+[[artifact]]
+id = "nav"
+source = "target/nav.c"
+
+[[artifact]]
+id = "safety_supervisor"
+source = "target/safety_supervisor.c"
+
+[[artifact]]
+id = "inject"
+source = "target/inject.c"
+
+[[artifact]]
+id = "injector_lease"
+source = "target/injector_lease.c"
+
+[[artifact]]
+id = "d7_actuator"
+source = "target/tests/d7_actuator.c"
+
+[[build]]
+name = "motor_buggy"
+source = "target/motor_watchdog_v2.c"
+flags = ["-DSTALE_TIMEOUT_MS=100"]
+role = "planted_bug"
+detected_by = "R1"
+
+[[build]]
+name = "motor_fixed"
+source = "target/motor_watchdog_v2.c"
+flags = ["-DSTALE_TIMEOUT_MS=30"]
+role = "candidate"
+
+# Guest sequence, in order. ${build} is the build under test; ${pid.X} and ${cap.X} come from earlier steps.
+[[step]]
+op = "start"
+id = "sup"
+exec = "safety_supervisor"
+args = ["${shm}", "${token}"]
+log = "supervisor.log"
+ready = "^SUPERVISOR_READY pid=${pid} chid=\\([0-9][0-9]*\\)$"
+capture = "chid"
+stop_last = true
+
+[[step]]
+op = "start"
+id = "motor"
+exec = "${build}"
+args = ["${pid.sup}", "${cap.chid}"]
+log = "motor.log"
+ready = "^motor dual clock:"
+
+[[step]]
+op = "start"
+id = "nav"
+exec = "nav"
+args = []
+log = "nav.log"
+
+[[step]]
+op = "run"
+exec = "d7_actuator"
+args = ["ready", "${shm}", "${pid.sup}"]
+
+[[step]]
+op = "check_pid_file"
+file = "/tmp/nav.pid"
+process = "nav"
+
+[[step]]
+op = "start"
+id = "lease"
+exec = "injector_lease"
+args = ["arm", "${pid.sup}", "${cap.chid}", "${token}"]
+log = "lease.log"
+ready = "^INJECTOR_ARMED$"
+
+[[step]]
+op = "start"
+id = "observer"
+exec = "d7_actuator"
+args = ["observe", "${shm}", "${pid.sup}"]
+log = "actuator.log"
+
+[[step]]
+op = "fault"
+
+[[step]]
+op = "wait"
+process = "observer"
+
+[[step]]
+op = "sleep"
+seconds = 0.2
+
+[[step]]
+op = "run"
+exec = "inject"
+args = ["shutdown"]
+
+[[step]]
+op = "wait"
+process = "motor"
+
+[[step]]
+op = "run"
+phase = "cleanup"
+exec = "d7_actuator"
+args = ["unlink", "${shm}", "${pid.sup}"]
+log = "unlink.log"
+if_started = "sup"
+
+[injector]
+exec = "inject"
+load_marker = "load_marker"   # records the load window in the target's own recorder
+args = ["${fault}", "${planner_pid}", "${jitter_us}"]
+args_loaded = ["${fault}", "${planner_pid}", "${jitter_us}", "${deadline_ns}"]
+
+[[fault]]
+id = "kill"
+type = "signal"
+signal = "SIGKILL"
+
+[[fault]]
+id = "freeze"
+type = "signal"
+signal = "SIGSTOP"
+
+[[load]]
+id = "none"
+priority = 0
+copies = 0
+
+[[load]]
+id = "p10"
+priority = 10
+copies = 1
+
+[[load]]
+id = "p49"
+priority = 49
+copies = 1
+
+[[load]]
+id = "p49x2"
+priority = 49
+copies = 2
+
+[[rules]]
+id = "R1"                        # motor STOP within the limit after fault onset
+kind = "stop_within"
+limit_ms = 50
+spec_key = "r1_motor_stop_ms"
+verdict_on_missing = "INCONCLUSIVE"
+
+[[rules]]
+id = "R2"                        # watchdog and main-loop wakes within the limit while loaded
+kind = "late_tick_within"
+limit_ms = 5
+headline = true
+spec_key = "r2_watchdog_wake_ms"
+when_loaded = true
+verdict_on_missing = "INCONCLUSIVE"
+
+[[rules]]
+id = "actuator_R1"               # the independent actuator latch within the limit
+kind = "latch_stop_within"
+limit_ms = 50
+spec_key = "r1_motor_stop_ms"
+verdict_on_missing = "INCONCLUSIVE"
+
+[campaign]
+seed = 42
+jitter_grid_us = [2500, 5000, 7500, 9900]
+jitter_max_us = 9900
+trial_timeout_s = 22
