@@ -55,6 +55,24 @@ class RowAndBuildTests(unittest.TestCase):
         self.assertEqual(sv.build_verdict([p, i, f], IDS), "FAIL")
         self.assertEqual(sv.build_verdict([], IDS), "INCONCLUSIVE")
 
+    def test_row_with_no_applicable_rule_is_inconclusive_not_pass(self):
+        all_na = row(0, "b", r1="N/A", r2="N/A", act="N/A")
+        self.assertEqual(sv.row_verdict(all_na, IDS), "INCONCLUSIVE")
+        self.assertEqual(sv.row_verdict(dict(all_na, R1="FAIL"), IDS), "FAIL")
+        self.assertEqual(sv.build_verdict([all_na] * 40, IDS), "INCONCLUSIVE")
+
+    def test_build_below_minimum_trials_is_inconclusive_but_fail_stands(self):
+        p, f = row(0, "b"), row(1, "b", r1="FAIL")
+        self.assertEqual(sv.build_verdict([p] * 9, IDS, min_trials=10), "INCONCLUSIVE")
+        self.assertEqual(sv.build_verdict([p] * 10, IDS, min_trials=10), "PASS")
+        self.assertEqual(sv.build_verdict([p] * 3 + [f], IDS, min_trials=10), "FAIL")
+
+    def test_run_evaluation_applies_the_declared_minimum(self):
+        both = ("motor_buggy", "motor_fixed")
+        result = sv.evaluate_run(write_run(good(3), n=3), both, 3)
+        self.assertEqual(result["verdicts"], {"motor_buggy": "FAIL", "motor_fixed": "INCONCLUSIVE"})
+        self.assertEqual(result["exit_code"], 1)
+
     def test_exit_codes_for_all_four_values(self):
         self.assertEqual(sv.exit_code({"a": "PASS", "b": "PASS"}), 0)
         self.assertEqual(sv.exit_code({"a": "FAIL", "b": "PASS"}), 1)
@@ -68,15 +86,15 @@ class RunEvaluationTests(unittest.TestCase):
     both = ("motor_buggy", "motor_fixed")
 
     def test_complete_ledger_is_evaluated_per_build(self):
-        result = sv.evaluate_run(write_run(good(3)), self.both, 3)
+        result = sv.evaluate_run(write_run(good(30), n=30), self.both, 30)
         self.assertEqual(result["verdicts"], {"motor_buggy": "FAIL", "motor_fixed": "PASS"})
         self.assertEqual(result["exit_code"], 1)
-        self.assertEqual(result["counts"]["motor_fixed"], {"PASS": 3, "FAIL": 0, "INCONCLUSIVE": 0})
+        self.assertEqual(result["counts"]["motor_fixed"], {"PASS": 30, "FAIL": 0, "INCONCLUSIVE": 0})
         self.assertEqual(result["limits_sha256"], LIMITS_SHA256)
 
     def test_fixed_only_run_can_pass(self):
-        rows = [r for r in good(3) if r["build"] == "motor_fixed"]
-        result = sv.evaluate_run(write_run(rows, builds=("motor_fixed",)), ("motor_fixed",), 3)
+        rows = [r for r in good(30) if r["build"] == "motor_fixed"]
+        result = sv.evaluate_run(write_run(rows, builds=("motor_fixed",), n=30), ("motor_fixed",), 30)
         self.assertEqual((result["verdicts"], result["exit_code"]), ({"motor_fixed": "PASS"}, 0))
 
     def test_inconclusive_row_gives_exit_two_and_stays_visible(self):

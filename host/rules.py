@@ -259,11 +259,14 @@ def load(path, check_sources=True):
     _unique(data["load"], "[[load]]", "id")
 
     c = data["campaign"]
-    _check_keys(c, "[campaign]", ("seed", "jitter_grid_us", "jitter_max_us"), ("trial_timeout_s", "trials_per_cell"))
+    _check_keys(c, "[campaign]", ("seed", "jitter_grid_us", "jitter_max_us"), ("trial_timeout_s", "trials_per_cell", "min_trials"))
     c.setdefault("trial_timeout_s", 22)
+    c.setdefault("min_trials", 30)  # below this many trials per build a PASS is not claimed
     for key in ("seed", "jitter_max_us", "trial_timeout_s"):
         if isinstance(c[key], bool) or not isinstance(c[key], int) or c[key] < 0:
             raise RulesError(f"[campaign]: '{key}' must be a non-negative integer")
+    if isinstance(c["min_trials"], bool) or not isinstance(c["min_trials"], int) or c["min_trials"] < 1:
+        raise RulesError("[campaign]: 'min_trials' must be a positive integer")
     if not isinstance(c["jitter_grid_us"], list) or not all(isinstance(j, int) and 0 <= j <= c["jitter_max_us"]
                                                               for j in c["jitter_grid_us"]):
         raise RulesError("[campaign]: 'jitter_grid_us' must be a list of integers from 0 to jitter_max_us")
@@ -271,7 +274,7 @@ def load(path, check_sources=True):
     format_ = a["format"]
     for item in data["rules"]:
         _check_keys(item, "[[rules]]", ("id", "kind", "verdict_on_missing"),
-                    ("limit_ms", "faults", "when_loaded", "window_s", "spec_key", "headline"))
+                    ("limit_ms", "faults", "when_loaded", "window_s", "spec_key", "headline", "expect_cause"))
         _ident(item["id"], "[[rules]]")
         if item["kind"] not in RULE_KINDS:
             raise RulesError(f"[[rules]] {item['id']}: 'kind' must be one of {sorted(RULE_KINDS)}, got {item['kind']!r}")
@@ -284,6 +287,9 @@ def load(path, check_sources=True):
             _positive(item.get("limit_ms"), f"[[rules]] {item['id']}", "limit_ms")
         elif "limit_ms" in item:
             raise RulesError(f"[[rules]] {item['id']}: 'limit_ms' does not apply to no_false_stop")
+        if "expect_cause" in item and (item["kind"] != "latch_stop_within" or isinstance(item["expect_cause"], bool)
+                                       or not isinstance(item["expect_cause"], int)):
+            raise RulesError(f"[[rules]] {item['id']}: 'expect_cause' is an integer allowed only on latch_stop_within rules")
         item.setdefault("headline", False)
         item.setdefault("when_loaded", False)
         if not isinstance(item["headline"], bool):
@@ -294,6 +300,10 @@ def load(path, check_sources=True):
         if not set(_str_list(item["faults"], f"[[rules]] {item['id']}", "faults")) <= {f["id"] for f in data["fault"]}:
             raise RulesError(f"[[rules]] {item['id']}: 'faults' names a fault that is not declared")
     _unique(data["rules"], "[[rules]]", "id")
+    covered = {fid for item in data["rules"] for fid in item["faults"]}
+    for fault in data["fault"]:
+        if fault["id"] not in covered:
+            raise RulesError(f"[[fault]] {fault['id']}: no rule covers this fault, so it could never be judged")
     rule_ids = {r["id"] for r in data["rules"]}
     for item in data["build"]:
         if item["role"] == "planted_bug" and item["detected_by"] not in rule_ids:

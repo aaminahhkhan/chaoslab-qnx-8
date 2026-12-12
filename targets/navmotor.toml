@@ -183,12 +183,14 @@ verdict_on_missing = "INCONCLUSIVE"
 
 [[rules]]
 id = "actuator_R1"               # the independent actuator latch within the limit
+expect_cause = 2                 # the latch must record this stop cause, as in the original D7 qualification
 kind = "latch_stop_within"
 limit_ms = 50
 spec_key = "r1_motor_stop_ms"
 verdict_on_missing = "INCONCLUSIVE"
 
 [campaign]
+min_trials = 30                  # a build needs at least this many trials to be called PASS (FAIL stands at any count)
 seed = 42
 jitter_grid_us = [2500, 5000, 7500, 9900]
 jitter_max_us = 9900

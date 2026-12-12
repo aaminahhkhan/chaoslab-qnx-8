@@ -334,3 +334,66 @@ class NoSpecialCasingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class QualifiedFlagTests(unittest.TestCase):
+    """The campaign's qualified flag must stay exactly as strict as the original D7 rule, declared in the rules file."""
+
+    def row(self, build, **kw):
+        base = dict(build=build, R1="PASS", R2="PASS", actuator_R1="PASS", actuator_cause=2, error="", prefault_stops=0)
+        base.update(kw)
+        return base
+
+    def test_expected_cause_is_declared_in_the_bundled_file(self):
+        self.assertEqual(rl.load(BUNDLED).rule("actuator_R1")["expect_cause"], 2)
+
+    def test_expect_cause_only_on_latch_rules(self):
+        with self.assertRaises(rl.RulesError) as caught:
+            rl.load(mutate('limit_ms = 50\nspec_key = "r1_motor_stop_ms"\nverdict_on_missing = "INCONCLUSIVE"\n\n[[rules]]\nid = "R2"',
+                           'limit_ms = 50\nspec_key = "r1_motor_stop_ms"\nexpect_cause = 2\nverdict_on_missing = "INCONCLUSIVE"\n\n[[rules]]\nid = "R2"'))
+        self.assertIn("expect_cause", str(caught.exception))
+
+    def test_qualified_matches_the_original_d7_rule(self):
+        import supervised_campaign as sc
+        t = rl.load(BUNDLED)
+        self.assertTrue(sc.qualified(t, self.row("motor_fixed")))
+        self.assertTrue(sc.qualified(t, self.row("motor_buggy", R1="FAIL")))
+        self.assertFalse(sc.qualified(t, self.row("motor_fixed", actuator_cause=4)))
+        self.assertFalse(sc.qualified(t, self.row("motor_buggy", R1="FAIL", actuator_cause=4)))
+        self.assertFalse(sc.qualified(t, self.row("motor_buggy", R1="FAIL", R2="FAIL")))
+        self.assertFalse(sc.qualified(t, self.row("motor_buggy", R1="FAIL", actuator_R1="FAIL")))
+        self.assertFalse(sc.qualified(t, self.row("motor_buggy", R1="PASS")))
+        self.assertFalse(sc.qualified(t, self.row("motor_fixed", prefault_stops=1)))
+        self.assertFalse(sc.qualified(t, self.row("motor_fixed", error="x")))
+        self.assertFalse(sc.qualified(t, self.row("motor_fixed", actuator_cause=None)))
+
+
+class FaultCoverageTests(unittest.TestCase):
+    """Audit fix: every declared fault must be covered by at least one rule, or the loader refuses the file."""
+
+    def test_fault_with_no_rule_is_rejected(self):
+        text = BUNDLED.read_text()
+        for rid in ("R1", "R2", "actuator_R1"):
+            text = text.replace(f'id = "{rid}"', f'id = "{rid}"\nfaults = ["kill"]', 1)
+        path = scratch() / "uncovered.toml"
+        path.write_text(text)
+        with self.assertRaises(rl.RulesError) as caught:
+            rl.load(path)
+        self.assertIn("freeze", str(caught.exception))
+
+    def test_bundled_files_cover_every_fault(self):
+        for path in [BUNDLED, *sorted((ROOT / "targets" / "h1_heater").glob("*.toml"))]:
+            rl.load(path)
+
+
+class MinimumTrialsDeclarationTests(unittest.TestCase):
+    def test_default_is_declared_and_positive(self):
+        self.assertEqual(rl.load(BUNDLED).campaign["min_trials"], 30)
+
+    def test_declared_value_is_read_and_must_be_positive_integer(self):
+        path = mutate("min_trials = 30", "min_trials = 50")
+        self.assertEqual(rl.load(path).campaign["min_trials"], 50)
+        for bad in ("0", "-3", "true", '"x"', "2.5"):
+            with self.assertRaises(rl.RulesError) as caught:
+                rl.load(mutate("min_trials = 30", f"min_trials = {bad}"))
+            self.assertIn("min_trials", str(caught.exception))

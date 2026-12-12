@@ -108,13 +108,16 @@ def parse_repeat(target, text):
 
 
 def qualified(target, row):
-    """A trial is as the rules file expects: the planted-bug build trips its rule, a candidate passes every rule."""
-    verdicts = [row.get(rule_id) for rule_id in target.rule_ids]
+    """As strict as the original D7 rule, now declared in the rules file: no error or pre-fault stop, any declared
+    expect_cause matched, the planted-bug build trips its rule, and every other rule on every build passes."""
     if row.get("error") or row.get("prefault_stops"):
         return False
-    if target.roles[row["build"]] == "planted_bug":
-        return row.get(target.detected_by(row["build"])) == "FAIL"
-    return all(v in ("PASS", "N/A") for v in verdicts)
+    for rule in target.rules:
+        if "expect_cause" in rule and row.get("actuator_cause") != rule["expect_cause"]:
+            return False
+    planted = target.roles[row["build"]] == "planted_bug"
+    detect = target.detected_by(row["build"]) if planted else None
+    return all((row.get(r) == "FAIL") if r == detect else row.get(r) in ("PASS", "N/A") for r in target.rule_ids)
 
 
 def main(argv=None):

@@ -21,14 +21,17 @@ def row_verdict(row, rule_ids):
         return "FAIL"
     if row.get("error") or any(v not in ("PASS", "N/A") for v in values):
         return "INCONCLUSIVE"
+    if all(v == "N/A" for v in values):
+        return "INCONCLUSIVE"  # no rule applied to this trial, so nothing was checked
     return "PASS"
 
 
-def build_verdict(rows, rule_ids):
+def build_verdict(rows, rule_ids, min_trials=1):
+    """FAIL stands at any count (one counterexample is decisive); PASS needs at least min_trials trials."""
     verdicts = {row_verdict(r, rule_ids) for r in rows}
     if "FAIL" in verdicts:
         return "FAIL"
-    if not rows or "INCONCLUSIVE" in verdicts:
+    if len(rows) < min_trials or "INCONCLUSIVE" in verdicts:
         return "INCONCLUSIVE"
     return "PASS"
 
@@ -74,7 +77,7 @@ def evaluate_run(run_dir, builds, cases):
         ids_seen = sorted(r.get("scenario_id") for r in items)
         if ids_seen != list(range(cases)):
             raise InfraError(f"{build}: expected trials 0..{cases - 1} exactly once, found {len(ids_seen)} rows")
-    verdicts = {b: build_verdict(items, ids) for b, items in per_build.items()}
+    verdicts = {b: build_verdict(items, ids, target.campaign["min_trials"]) for b, items in per_build.items()}
     counts = {b: {v: sum(row_verdict(r, ids) == v for r in items) for v in VERDICTS} for b, items in per_build.items()}
     roles = {b: target.roles[b].replace("_", "-") for b in per_build}
     measures = {b: {rid: _tally([r for r in items if r.get(rid) != "N/A"], rid) for rid in ids}

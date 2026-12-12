@@ -105,6 +105,7 @@ kind = "no_false_stop"
 verdict_on_missing = "INCONCLUSIVE"
 
 [campaign]
+min_trials = 30                  # a build needs at least this many trials to be called PASS (FAIL stands at any count)
 seed = 5
 jitter_grid_us = [1000, 4000, 8000]
 jitter_max_us = 9900
