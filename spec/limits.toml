@@ -1,0 +1,20 @@
+# Prospective baseline created after the KVM audit. This file did not exist during the run.
+[rules]
+r1_motor_stop_ms = 50.0
+r2_watchdog_wake_ms = 5.0
+r3_nav_recovery_ms = 2000.0
+
+[calibration]
+quiet_reference_path = "results/runs/d1_calibration_Fu6os4/d1.json"
+quiet_reference_sha256 = "e4b659bda913323892d490c6e3af39bc8ed99d234d58acce1269ffb9016fd8a5"
+quiet_max_absolute_margin_ms = 1.0
+
+[calibration.allowance_ms]
+"5" = 2.786711
+"10" = 2.863076
+"20" = 4.584871
+"40" = 3.747708
+"80" = 3.898413
+"120" = 3.736308
+"160" = 5.011624
+"200" = 6.220440

@@ -1,0 +1,17 @@
+{
+  "project": "ChaosLab",
+  "build": "motor_fixed_r2_v2",
+  "scenario": "CPU contention / navigation starvation",
+  "cpu_hogs": 2,
+  "hog_priority": 49,
+  "motor_main_priority": 30,
+  "motor_tick_priority": 50,
+  "stale_timeout_ms": 30,
+  "navigation_gap_ms": 14371.781,
+  "gap_start_ns": 7006489487302,
+  "gap_end_ns": 7020861268654,
+  "motor_running_before_gap": true,
+  "stop_recorded_during_gap": false,
+  "safety_result": "FAIL",
+  "source_csv": "results/runs/r2_v2_marked_load49_01/motor.csv"
+}

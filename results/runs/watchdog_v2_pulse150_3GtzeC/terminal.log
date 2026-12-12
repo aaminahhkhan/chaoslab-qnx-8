@@ -1,0 +1,17 @@
+Previous guest files preserved in /tmp/watchdog_v2_pulse_previous.28868628
+motor watchdog: stale timeout 30 ms
+LOAD_START recorded: id=101 t_ns=9757647567856
+ChaosLab hog started: priority=49 duration=150ms
+ChaosLab hog started: priority=49 duration=150ms
+Load interval: start_ns=9757713856433 end_ns=9757863910392
+ChaosLab hog finished
+Elapsed: 0.150 seconds
+Iterations: 518041
+Load interval: start_ns=9757715848837 end_ns=9757865882387
+ChaosLab hog finished
+Elapsed: 0.150 seconds
+Iterations: 491437
+LOAD_END recorded: id=102 t_ns=9757932115344
+motor replied: status=0 value=1203
+nav: MsgSend: No such process
+1204 36793 /tmp/motor.csv
