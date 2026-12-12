@@ -229,5 +229,37 @@ class TraceAndReplayTests(unittest.TestCase):
             rd.replay_plan(parsed)
 
 
+class ReplayCliTests(unittest.TestCase):
+    def files(self, tmp, second_rows=None, second_head=None):
+        from pathlib import Path
+        head, rows = healthy()
+        a = Path(tmp) / "a.txt"
+        a.write_text(render(head, rows))
+        b = Path(tmp) / "b.txt"
+        b.write_text(render(second_head or head, second_rows or rows))
+        return a, b
+
+    def test_replay_cli_matches_same_seed_rerun_and_writes_timeline(self):
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = self.files(tmp)
+            out = Path(tmp) / "timeline.json"
+            self.assertEqual(rd.main(["replay", str(a), str(b), "--out", str(out)]), 0)
+            result = json.loads(out.read_text())
+            self.assertTrue(result["comparison"]["match"])
+            self.assertEqual(result["original"]["seed"], 42)
+            self.assertEqual(result["original"]["timeline"][0]["t_ms"], 0.0)
+
+    def test_replay_cli_fails_on_different_key_events(self):
+        import tempfile
+        head, rows = healthy()
+        rows = [dict(r) for r in rows]
+        rows[-1]["a"] = 2
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = self.files(tmp, second_rows=rows)
+            self.assertEqual(rd.main(["replay", str(a), str(b)]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

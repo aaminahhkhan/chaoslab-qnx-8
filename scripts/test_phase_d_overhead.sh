@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Phase D: matched recorder-on (ring + Tier-4 drain) vs recorder-off stop-latency trials on the QNX KVM guest.
-# Usage: scripts/test_phase_d_overhead.sh [TRIALS_PER_VARIANT]   (default 40; variants alternate order)
+# Usage: scripts/test_phase_d_overhead.sh [TRIALS_PER_VARIANT]   (default 40)
+# Variants off / ring (ring, no drain) / on (ring + Tier-4 drain). The order of the three variants in each
+# block and the robot start delay (0-4 ms, to randomise the supervisor/robot timer phase) come from a
+# seeded host schedule (seed 20261212), so no variant is tied to a fixed launch phase.
 set -eo pipefail
 source ~/qnx800/qnxsdp-env.sh
 source scripts/env.sh
@@ -27,18 +30,30 @@ for program in sup_on sup_off robot_sim flight_drain flight_fault; do
     cmp "$out/$program" "$out/$program.deployed"
 done
 sha256sum spec/limits.toml "$out"/*.deployed > "$out/deployed.sha256"
+schedule=$(python3 - "$N" <<'PY'
+import random, sys
+rng = random.Random(20261212)
+for i in range(1, int(sys.argv[1]) + 1):
+    order = ["off", "ring", "on"]
+    rng.shuffle(order)
+    for variant in order:
+        print(f"{i}:{variant}:{rng.randrange(5)}")
+PY
+)
+printf '%s\n' "$schedule" > "$out/schedule.txt"
 rc=0
-timeout $((N * 2 * 14 + 120)) ssh -oBatchMode=yes -oStrictHostKeyChecking=yes -p "$QPORT" "root@$QIP" \
-    "cd '$guest' && N='$N' COMMIT='$commit' sh -s" <<'EOF' > "$out/trials.raw" 2>&1 || rc=$?
+timeout $((N * 3 * 14 + 120)) ssh -oBatchMode=yes -oStrictHostKeyChecking=yes -p "$QPORT" "root@$QIP" \
+    "cd '$guest' && N='$N' COMMIT='$commit' SCHEDULE='$(tr '\n' ' ' < "$out/schedule.txt")' sh -s" <<'EOF' > "$out/trials.raw" 2>&1 || rc=$?
 set -e
 if pidin ar | awk '$2 ~ /\/(robot_sim|safety_supervisor|sup_on|sup_off|flight_drain|motor[^/ ]*|nav|hog[^/ ]*)$/ {f=1} END {exit !f}'; then
     echo "Dedicated guest must be idle"; exit 1
 fi
 run_one() {
-    v=$1; i=$2
+    v=$1; i=$2; d=$3
     shm="/ov-$v-$i-$$"
     sup= robot= cmds= drain=
-    ./sup_$v "$shm" > sup.log 2>&1 &
+    bin=$v; if [ "$v" = ring ]; then bin=on; fi
+    ./sup_$bin "$shm" > sup.log 2>&1 &
     sup=$!
     sleep 1
     chid=$(sed -n "s/^SUPERVISOR_READY pid=$sup chid=\([0-9][0-9]*\)$/\1/p" sup.log)
@@ -48,6 +63,7 @@ run_one() {
             --meta tier_profile=60/45/30/25/10 > drain.log 2>&1 &
         drain=$!
     fi
+    sleep 0.00$d
     ./robot_sim "$sup" "$chid" > robot.log 2>&1 &
     robot=$!
     sleep 1
@@ -66,12 +82,9 @@ run_one() {
     for p in $cmds $robot $drain $sup; do wait "$p" 2>/dev/null || :; done
     rm -f "/dev/shmem$shm" "/dev/shmem$shm-fr" "d-$i.txt"
 }
-i=1
-while [ "$i" -le "$N" ]; do
-    if [ $((i % 2)) = 1 ]; then first=off; second=on; else first=on; second=off; fi
-    run_one "$first" "$i"
-    run_one "$second" "$i"
-    i=$((i+1))
+for item in $SCHEDULE; do
+    i=${item%%:*}; rest=${item#*:}; v=${rest%%:*}; d=${rest#*:}
+    run_one "$v" "$i" "$d"
 done
 EOF
 printf 'ssh_rc=%s\n' "$rc"

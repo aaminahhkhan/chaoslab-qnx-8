@@ -7,7 +7,7 @@ import statistics
 
 from dual_clock import ClockStamp, latency_bounds
 
-_LINE = re.compile(r"^TRIAL variant=(on|off) index=(\d+) hz=(\d+) before=(\d+),(\d+),(\d+) "
+_LINE = re.compile(r"^TRIAL variant=(on|off|ring) index=(\d+) hz=(\d+) before=(\d+),(\d+),(\d+) "
                    r"after=(\d+),(\d+),(\d+) stop=(\d+),(\d+),(\d+) cause=(\d+)$")
 HEARTBEAT_CAUSE = 1
 
@@ -44,7 +44,7 @@ def _bootstrap_diff(on, off, seed, rounds=4000):
 
 def analyze(trials, r1_ms, threshold_ms=1.0, minimum=30, seed=7):
     limit_ns = r1_ms * 1_000_000
-    per = {"on": [], "off": []}
+    per = {"on": [], "off": [], "ring": []}
     stats, notes = {}, []
     invalid = 0
     for t in trials:
@@ -71,6 +71,8 @@ def analyze(trials, r1_ms, threshold_ms=1.0, minimum=30, seed=7):
                                   p95_ms=_percentile(mids, 0.95), p99_ms=_percentile(mids, 0.99),
                                   max_ms=mids[-1])
         verdict_fail |= fails > 0
+        if not rows and variant == "ring":
+            continue
         if len(rows) < minimum:
             notes.append(f"{variant}: {len(rows)} trials is below the minimum of {minimum}")
         if straddle:
@@ -79,20 +81,27 @@ def analyze(trials, r1_ms, threshold_ms=1.0, minimum=30, seed=7):
             notes.append(f"{variant}: {odd_cause} trial(s) latched a cause other than heartbeat")
     ci = None
     over = False
+    comparisons = {}
+    for variant in ("ring", "on"):
+        if per[variant] and per["off"]:
+            low, high = _bootstrap_diff([(r["lo"] + r["hi"]) / 2e6 for r in per[variant]],
+                                        [(r["lo"] + r["hi"]) / 2e6 for r in per["off"]], seed)
+            comparisons[variant] = (low, high)
+            if low > threshold_ms:
+                verdict_fail = True
+                notes.append(f"recorder overhead exceeds the threshold for variant {variant}")
+            elif high >= threshold_ms:
+                notes.append(f"overhead interval straddles the threshold for variant {variant}")
+                over = True
     if per["on"] and per["off"]:
-        ci = _bootstrap_diff([(r["lo"] + r["hi"]) / 2e6 for r in per["on"]],
-                             [(r["lo"] + r["hi"]) / 2e6 for r in per["off"]], seed)
-        if ci[0] > threshold_ms:
-            verdict_fail = True
-            notes.append("recorder overhead exceeds the threshold")
-        elif ci[1] >= threshold_ms:
-            notes.append("overhead interval straddles the threshold")
-            over = True
+        ci = comparisons["on"]
+    elif not comparisons:
+        notes.append("need the off variant and at least one recorder variant")
     if verdict_fail:
         verdict = "FAIL"
-    elif notes or ci is None:
+    elif notes or not comparisons:
         verdict = "INCONCLUSIVE"
     else:
         verdict = "PASS"
-    return {"verdict": verdict, "notes": notes, "variants": stats, "median_diff_ci_ms": ci,
+    return {"verdict": verdict, "notes": notes, "variants": stats, "median_diff_ci_ms": ci, "comparisons": comparisons,
             "threshold_ms": threshold_ms, "inconclusive_overhead": over}

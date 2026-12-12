@@ -189,6 +189,21 @@ def read_fault_log(path):
     return {"hz": hz, "before": (b1, c1, a1), "after": (b2, c2, a2), "cause": int(observed[0])}
 
 
+def _replay_command(args):
+    try:
+        plans = [replay_plan(parse_dump(path.read_text())) for path in (args.original, args.rerun)]
+        comparison = compare_replay(*plans)
+    except (ValueError, OSError) as error:
+        print("replay FAIL", error)
+        return 1
+    if args.out:
+        args.out.write_text(json.dumps({"original": plans[0], "rerun": plans[1], "comparison": comparison,
+                                        "note": "order and cause only; timestamps are never compared"},
+                                       indent=2) + "\n")
+    print("replay", "MATCH" if comparison["match"] else "MISMATCH", comparison["reasons"])
+    return 0 if comparison["match"] else 1
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -196,7 +211,13 @@ def main(argv=None):
     verify.add_argument("dump", type=Path)
     verify.add_argument("--fault-log", type=Path)
     verify.add_argument("--out", type=Path)
+    replay = sub.add_parser("replay")
+    replay.add_argument("original", type=Path)
+    replay.add_argument("rerun", type=Path)
+    replay.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
+    if args.command == "replay":
+        return _replay_command(args)
     try:
         dump = parse_dump(args.dump.read_text())
         fault = read_fault_log(args.fault_log) if args.fault_log else None
