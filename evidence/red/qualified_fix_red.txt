@@ -1,0 +1,4 @@
+ERROR: test_expected_cause_is_declared_in_the_bundled_file (tests.test_rules_loader.QualifiedFlagTests.test_expected_cause_is_declared_in_the_bundled_file)
+FAIL: test_qualified_matches_the_original_d7_rule (tests.test_rules_loader.QualifiedFlagTests.test_qualified_matches_the_original_d7_rule)
+Ran 3 tests in 0.018s
+FAILED (failures=1, errors=1)

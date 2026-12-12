@@ -1,0 +1,28 @@
+{
+ "results/runs/s6_navmotor_seed11/supervised_d7_ehfuz6ai": {
+  "run": "s6_navmotor_seed11/supervised_d7_ehfuz6ai",
+  "recorded_qualified": true,
+  "recomputed_qualified": false,
+  "rule": "targets/navmotor.toml at 6c89008 (expect_cause=2)",
+  "actuator_causes": [
+   2,
+   4
+  ],
+  "rows": 20,
+  "rows_failing_rule": 4,
+  "note": "completion.json left untouched; its qualified flag was written by the loosened rule and is not authoritative"
+ },
+ "results/runs/s6_final/navmotor/supervised_d7_dfz59fz_": {
+  "run": "s6_final/navmotor/supervised_d7_dfz59fz_",
+  "recorded_qualified": true,
+  "recomputed_qualified": false,
+  "rule": "targets/navmotor.toml at 6c89008 (expect_cause=2)",
+  "actuator_causes": [
+   2,
+   4
+  ],
+  "rows": 20,
+  "rows_failing_rule": 4,
+  "note": "completion.json left untouched; its qualified flag was written by the loosened rule and is not authoritative"
+ }
+}

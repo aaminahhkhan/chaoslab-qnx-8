@@ -1,0 +1,27 @@
+EE..
+======================================================================
+ERROR: test_blackbox_file_loads_at_level_zero_with_a_watcher_in_the_script (tests.test_rules_loader.BlackboxAdapterTests.test_blackbox_file_loads_at_level_zero_with_a_watcher_in_the_script)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_rules_loader.py", line 243, in test_blackbox_file_loads_at_level_zero_with_a_watcher_in_the_script
+    target = rl.load(self.load(self.text()))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 300, in load
+    _validate_steps(data, names)
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 381, in _validate_steps
+    raise RulesError("[adapter]: 'subject' must name a process the file starts")
+rules.RulesError: [adapter]: 'subject' must name a process the file starts
+
+======================================================================
+ERROR: test_blackbox_verdict_carries_the_polling_uncertainty (tests.test_rules_loader.BlackboxAdapterTests.test_blackbox_verdict_carries_the_polling_uncertainty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_rules_loader.py", line 264, in test_blackbox_verdict_carries_the_polling_uncertainty
+    self.assertEqual(probe.stop_within(fault, stamp, 40, "INCONCLUSIVE", extra_ns=2_000_000)["verdict"],
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: stop_within() got an unexpected keyword argument 'extra_ns'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+FAILED (errors=2)

@@ -1,0 +1,37 @@
+id   before     after      what
+M01  KILLED     KILLED     row FAIL ignored
+M02  KILLED     KILLED     all-N/A row passes
+M03  KILLED     KILLED     minimum-trials gate off
+M04  KILLED     KILLED     FAIL exits 0
+M05  KILLED     KILLED     frozen-limits ledger check off
+M06  KILLED     KILLED     missing or duplicate trials accepted
+M07  SURVIVED   KILLED     rules-hash check off
+M08  KILLED     KILLED     uncovered fault accepted
+M09  SURVIVED   KILLED     spec_key not required under frozen limits
+M10  KILLED     KILLED     frozen limit mismatch accepted
+M11  KILLED     KILLED     expected cause ignored in qualified
+M12  SURVIVED   SURVIVED   non-empty --out accepted
+M20  KILLED     KILLED     clock regression not detected
+M21  SURVIVED   KILLED     non-increasing sequence accepted
+M22  KILLED     KILLED     unreported gaps accepted
+M23  SURVIVED   KILLED     latency FAIL via fault clock ignored
+M24  SURVIVED   KILLED     latency straddle ignored
+M27  SURVIVED   KILLED     every fixed trial counted as pass
+M28  KILLED     KILLED     every buggy trial counted as fail
+M30  SURVIVED   KILLED     initial verdict PASS
+M31  SURVIVED   KILLED     R1 INCONCLUSIVE override off
+M34  SURVIVED   KILLED     report self-lint skipped
+M17  SURVIVED   KILLED     WCET lint off
+M18  KILLED     KILLED     overclaiming-word lint off
+M40  KILLED     KILLED     OVER LIMIT never shown
+M41  KILLED     KILLED     margin sign wrong
+M42  SURVIVED   KILLED     histogram bin shifted
+M43  KILLED     KILLED     unknown verdict shown as is
+M44  SURVIVED   KILLED     unreadable ledger lines uncounted
+M45  KILLED     KILLED     partial line not reported
+M50  KILLED     KILLED     overhead FAIL never raised
+M51  SURVIVED   KILLED     straddling overhead not INCONCLUSIVE
+M52  KILLED     KILLED     notes do not stop a PASS
+M53  KILLED     KILLED     R1 failures in a variant ignored
+
+M12 (non-empty --out) is closed by A7, the next commit. Mutation script: scripts/mutation_check.py

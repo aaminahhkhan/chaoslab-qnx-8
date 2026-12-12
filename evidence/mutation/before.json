@@ -1,0 +1,248 @@
+{
+ "mutants": [
+  {
+   "id": "M01",
+   "file": "host/suite_verdict.py",
+   "what": "row FAIL ignored",
+   "status": "KILLED",
+   "detail": "FAILED (failures=12)"
+  },
+  {
+   "id": "M02",
+   "file": "host/suite_verdict.py",
+   "what": "all-N/A row passes",
+   "status": "KILLED",
+   "detail": "FAILED (failures=1)"
+  },
+  {
+   "id": "M03",
+   "file": "host/suite_verdict.py",
+   "what": "minimum-trials gate off",
+   "status": "KILLED",
+   "detail": "FAILED (failures=3)"
+  },
+  {
+   "id": "M04",
+   "file": "host/suite_verdict.py",
+   "what": "FAIL exits 0",
+   "status": "KILLED",
+   "detail": "FAILED (failures=5)"
+  },
+  {
+   "id": "M05",
+   "file": "host/suite_verdict.py",
+   "what": "frozen-limits ledger check off",
+   "status": "KILLED",
+   "detail": "FAILED (failures=2)"
+  },
+  {
+   "id": "M06",
+   "file": "host/suite_verdict.py",
+   "what": "missing or duplicate trials accepted",
+   "status": "KILLED",
+   "detail": "FAILED (failures=2)"
+  },
+  {
+   "id": "M07",
+   "file": "host/suite_verdict.py",
+   "what": "rules-hash check off",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M08",
+   "file": "host/rules.py",
+   "what": "uncovered fault accepted",
+   "status": "KILLED",
+   "detail": "FAILED (failures=1)"
+  },
+  {
+   "id": "M09",
+   "file": "host/rules.py",
+   "what": "spec_key not required under frozen limits",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M10",
+   "file": "host/rules.py",
+   "what": "frozen limit mismatch accepted",
+   "status": "KILLED",
+   "detail": "FAILED (failures=1)"
+  },
+  {
+   "id": "M11",
+   "file": "host/supervised_campaign.py",
+   "what": "expected cause ignored in qualified",
+   "status": "KILLED",
+   "detail": "FAILED (failures=1)"
+  },
+  {
+   "id": "M12",
+   "file": "host/chaoslab_cli.py",
+   "what": "non-empty --out accepted",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M20",
+   "file": "host/recorder_dump.py",
+   "what": "clock regression not detected",
+   "status": "KILLED",
+   "detail": "FAILED (failures=1)"
+  },
+  {
+   "id": "M21",
+   "file": "host/recorder_dump.py",
+   "what": "non-increasing sequence accepted",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M22",
+   "file": "host/recorder_dump.py",
+   "what": "unreported gaps accepted",
+   "status": "KILLED",
+   "detail": "FAILED (failures=2)"
+  },
+  {
+   "id": "M23",
+   "file": "host/recorder_dump.py",
+   "what": "latency FAIL via fault clock ignored",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M24",
+   "file": "host/recorder_dump.py",
+   "what": "latency straddle ignored",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M27",
+   "file": "host/timeline.py",
+   "what": "every fixed trial counted as pass",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M28",
+   "file": "host/timeline.py",
+   "what": "every buggy trial counted as fail",
+   "status": "KILLED",
+   "detail": "FAILED (failures=2)"
+  },
+  {
+   "id": "M30",
+   "file": "host/adapters.py",
+   "what": "initial verdict PASS",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M31",
+   "file": "host/adapters.py",
+   "what": "R1 INCONCLUSIVE override off",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M34",
+   "file": "host/evidence_report.py",
+   "what": "report self-lint skipped",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M17",
+   "file": "host/claims_lint.py",
+   "what": "WCET lint off",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M18",
+   "file": "host/claims_lint.py",
+   "what": "overclaiming-word lint off",
+   "status": "KILLED",
+   "detail": "FAILED (failures=1, errors=1)"
+  },
+  {
+   "id": "M40",
+   "file": "host/liveview.py",
+   "what": "OVER LIMIT never shown",
+   "status": "KILLED",
+   "detail": "FAILED (failures=1)"
+  },
+  {
+   "id": "M41",
+   "file": "host/liveview.py",
+   "what": "margin sign wrong",
+   "status": "KILLED",
+   "detail": "FAILED (failures=4)"
+  },
+  {
+   "id": "M42",
+   "file": "host/liveview.py",
+   "what": "histogram bin shifted",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M43",
+   "file": "host/liveview.py",
+   "what": "unknown verdict shown as is",
+   "status": "KILLED",
+   "detail": "FAILED (errors=1)"
+  },
+  {
+   "id": "M44",
+   "file": "host/liveview.py",
+   "what": "unreadable ledger lines uncounted",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M45",
+   "file": "host/liveview.py",
+   "what": "partial line not reported",
+   "status": "KILLED",
+   "detail": "FAILED (failures=1)"
+  },
+  {
+   "id": "M50",
+   "file": "host/recorder_overhead.py",
+   "what": "overhead FAIL never raised",
+   "status": "KILLED",
+   "detail": "FAILED (failures=3)"
+  },
+  {
+   "id": "M51",
+   "file": "host/recorder_overhead.py",
+   "what": "straddling overhead not INCONCLUSIVE",
+   "status": "SURVIVED",
+   "detail": "OK"
+  },
+  {
+   "id": "M52",
+   "file": "host/recorder_overhead.py",
+   "what": "notes do not stop a PASS",
+   "status": "KILLED",
+   "detail": "FAILED (failures=3)"
+  },
+  {
+   "id": "M53",
+   "file": "host/recorder_overhead.py",
+   "what": "R1 failures in a variant ignored",
+   "status": "KILLED",
+   "detail": "FAILED (failures=1)"
+  }
+ ],
+ "summary": {
+  "KILLED": 20,
+  "SURVIVED": 14,
+  "EQUIVALENT": 0,
+  "NOT APPLICABLE": 0
+ }
+}

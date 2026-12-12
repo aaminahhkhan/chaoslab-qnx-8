@@ -9,15 +9,61 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import evidence_report
+import liveview
 import suite_verdict
 import timeline
 import rules as rules_module
 from limits import ROOT
 
 ROLE_CHOICES = {"both": ("planted_bug", "candidate"), "buggy": ("planted_bug",), "fixed": ("candidate",)}
+
+
+def _frame(run_dir, target, color):
+    snap = liveview.snapshot(run_dir, target)
+    return liveview.render(snap, target, color=color), snap["complete"]
+
+
+def _show(text, tty, last):
+    """Redraw in place on a terminal; on a pipe print a frame only when something changed."""
+    if text != last:
+        print(("\x1b[H\x1b[J" if tty else "") + text, flush=True)
+    return text
+
+
+def _follow(proc, out, target, interval):
+    tty, last = sys.stdout.isatty(), None
+    while proc.poll() is None:
+        try:
+            last = _show(_frame(_find_run(out), target, tty)[0], tty, last)
+        except (suite_verdict.InfraError, OSError):
+            pass  # the run directory does not exist yet
+        time.sleep(interval)
+    try:
+        _show(_frame(_find_run(out), target, tty)[0], tty, last)
+    except (suite_verdict.InfraError, OSError):
+        pass
+
+
+def _live(args):
+    try:
+        run_dir = Path(args.run)
+        if not (run_dir / "predeclared.json").is_file():
+            raise suite_verdict.InfraError(f"{run_dir} is not a campaign directory (no predeclared.json)")
+        target = rules_module.for_run(run_dir)[0]
+        tty, last = sys.stdout.isatty(), None
+        while True:
+            text, complete = _frame(run_dir, target, tty)
+            last = _show(text, tty, last)
+            if args.once or complete:
+                return 0
+            time.sleep(args.interval)
+    except (OSError, ValueError, rules_module.RulesError, suite_verdict.InfraError) as error:
+        print("INFRASTRUCTURE ERROR:", error)
+        return 3
 
 
 def _find_run(out):
@@ -100,10 +146,15 @@ def main(argv=None):
     rp.add_argument("--counterexample", type=Path, required=True)
     rp.add_argument("--repeats", type=int, default=10)
     rp.add_argument("--out", type=Path, required=True)
+    live = sub.add_parser("live", help="live view of a campaign directory (follows until it completes)")
+    live.add_argument("--run", type=Path, required=True)
+    live.add_argument("--interval", type=float, default=1.0)
+    live.add_argument("--once", action="store_true", help="print one frame and exit")
     report = sub.add_parser("report", help="write report.md and report.json from a campaign directory")
     report.add_argument("--run", type=Path, required=True)
     report.add_argument("--cases", type=int, required=True)
     report.add_argument("--out", type=Path, required=True)
+    run.add_argument("--live", action="store_true", help="show the live view while the guest trials run")
     run.add_argument("--evaluate-only", type=Path, help="evaluate an existing campaign directory")
     try:
         args = parser.parse_args(argv)
@@ -111,6 +162,8 @@ def main(argv=None):
         return 3 if stop.code else 0
     if args.command == "report":
         return _report(args)
+    if args.command == "live":
+        return _live(args)
     if args.command in ("counterexample", "timeline", "replay"):
         return _s3(args)
     try:
@@ -131,9 +184,12 @@ def main(argv=None):
             if any(args.out.iterdir()):
                 raise suite_verdict.InfraError("--out must be empty")
             env = dict(os.environ, CHAOSLAB_RESULTS=str(args.out.resolve()))
-            subprocess.run(["bash", str(ROOT / "scripts/run_supervised_campaign.sh"), "--target", str(args.target),
-                            "--seed", str(args.seed), "--cases", str(args.cases), "--builds", args.build],
-                           env=env, cwd=ROOT, check=False)
+            proc = subprocess.Popen(["bash", str(ROOT / "scripts/run_supervised_campaign.sh"), "--target",
+                                     str(args.target), "--seed", str(args.seed), "--cases", str(args.cases),
+                                     "--builds", args.build], env=env, cwd=ROOT)
+            if args.live:
+                _follow(proc, args.out, target, 1.0)
+            proc.wait()
             run_dir = _find_run(args.out)
         result = suite_verdict.evaluate_run(run_dir, builds, args.cases)
     except (suite_verdict.InfraError, OSError) as error:

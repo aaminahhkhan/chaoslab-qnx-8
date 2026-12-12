@@ -1,0 +1,12 @@
+{
+  "declared_before_run": true,
+  "date": "2026-12-12",
+  "source_commit": "6c890087bbe175bd5c387b54549241dd3a5c6c32",
+  "question": "Does the exporter (ring plus Tier-4 drain, variant 'on') change stop latency by more than the margin versus recorder off?",
+  "margin_ms": 1.0,
+  "margin_note": "Same 1.0 ms threshold as the two earlier runs (phase_d_green_ec255e8 FAIL, phase_d_final_1a4510d INCONCLUSIVE); not widened.",
+  "statistic": "median of per-trial stop-latency midpoints, on minus off; 95% bootstrap interval",
+  "trials_per_variant": 100,
+  "schedule_seed": 20261212,
+  "rule": "PASS only if the whole interval is below the margin; FAIL if the interval lies above it; otherwise INCONCLUSIVE. Earlier runs stay on record whatever this one says."
+}
