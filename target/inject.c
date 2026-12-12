@@ -1,9 +1,10 @@
 /* inject.c - breaks nav on purpose and tells motor exactly when.
- *   inject kill   <pid> [jitter_us]
- *   inject freeze <pid> [jitter_us]
+ *   inject kill   <pid> [jitter_us [deadline_ns]]
+ *   inject freeze <pid> [jitter_us [deadline_ns]]
  *   inject dump
  *   inject shutdown
- * Order for faults: open motor connection, wait jitter, t0 = now, apply fault, send marker(t0). */
+ * With a deadline, jitter is added to the absolute monotonic deadline.
+ * Order: open motor connection, wait, t0 = now, apply fault, send marker(t0). */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -14,25 +15,25 @@
 #include <sys/neutrino.h>
 #include <sys/dispatch.h>
 #include "chaos_proto.h"
+#include "trial_deadline.h"
+#include "dual_clock.h"
 
 static int send_ctl(int coid, uint32_t type)
 {
     ctl_msg_t m; reply_t r;
     memset(&m, 0, sizeof m);
     m.type = type;
-    if (MsgSend(coid, &m, sizeof m, &r, sizeof r) == -1) { perror("inject: MsgSend"); return -1; }
+    if (send_with_timeout(coid, &m, sizeof m, &r, sizeof r, CONTROL_IPC_BUDGET_NS) == -1) { perror("inject: MsgSend"); return -1; }
     printf("motor replied: status=%u value=%u\n", r.status, r.value);
     return (int)r.status;
 }
 
 int main(int argc, char **argv)
 {
-    if (argc < 2) { fprintf(stderr, "usage: inject kill|freeze <pid> [jitter_us] | dump | shutdown\n"); return 2; }
+    if (argc < 2) { fprintf(stderr, "usage: inject kill|freeze <pid> [jitter_us [deadline_ns]] | dump | shutdown\n"); return 2; }
 
-    struct sched_param sp;
-    memset(&sp, 0, sizeof sp);
-    sp.sched_priority = 55;
-    pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp);   /* best effort */
+    if (configure_fifo("inject", 55) != 0)
+        return 1;
 
     int coid = name_open(MOTOR_NAME, 0);
     if (coid == -1) { perror("inject: name_open (is motor running?)"); return 1; }
@@ -48,15 +49,30 @@ int main(int argc, char **argv)
 
     pid_t pid = (pid_t)atoi(argv[2]);
     unsigned jitter_us = (argc > 3) ? (unsigned)atoi(argv[3]) : 0;
-    if (jitter_us) usleep(jitter_us);
+    int wait_rc = 0;
+    if (argc > 4)
+        wait_rc = wait_for_trial_deadline(argv[4], (uint64_t)jitter_us * 1000);
+    else if (jitter_us)
+        wait_rc = wait_until_trial_time(now_ns() + (uint64_t)jitter_us * 1000);
+    if (wait_rc != 0) {
+        fprintf(stderr, "inject: fault deadline error %d\n", wait_rc);
+        return 1;
+    }
 
-    uint64_t t0 = now_ns();                 /* immediately before the fault */
+    clock_stamp_t before = sample_clocks();
     int rc = kill(pid, sig);
+    clock_stamp_t after = sample_clocks();
+    uint64_t t0 = before.before;
 
     marker_msg_t mk; reply_t r;
     memset(&mk, 0, sizeof mk);
     mk.type = MSG_MARKER; mk.fault_id = 1; mk.fault_type = ftype; mk.t_fault_ns = t0;
-    if (MsgSend(coid, &mk, sizeof mk, &r, sizeof r) == -1) { perror("inject: marker"); return 1; }
+    if (send_with_timeout(coid, &mk, sizeof mk, &r, sizeof r, COMMAND_IPC_BUDGET_NS) == -1) { perror("inject: marker"); return 1; }
+    printf("FAULT_CLOCK hz=%llu before=%llu,%llu,%llu after=%llu,%llu,%llu\n",
+           (unsigned long long)cycle_frequency(),
+           (unsigned long long)before.before, (unsigned long long)before.cycles,
+           (unsigned long long)before.after, (unsigned long long)after.before,
+           (unsigned long long)after.cycles, (unsigned long long)after.after);
     printf("fault %s applied to pid %d (kill() returned %d), t0=%llu\n", argv[1], (int)pid, rc, (unsigned long long)t0);
     return rc == 0 ? 0 : 1;
 }

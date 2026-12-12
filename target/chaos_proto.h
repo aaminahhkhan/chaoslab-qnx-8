@@ -6,7 +6,9 @@
 #include <stdint.h>
 #include <time.h>
 
+#ifndef MOTOR_NAME
 #define MOTOR_NAME   "chaos_motor"
+#endif
 
 /* Message types. Kept above 0x1FF so they never clash with QNX's own I/O messages. */
 #define MSG_CMD       0x4001u   /* nav -> motor: drive command            */

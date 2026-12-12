@@ -16,7 +16,7 @@
 #include <sched.h>
 #include <sys/neutrino.h>
 #include <sys/dispatch.h>
-#include "chaos_proto.h"
+#include "realtime.h"
 
 #define LOAD_START_ID 101u
 #define LOAD_END_ID   102u
@@ -29,13 +29,8 @@ int main(int argc, char **argv)
         return 2;
     }
 
-    struct sched_param sp = {0};
-    sp.sched_priority = 55;
-
-    if (pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp) != 0) {
-        perror("load_marker: scheduling priority");
+    if (configure_fifo("load_marker", 55) != 0)
         return 1;
-    }
 
     int coid = name_open(MOTOR_NAME, 0);
 
@@ -53,9 +48,9 @@ int main(int argc, char **argv)
     msg.fault_type = 0;
     msg.t_fault_ns = now_ns();
 
-    int rc = MsgSend(
+    int rc = send_with_timeout(
         coid, &msg, sizeof msg,
-        &reply, sizeof reply
+        &reply, sizeof reply, COMMAND_IPC_BUDGET_NS
     );
 
     if (rc == -1) {

@@ -41,19 +41,8 @@ int main(int argc, char **argv)
         return 2;
     }
 
-    struct sched_param sp = {0};
-    sp.sched_priority = (int)priority;
-
-    int rc = pthread_setschedparam(
-        pthread_self(), SCHED_FIFO, &sp
-    );
-
-    if (rc != 0) {
-        fprintf(stderr,
-                "ERROR: Cannot set SCHED_FIFO priority (code %d)\n",
-                rc);
+    if (configure_fifo("hog_ms", (int)priority) != 0)
         return 1;
-    }
 
     printf("ChaosLab hog started: priority=%ld duration=%ldms\n",
            priority, duration);
@@ -73,7 +62,7 @@ int main(int argc, char **argv)
     }
 
     if (argc >= 4) {
-        rc = wait_for_trial_deadline(argv[3], 0);
+        int rc = wait_for_trial_deadline(argv[3], 0);
         if (rc != 0) {
             fprintf(stderr, "hog_ms: start deadline error %d\n", rc);
             return 1;
