@@ -165,6 +165,30 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(self.verdict(head, rows, fault_clock=fault)["verdict"], "FAIL")
 
 
+class ManualDumpTests(unittest.TestCase):
+    def manual(self, span_s=2, **changes):
+        rows = [row(i + 1, 1_000_000_000 + i * 20_000_000) for i in range(span_s * 50)]
+        head = header(frozen=0, trigger_seq=0, count=len(rows), **changes)
+        return head, rows
+
+    def test_manual_dump_is_audited_for_structure_without_trigger_rules(self):
+        result = rd.verify_dump(dump(*self.manual()), LIMITS_SHA256)
+        self.assertEqual(result["kind"], "manual")
+        self.assertEqual(result["verdict"], "PASS", result)
+
+    def test_manual_dump_still_fails_on_unreported_gap_or_wrong_limits(self):
+        head, rows = self.manual()
+        del rows[10]
+        head["count"] = len(rows)
+        self.assertEqual(rd.verify_dump(dump(head, rows), LIMITS_SHA256)["verdict"], "FAIL")
+        head, rows = self.manual(limits_sha256="0" * 64)
+        self.assertEqual(rd.verify_dump(dump(head, rows), LIMITS_SHA256)["verdict"], "FAIL")
+
+    def test_triggered_dump_is_never_mistaken_for_manual(self):
+        head, rows = healthy()
+        self.assertEqual(rd.verify_dump(dump(head, rows), LIMITS_SHA256)["kind"], "trigger")
+
+
 class TraceAndReplayTests(unittest.TestCase):
     def test_trace_dump_is_the_final_fifty_events_ending_at_the_trigger(self):
         parsed = dump(*healthy())

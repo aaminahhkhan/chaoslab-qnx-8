@@ -66,6 +66,7 @@ def _gap_count(events):
 def verify_dump(dump, limits_sha256=LIMITS_SHA256, fault_clock=None):
     head, events = dump["header"], dump["events"]
     fail, inconclusive = [], []
+    manual = not head["frozen"] and head["trigger_seq"] == 0
     if head["limits_sha256"] != limits_sha256:
         fail.append("limits hash differs from the frozen specification")
     if head["capacity"] < max(MIN_CAPACITY, head["window_s"] * head["design_rate_hz"]) or head["window_s"] < 10:
@@ -85,7 +86,9 @@ def verify_dump(dump, limits_sha256=LIMITS_SHA256, fault_clock=None):
         if gaps != head["gaps"]:
             fail.append(f"unreported sequence gaps: rows show {gaps}, header says {head['gaps']}")
         last = events[-1]
-        if last["type"] != STOP_TYPE or last["seq"] != head["trigger_seq"] or not head["frozen"]:
+        if manual:
+            pass
+        elif last["type"] != STOP_TYPE or last["seq"] != head["trigger_seq"] or not head["frozen"]:
             fail.append("final event is not the frozen trigger STOP")
         if not head["torn"] and not head["gaps"] and events[0]["seq"] != head["overwritten"] + 1:
             fail.append("window does not start at the oldest surviving sequence number")
@@ -105,7 +108,7 @@ def verify_dump(dump, limits_sha256=LIMITS_SHA256, fault_clock=None):
                     break
         if any(e["type"] == STOP_TYPE and (not e["cycles"] or not e["mono_ns"]) for e in events):
             inconclusive.append("a STOP event lacks one of its two clocks")
-        if fault_clock is not None and not fail:
+        if fault_clock is not None and not fail and not manual:
             latency, problem = _latency(fault_clock, last, cps)
             if problem:
                 fail.append(problem)
@@ -118,10 +121,11 @@ def verify_dump(dump, limits_sha256=LIMITS_SHA256, fault_clock=None):
     if head["gaps"]:
         inconclusive.append(f"{head['gaps']} sequence number(s) missing inside the window")
     partial = span < WINDOW_NS
-    if partial and events:
+    if partial and events and not manual:
         inconclusive.append("recording shorter than the 10 s window (partial)")
     verdict = "FAIL" if fail else "INCONCLUSIVE" if inconclusive else "PASS"
-    return {"verdict": verdict, "reasons": fail + inconclusive, "partial": partial, "span_ns": span,
+    return {"verdict": verdict, "kind": "manual" if manual else "trigger",
+            "reasons": fail + inconclusive, "partial": partial, "span_ns": span,
             "gaps": gaps, "torn": head["torn"], "lost_after_freeze": head["lost_after_freeze"],
             "overwritten": head["overwritten"], "dual_clock": dual, "latency": latency}
 

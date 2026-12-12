@@ -80,5 +80,29 @@ class OverheadTests(unittest.TestCase):
         self.assertEqual(ro.analyze(trials, R1)["verdict"], "INCONCLUSIVE")
 
 
+class ThreeVariantTests(unittest.TestCase):
+    def three(self, ring_extra=0, on_extra=0):
+        return (set_of(20_000_000, variant="off") + set_of(20_000_000, variant="ring", extra=ring_extra)
+                + set_of(20_000_000, variant="on", extra=on_extra))
+
+    def test_ring_only_variant_parses_and_is_compared_with_off(self):
+        parsed = ro.parse_trials("\n".join(line(t) for t in set_of(20_000_000, n=2, variant="ring")) + "\n")
+        self.assertEqual(parsed[0]["variant"], "ring")
+        result = ro.analyze(self.three(), R1)
+        self.assertEqual(result["verdict"], "PASS", result)
+        self.assertEqual(set(result["comparisons"]), {"ring", "on"})
+
+    def test_overhead_in_the_ring_alone_fails(self):
+        result = ro.analyze(self.three(ring_extra=3_000_000), R1)
+        self.assertEqual(result["verdict"], "FAIL")
+        self.assertGreater(result["comparisons"]["ring"][0], 1.0)
+        self.assertLess(result["comparisons"]["on"][1], 1.0)
+
+    def test_overhead_only_with_drain_fails_and_names_the_variant(self):
+        result = ro.analyze(self.three(on_extra=3_000_000), R1)
+        self.assertEqual(result["verdict"], "FAIL")
+        self.assertIn("on", " ".join(result["notes"]))
+
+
 if __name__ == "__main__":
     unittest.main()
