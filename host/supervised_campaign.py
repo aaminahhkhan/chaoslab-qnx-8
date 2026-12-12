@@ -98,7 +98,11 @@ def trial(output, guest, index, build, spec, script, prefix):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--cases", type=int, default=200, help="trials per build")
+    parser.add_argument("--builds", choices=("both","buggy","fixed"), default="both")
     args=parser.parse_args()
+    builds={"both":("motor_buggy","motor_fixed"),"buggy":("motor_buggy",),"fixed":("motor_fixed",)}[args.builds]
     if (chaoslab.QIP,os.environ.get("QPORT")) != ("127.0.0.1","2226"):
         raise SystemExit("Dedicated local guest required")
     if LIMITS_SHA256!="8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec":
@@ -108,8 +112,8 @@ def main():
         fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
         out=Path(tempfile.mkdtemp(prefix="supervised_smoke_" if args.smoke else "supervised_d7_",dir=root))
         print(out,flush=True)
-        cases=scenarios(200,42) if not args.smoke else [("kill","none",0),("freeze","p49x2",9900)]
-        save(out/"predeclared.json",dict(builds=["motor_buggy","motor_fixed"],seed=42,cases=cases,
+        cases=scenarios(args.cases,args.seed) if not args.smoke else [("kill","none",0),("freeze","p49x2",9900)]
+        save(out/"predeclared.json",dict(builds=list(builds),seed=args.seed,cases=cases,
                                        attempts_per_case=1, limits_sha256=LIMITS_SHA256))
         record_environment(out/"environment.json")
         env=json.loads((out/"environment.json").read_text())
@@ -126,7 +130,7 @@ def main():
         (out/"guest-runner.sh").write_text(script)
         clean=True
         with (out/"results.jsonl").open("x", buffering=1) as ledger:
-            for build in ("motor_buggy","motor_fixed"):
+            for build in builds:
                 prefix=secrets.token_hex(6)
                 for index,case in enumerate(cases):
                     row=trial(out,guest,index,build,case,script,prefix)
@@ -134,7 +138,7 @@ def main():
                     clean &= (row["R1"]==("FAIL" if build=="motor_buggy" else "PASS") and
                               row["R2"] in ("PASS","N/A") and row["actuator_R1"]=="PASS" and
                               row.get("actuator_cause")==2 and not row.get("prefault_stops") and not row.get("error"))
-        save(out/"completion.json",dict(attempts=len(cases)*2, qualified=clean, limits_sha256=LIMITS_SHA256))
+        save(out/"completion.json",dict(attempts=len(cases)*len(builds), qualified=clean, limits_sha256=LIMITS_SHA256))
         return 0 if clean else 1
 
 if __name__=="__main__":

@@ -1,0 +1,180 @@
+"""S1: one command, four exit codes, fail-closed evaluation of the raw ledger."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import chaoslab_cli
+import suite_verdict as sv
+from limits import LIMITS_SHA256
+from matrix import scenarios
+
+
+def row(i, build, r1="PASS", r2="N/A", act="PASS", error=""):
+    return dict(scenario_id=i, build=build, fault="kill", load="none", jitter_us=0,
+                limits_sha256=LIMITS_SHA256, R1=r1, R2=r2, actuator_R1=act, error=error)
+
+
+def good(n, **buggy_fixed):
+    rows = []
+    for build, r1 in (("motor_buggy", "FAIL"), ("motor_fixed", "PASS")):
+        rows += [row(i, build, r1=r1) for i in range(n)]
+    return rows
+
+
+def write_run(rows, builds=("motor_buggy", "motor_fixed"), n=3, raw=None):
+    tmp = tempfile.mkdtemp()
+    run = Path(tmp) / "supervised_d7_x"
+    run.mkdir()
+    (run / "predeclared.json").write_text(json.dumps(dict(seed=7, cases=n, builds=list(builds),
+                                                         limits_sha256=LIMITS_SHA256)))
+    (run / "results.jsonl").write_text(raw if raw is not None else "".join(json.dumps(r) + "\n" for r in rows))
+    return run
+
+
+class RowAndBuildTests(unittest.TestCase):
+    def test_row_verdicts_are_fail_closed(self):
+        self.assertEqual(sv.row_verdict(row(0, "b")), "PASS")
+        self.assertEqual(sv.row_verdict(row(0, "b", r1="FAIL")), "FAIL")
+        self.assertEqual(sv.row_verdict(row(0, "b", r2="FAIL")), "FAIL")
+        self.assertEqual(sv.row_verdict(row(0, "b", act="FAIL")), "FAIL")
+        self.assertEqual(sv.row_verdict(row(0, "b", r1="INCONCLUSIVE")), "INCONCLUSIVE")
+        self.assertEqual(sv.row_verdict(row(0, "b", error="ssh dropped")), "INCONCLUSIVE")
+        self.assertEqual(sv.row_verdict(row(0, "b", r1="MAYBE")), "INCONCLUSIVE")
+        broken = row(0, "b")
+        del broken["actuator_R1"]
+        self.assertEqual(sv.row_verdict(broken), "INCONCLUSIVE")
+
+    def test_build_verdict_fail_beats_inconclusive_beats_pass(self):
+        p, i, f = row(0, "b"), row(1, "b", r1="INCONCLUSIVE"), row(2, "b", r1="FAIL")
+        self.assertEqual(sv.build_verdict([p, p]), "PASS")
+        self.assertEqual(sv.build_verdict([p, i]), "INCONCLUSIVE")
+        self.assertEqual(sv.build_verdict([p, i, f]), "FAIL")
+        self.assertEqual(sv.build_verdict([]), "INCONCLUSIVE")
+
+    def test_exit_codes_for_all_four_values(self):
+        self.assertEqual(sv.exit_code({"a": "PASS", "b": "PASS"}), 0)
+        self.assertEqual(sv.exit_code({"a": "FAIL", "b": "PASS"}), 1)
+        self.assertEqual(sv.exit_code({"a": "INCONCLUSIVE", "b": "PASS"}), 2)
+        self.assertEqual(sv.exit_code({"a": "FAIL", "b": "INCONCLUSIVE"}), 1)
+        self.assertEqual(sv.exit_code({"a": "PASS"}, infra=True), 3)
+        self.assertEqual(sv.exit_code({"a": "FAIL"}, infra=True), 3)
+
+
+class RunEvaluationTests(unittest.TestCase):
+    both = ("motor_buggy", "motor_fixed")
+
+    def test_complete_ledger_is_evaluated_per_build(self):
+        result = sv.evaluate_run(write_run(good(3)), self.both, 3)
+        self.assertEqual(result["verdicts"], {"motor_buggy": "FAIL", "motor_fixed": "PASS"})
+        self.assertEqual(result["exit_code"], 1)
+        self.assertEqual(result["counts"]["motor_fixed"], {"PASS": 3, "FAIL": 0, "INCONCLUSIVE": 0})
+        self.assertEqual(result["limits_sha256"], LIMITS_SHA256)
+
+    def test_fixed_only_run_can_pass(self):
+        rows = [r for r in good(3) if r["build"] == "motor_fixed"]
+        result = sv.evaluate_run(write_run(rows, builds=("motor_fixed",)), ("motor_fixed",), 3)
+        self.assertEqual((result["verdicts"], result["exit_code"]), ({"motor_fixed": "PASS"}, 0))
+
+    def test_inconclusive_row_gives_exit_two_and_stays_visible(self):
+        rows = [r for r in good(3) if r["build"] == "motor_fixed"]
+        rows[1] = row(1, "motor_fixed", r1="INCONCLUSIVE", error="overlap")
+        result = sv.evaluate_run(write_run(rows, builds=("motor_fixed",)), ("motor_fixed",), 3)
+        self.assertEqual(result["exit_code"], 2)
+        self.assertEqual(result["counts"]["motor_fixed"]["INCONCLUSIVE"], 1)
+
+    def test_infrastructure_problems_raise(self):
+        short = good(3)[:-1]
+        with self.assertRaises(sv.InfraError):
+            sv.evaluate_run(write_run(short), self.both, 3)                 # a missing trial
+        dup = good(3) + [row(0, "motor_fixed")]
+        with self.assertRaises(sv.InfraError):
+            sv.evaluate_run(write_run(dup), self.both, 3)                   # duplicate
+        with self.assertRaises(sv.InfraError):
+            sv.evaluate_run(write_run([], raw="{not json\n"), self.both, 3)  # malformed
+        with self.assertRaises(sv.InfraError):
+            sv.evaluate_run(write_run([], raw=""), self.both, 3)             # empty
+        wrong = [dict(r, limits_sha256="0" * 64) for r in good(3)]
+        with self.assertRaises(sv.InfraError):
+            sv.evaluate_run(write_run(wrong), self.both, 3)                 # not the frozen limits
+        with self.assertRaises(sv.InfraError):
+            sv.evaluate_run(Path(tempfile.mkdtemp()) / "missing", self.both, 3)
+
+
+class HeadlineTests(unittest.TestCase):
+    both = ("motor_buggy", "motor_fixed")
+
+    def d7_like(self, buggy_fail=True):
+        rows = [row(i, "motor_buggy", r1="FAIL" if buggy_fail else "PASS", r2="N/A") for i in range(20)]
+        rows += [row(i, "motor_fixed", r1="PASS", r2="PASS") for i in range(20)]
+        rows[20 + 4] = row(4, "motor_fixed", r1="INCONCLUSIVE", r2="PASS", error="overlap")
+        rows[20 + 9] = row(9, "motor_fixed", r1="PASS", r2="FAIL")
+        return sv.evaluate_run(write_run(rows, n=20), self.both, 20)
+
+    def test_the_planted_bug_failure_is_labelled_expected_and_exit_code_is_unchanged(self):
+        result = self.d7_like()
+        self.assertEqual(result["roles"], {"motor_buggy": "planted-bug", "motor_fixed": "candidate"})
+        self.assertEqual(result["expectation"]["motor_buggy"], "expected: bug detected")
+        self.assertEqual(result["exit_code"], 1)
+        self.assertEqual(result["verdicts"]["motor_buggy"], "FAIL")
+
+    def test_headline_names_detection_and_the_fixed_builds_own_numbers(self):
+        head = self.d7_like()["headline"]
+        self.assertIn("planted bug detected", head)
+        self.assertIn("R1 PASS 19/19", head)
+        self.assertIn("1 INCONCLUSIVE", head)
+        self.assertIn("R2 FAIL 1/20", head)
+        self.assertNotEqual(head.strip(), "FAIL")
+
+    def test_an_undetected_planted_bug_is_called_out(self):
+        result = self.d7_like(buggy_fail=False)
+        self.assertIn("planted bug NOT detected", result["headline"])
+        self.assertEqual(result["expectation"]["motor_buggy"], "UNEXPECTED: bug not detected")
+
+    def test_fixed_only_run_has_no_planted_bug_text(self):
+        rows = [r for r in good(3) if r["build"] == "motor_fixed"]
+        result = sv.evaluate_run(write_run(rows, builds=("motor_fixed",)), ("motor_fixed",), 3)
+        self.assertNotIn("planted", result["headline"])
+        self.assertIn("R1 PASS 3/3", result["headline"])
+
+
+class CommandTests(unittest.TestCase):
+    def test_evaluate_only_writes_a_verdict_file_and_returns_the_exit_code(self):
+        run = write_run(good(3))
+        out = Path(tempfile.mkdtemp()) / "out"
+        code = chaoslab_cli.main(["run", "--suite", "safety", "--seed", "7", "--out", str(out),
+                                  "--evaluate-only", str(run), "--cases", "3"])
+        self.assertEqual(code, 1)
+        verdict = json.loads((out / "suite-verdict.json").read_text())
+        self.assertEqual(verdict["exit_code"], 1)
+        self.assertEqual(verdict["seed"], 7)
+        self.assertEqual(verdict["suite"], "safety")
+        self.assertIs(verdict["seed_changes_scenarios"], False)     # 3 trials sit inside the fixed grid
+
+    def test_unknown_suite_and_bad_arguments_are_infrastructure_errors(self):
+        out = Path(tempfile.mkdtemp()) / "o"
+        self.assertEqual(chaoslab_cli.main(["run", "--suite", "nope", "--seed", "1", "--out", str(out)]), 3)
+        self.assertEqual(chaoslab_cli.main(["run", "--suite", "safety", "--seed", "1", "--out", str(out),
+                                            "--evaluate-only", str(out / "none"), "--cases", "3"]), 3)
+
+    def test_exit_three_for_an_incomplete_ledger(self):
+        run = write_run(good(3)[:-1])
+        out = Path(tempfile.mkdtemp()) / "o"
+        self.assertEqual(chaoslab_cli.main(["run", "--suite", "safety", "--seed", "7", "--out", str(out),
+                                            "--evaluate-only", str(run), "--cases", "3"]), 3)
+
+    def test_the_same_seed_gives_the_same_scenarios(self):
+        self.assertEqual(scenarios(20, 7), scenarios(20, 7))
+        self.assertNotEqual(scenarios(60, 7), scenarios(60, 8))
+        self.assertEqual(scenarios(20, 7), scenarios(20, 8))     # inside the fixed grid the seed changes nothing
+
+
+class EntryPointTests(unittest.TestCase):
+    def test_repo_root_chaoslab_command_exists_and_is_executable(self):
+        import os
+        root = Path(__file__).resolve().parents[2]
+        self.assertTrue(os.access(root / "chaoslab", os.X_OK))
+
+
+if __name__ == "__main__":
+    unittest.main()

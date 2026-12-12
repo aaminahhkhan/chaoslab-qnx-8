@@ -36,3 +36,8 @@ ifs.bin
 id_rsa*
 *.tar.gz
 *.zip
+
+# Internal planning and review documents stay local.
+/ChaosLab Full Plan, Spec and Test Plan.md
+/results/phase-*.md
+/spec/phase-c-successor.md
