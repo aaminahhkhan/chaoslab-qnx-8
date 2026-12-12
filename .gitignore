@@ -25,3 +25,14 @@ __pycache__/
 /results/results_motor_fixed.csv
 /results/counterexample_motor_buggy.json
 /results/stop_latency.png
+
+# Never publish disk images, keys or archives.
+*.vmdk
+*.qcow2
+*.img
+ifs.bin
+*.pem
+*.key
+id_rsa*
+*.tar.gz
+*.zip
