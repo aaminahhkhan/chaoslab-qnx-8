@@ -16,7 +16,7 @@ A missing clock, an incomplete log, an errored trial, or fewer trials than the d
 
 ## Tests written first, and where that is missing
 
-New rules and fixes are committed with the failing output in `evidence/red/` (58 files). Where red output was not saved, that is stated in `evidence/red/README.txt` (the report, the timeline and the second target) and `evidence/h1_disclosure.md` (the heater target's guard was tuned after one false trip). For C-9 the failing run was on the guest and the host tests were written after the fix.
+New rules and fixes are committed with the failing output in `evidence/red/` (61 files). Where red output was not saved, that is stated in `evidence/red/README.txt` (the report, the timeline and the second target) and `evidence/h1_disclosure.md` (the heater target's guard was tuned after one false trip). For C-9 the failing run was on the guest and the host tests were written after the fix.
 
 ## The checkers were mutation-tested
 

@@ -45,7 +45,7 @@ Open item or fix: per-trial timing is not claimed to repeat. The panic cause is 
 ### 9. Infrastructure faults never give a PASS
 Objection: some paths are covered by host tests only, and an interrupt used to leave a traceback and the guest trial still running.
 Evidence: `evidence/robustness/README.txt`.
-Open item or fix: the host disk-full case and the ssh drop on the candidate build were not seen live; the interrupt now ends with status 130 and a resume hint (host test only; the live guest check is still to do). Open.
+Open item or fix: the host disk-full case and the ssh drop on the candidate build were not seen live; the interrupt now ends with status 130 and a resume hint, checked live on the guest and resumed to completion (`evidence/robustness/sigint_live_check.txt`). The host-disk-full case and the ssh drop on the candidate build are still not seen live. Open.
 
 ### 10. The exporter costs less than the 1 ms margin
 Objection: the comparison has been INCONCLUSIVE three times (and a fourth time after a rerun of the disturbed part), each time because of errored trials whose cause is not established, so no cost claim can be made.

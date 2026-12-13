@@ -1,0 +1,16 @@
+feeder_pid=46882834
+guard_pid=46911512
+t_ns=2085334135105
+hog_ms scheduling: FIFO priority=49
+ChaosLab hog started: priority=49 duration=1000ms
+Load interval: start_ns=2085835140532 end_ns=2086835140591
+ChaosLab hog finished
+Elapsed: 1.000 seconds
+Iterations: 35277186
+FEEDER_READY
+GUARD_READY
+CHAOSLAB_PROBE hz=3500009799 before=2085361763848 cycles=7487215665064 after=2085361764224
+HEATER_OFF
+chaoslab_inject scheduling: FIFO priority=55
+FAULT_CLOCK hz=3500009799 before=2085845125195,7488907434408,2085845125534 after=2085845128170,7488907443776,2085845128210
+fault SIGSTOP applied to pid 46882834 (kill() returned 0), t0=2085845125195

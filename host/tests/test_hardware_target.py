@@ -60,10 +60,12 @@ class HardwareCheckTests(unittest.TestCase):
 
 
 class ScriptTests(unittest.TestCase):
-    def _qmp_seen_by_the_python_program(self, config_file):
+    def _qmp_seen_by_the_python_program(self, config_file, parent_qmp=None):
         text = SCRIPT.read_text().replace("exec python3 host/supervised_campaign.py", 'echo "QMP=[${CHAOSLAB_QMP_SOCKET:-}]"; exec true').replace("${BASH_SOURCE[0]}", str(SCRIPT))
         env = {k: v for k, v in os.environ.items() if k not in ("CHAOSLAB_QMP_SOCKET", "QIP", "QPORT")}
         env["CHAOSLAB_GUEST_CONFIG"] = str(config_file)
+        if parent_qmp:                       # the shell a VM run starts from already has the VM's socket exported
+            env["CHAOSLAB_QMP_SOCKET"] = parent_qmp
         out = subprocess.run(["bash", "-c", text], cwd=ROOT, env=env, capture_output=True, text=True, timeout=30)
         self.assertEqual(out.returncode, 0, out.stderr)
         return [l for l in out.stdout.splitlines() if l.startswith("QMP=")][-1]
@@ -73,6 +75,12 @@ class ScriptTests(unittest.TestCase):
 
     def test_the_hardware_config_gets_no_socket(self):
         self.assertEqual(self._qmp_seen_by_the_python_program(ROOT / "targets" / "guest_hp.toml"), "QMP=[]")
+
+    def test_the_hardware_config_drops_a_socket_inherited_from_a_vm_shell(self):
+        self.assertEqual(self._qmp_seen_by_the_python_program(ROOT / "targets" / "guest_hp.toml", parent_qmp="/vm/qmp.sock"), "QMP=[]")
+
+    def test_the_vm_config_keeps_the_socket_it_was_given(self):
+        self.assertEqual(self._qmp_seen_by_the_python_program(ROOT / "targets" / "guest.toml", parent_qmp="/vm/qmp.sock"), "QMP=[/vm/qmp.sock]")
 
 
 if __name__ == "__main__":

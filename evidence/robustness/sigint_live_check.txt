@@ -1,0 +1,5 @@
+Live check of the Ctrl-C fix on the real guest (2026-12-13, scripts/test_q4_fault.sh sigint, CASES=6 AFTER_ROWS=2, run from a clean copy of commit c01ad6f).
+First attempt (commit 6dd13fb): the campaign process handled the interrupt (exit 130, one-line hint) but the OUTER command `chaoslab run` still printed a Python traceback (KeyboardInterrupt at its proc.wait()). Kept as red evidence: evidence/red/sigint_outer_red.txt.
+Fix in host/chaoslab_cli.py (wait for the campaign to clean up, print the hint, return 130); host test tests/test_sigint.py (CliInterruptTests).
+Second attempt (commit c01ad6f): chaoslab exit 130, 0 occurrences of "Traceback" in its output, ledger_rows 2, no completion record. Then `chaoslab run ... --resume` on the same folder finished the run: 12 rows (6 per build), the first 2 rows byte-identical to the ledger saved at the moment of the interrupt (SHA-256 e1c27285e19e13dc...), exit code 1 (the planted-bug build FAIL 6 of 6; the fixed build INCONCLUSIVE because 6 trials are below min_trials, as designed).
+Not covered: an interrupt while the guest trial is deploying (only the mid-run case was tried), and a second interrupt during clean-up.

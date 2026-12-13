@@ -1,0 +1,16 @@
+{
+  "declared_before_the_run": true,
+  "declared_at_utc": "2026-12-13T13:17:59Z",
+  "question": "Do the harness and the target stay stable over a long run: does the failure rate or the stop latency drift between the first and the last quarter of a build's trials?",
+  "target": "targets/h1_heater/h1_heater.toml (heater guard; the planted slow build guard_slow and the fixed build guard_fast)",
+  "trials_per_build": 400,
+  "total_trials": 800,
+  "seed": 5,
+  "command": "./chaoslab run --suite safety --target targets/h1_heater/h1_heater.toml --seed 5 --cases 400 --out results/runs/soak_h1",
+  "source_commit": "c01ad6f (run from a clean copy of that commit, so uncommitted work in the main tree cannot reach the run)",
+  "guest": "the QEMU/KVM VM from targets/guest.toml; nothing else runs on the guest; other heavy work on the laptop is held off by agreement",
+  "space_checks": "the campaign checks free guest space before every trial and archives each trial's logs to the host; guest copies are deleted after each trial",
+  "analysis": "host/soak_summary.py: first quarter against last quarter per build (counts, failure rates with 95% Clopper-Pearson intervals, median stop-latency shift with a bootstrap interval, errored trials counted). Drift is 'seen' if the failure-rate intervals do not overlap or the latency-shift interval excludes zero; otherwise 'none seen in this run (not proof)'. Plus the run's own verdict from suite_verdict.",
+  "rules": "No early stop to avoid errors; errored trials stay in the ledger and the counts; nothing is rerun, tuned or dropped. If the run is interrupted or fails, the failure and its cause are recorded as the result.",
+  "limits": "Virtual-machine timing, not hardware timing. A quiet result is not proof of stability."
+}

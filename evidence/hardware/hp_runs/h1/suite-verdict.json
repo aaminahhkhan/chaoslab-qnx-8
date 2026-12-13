@@ -1,0 +1,73 @@
+{
+  "adapter_level": 1,
+  "builds": [
+    "guard_slow",
+    "guard_fast"
+  ],
+  "cases": 30,
+  "counts": {
+    "guard_fast": {
+      "FAIL": 2,
+      "INCONCLUSIVE": 0,
+      "PASS": 28
+    },
+    "guard_slow": {
+      "FAIL": 30,
+      "INCONCLUSIVE": 0,
+      "PASS": 0
+    }
+  },
+  "exit_code": 1,
+  "expectation": {
+    "guard_slow": "expected: bug detected"
+  },
+  "headline": "planted bug detected in guard_slow: stop FAIL 30/30 decided trials (95% lower bound on detection 90.50%), as expected; guard_fast: stop PASS 28/28 decided trials (95% upper bound on failures 10.15%); build verdict FAIL",
+  "ledger": {
+    "hash": "verified",
+    "rederived_rows": 58,
+    "results_sha256": "392dd9e73c87322093b5cb745ef4a6b0088ab8645a48ab9b5ae67a31e7efd285",
+    "skipped_error_rows": 2
+  },
+  "ledger_path": "results/runs/hp/h1/supervised_d7_l_5sk_cr/results.jsonl",
+  "limits_sha256": null,
+  "measures": {
+    "guard_fast": {
+      "no_false_trip": {
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "PASS": 28
+      },
+      "stop": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 2,
+        "PASS": 28
+      }
+    },
+    "guard_slow": {
+      "no_false_trip": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      },
+      "stop": {
+        "FAIL": 30,
+        "INCONCLUSIVE": 0,
+        "PASS": 0
+      }
+    }
+  },
+  "roles": {
+    "guard_fast": "candidate",
+    "guard_slow": "planted-bug"
+  },
+  "rules_provenance": "recorded",
+  "rules_sha256": "69673375ecd5f345b95818b546b5941be98056dbe9227f44831d30dfec3dff28",
+  "seed": 5,
+  "seed_changes_scenarios": true,
+  "suite": "safety",
+  "target": "h1_heater",
+  "verdicts": {
+    "guard_fast": "FAIL",
+    "guard_slow": "FAIL"
+  }
+}
