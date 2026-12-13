@@ -1,0 +1,30 @@
+14c14
+< #define BEAT_FILE "/tmp/h1_beat"
+---
+> #define BEAT_FILE "/dev/shmem/h1_beat"
+23,24c23,24
+< #define BEAT_FILE "/tmp/h1_beat"
+< #define SAFE_FILE "/tmp/h1_safe"
+---
+> #define BEAT_FILE "/dev/shmem/h1_beat"
+> #define SAFE_FILE "/dev/shmem/h1_safe"
+8c8
+< name = "h1_heater"
+---
+> name = "h1_heater_shm"
+12c12
+< stale_files = ["/tmp/h1_beat", "/tmp/h1_safe"]
+---
+> stale_files = ["/dev/shmem/h1_beat", "/dev/shmem/h1_safe"]
+23c23
+< source = "feeder.c"
+---
+> source = "feeder_shm.c"
+27c27
+< source = "heater_guard.c"
+---
+> source = "heater_guard_shm.c"
+34c34
+< source = "heater_guard.c"
+---
+> source = "heater_guard_shm.c"

@@ -17,7 +17,7 @@ Written Dec 13 2026 from files in this folder. Every statement names the file it
 
 ## A finding on the real PC (kept, not tuned)
 - `guard_fast` had 2 trials of 30 with a false trip (the safe state was entered before the fault): rows 39 (kill, load p49, jitter 1000 us) and 56 (freeze, load p49, jitter 5874 us). Both are in `hp_runs/h1/results.jsonl`; the raw trial logs are in `hp_runs/h1/trials/guard_fast/`. The build verdict is FAIL.
-- In the 21 VM ledgers kept in this repository (433 `guard_fast` trials) the same false trip occurred 2 times. HP 2/30 against VM 2/433: Fisher exact test p = 0.022 (the VM ledgers come from many runs with different settings, so this is a rough comparison). The cause is NOT known; real-hardware timing is one candidate, not shown. Nothing was changed, no limit was moved and the run was not repeated to get a better result.
+- In the 21 VM ledgers kept in this repository (433 `guard_fast` trials) the same false trip occurred 2 times. HP 2/30 against VM 2/433: Fisher exact test p = 0.022 (the VM ledgers come from many runs with different settings, so this is a rough comparison). The cause is NOT known; real-hardware timing is one candidate, not shown. Nothing was changed, no limit was moved and the run was not repeated to get a different result.
 
 ## Not done yet (do not claim)
 - any explanation of the differences in `vm_vs_hp.md`.
@@ -30,6 +30,18 @@ Written Dec 13 2026 from files in this folder. Every statement names the file it
 - Planted-bug build `guard_slow`: FAIL in 29 of 30 trials (95% lower bound on detection 85.14%). In 1 trial (scenario 5, freeze, load p49) the stop was PASS with a stop time of 13.01 ms, while the same scenario gave FAIL at 233.05 ms in the first PC run. This is a MISS of the planted bug and is kept as a finding; cause unknown, not rerun, not tuned.
 - Fixed build `guard_fast`: 3 false trips in 30 (a safe-state record before the fault; scenarios 10, 13 and 25; the stop check is INCONCLUSIVE in those 3 trials because there is no safe-state record after the fault). With the first PC run that is 5 false trips in 60 PC trials of the fixed build, against 1 in 400 in the VM soak run (`evidence/soak/`) and 0 in 30 in each of the two earlier VM runs. Rough two-sided Fisher exact p = 0.00018 for 5/60 against 1/400 (the two PC runs use the same seed and scenarios, so they are not independent samples). The cause is not known; the false trips happen on the PC under various load and jitter settings, and it is not known whether the PC's slow clock (below) plays a part.
 - No trial errored. Nothing was dropped, tuned or rerun.
+
+## Timing, in plain words
+- Times from the real PC are real-hardware timing, with no hypervisor, measured with the PC's own clock; that clock runs about 5 to 7 percent slow against the laptop's clock, so the real time is that much longer.
+- Times from the QEMU virtual machine are VM timing; they depend on the host laptop and are not comparable to hardware timing. The two are shown side by side and never merged or ranked.
+
+## Why the heater shows false trips on the PC (probe result, `hp_h1_write_stall.txt`)
+A small file write to the PC's USB stick sometimes stalls for 20 to 250 ms (up to 247 ms measured), while the same write into memory never took more than 0.011 ms. The heater feeder's beat file is on the stick, and the guard trips when the beat is more than 25 ms old. This is consistent with the 5 false trips in 60 and with the one missed planted bug (guard_slow scenario 5, safe-state 13.01 ms after the fault), but it is not proof: the stalls were measured by a separate probe, not inside the failed trials.
+
+## Heater with beat file in memory, diagnostic run (`hp_runs/h1_shm_diagnostic/`, declared in `h1_shm_declaration.txt` before the run)
+- Separate rules file `targets/h1_heater/h1_heater_shm.toml` (hash 410211ae113743492b30fce742e1bb78d70b35c1729fb62f5b45bec50f6c5b54): same programs and rules, only the beat and safe files moved from `/tmp` (the USB stick) to `/dev/shmem` (memory). The original rules file (hash 69673375...) is unchanged. Seed 5, 30 trials per build, one run, not rerun.
+- Result: `guard_slow` FAIL 30 of 30 (planted bug detected, as expected, stop times 208 to 232 ms); `guard_fast` PASS 30 of 30 with 0 false trips (stop times 16 to 30 ms); 0 errored trials.
+- Reading: consistent with the stick theory (the false trips and the miss on the PC came from stalled writes to the USB stick). It is not proof: this is one run of 30, the earlier PC runs had 2 and 3 false trips in 30, and a clean run of 30 could also happen by chance when the true rate is about 8 percent (probability about 8 percent). It is never merged with the earlier PC runs, which were made with the beat file on the stick. Both setups are PC timing, with the PC clock about 5 to 7 percent slow.
 
 ## What the comparison shows (numbers in `vm_vs_hp.md`)
 - Nav/motor fixed build: R2 had no failure on the PC in 22 decided trials (95% upper bound 12.73%); the four comparable VM runs had 1, 1, 3 and 0 failures in 22 (upper bounds 19.81%, 19.81%, 31.59%, 12.73%). With 22 trials per run this neither shows that the PC is free of R2 failures nor that it differs from the VM.

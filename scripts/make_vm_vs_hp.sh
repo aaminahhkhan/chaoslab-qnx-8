@@ -22,6 +22,7 @@ How to read this page
 - Same rules file, same limits file (`spec/limits.toml`, hash unchanged), same seed and same scenarios on both sides; the tool refuses to compare runs where any of these differ.
 - The HP side is ONE run per program (30 trials per build). The VM side is every run of the same program version that exists, each shown separately. One run cannot show whether a difference is luck.
 - A PASS means no violation was seen in the trials run, not proof. ChaosLab is not a certified tool.
+- Times from the PC are real-hardware timing, measured with the PC's own clock, which runs about 5 to 7 percent slow against the laptop's clock (see `hp_clock_check.txt`); times from the VM are VM timing. Neither is corrected here.
 - Differences are shown with both intervals. This page does not explain them; the causes are not known.
 
 EOF
@@ -39,5 +40,18 @@ for vm in "${h1_vm[@]}"; do echo; echo "## HP_repeat against $vm"; echo; $cmp "$
 echo
 echo "# H1 heater: the VM soak run (400 trials per build, seed 5; its own summary, quoted, not recomputed here)"
 echo; sed 's/^/    /' evidence/soak/summary.txt | cut -c1-600
+echo
+echo "# Heater with beat file in memory, diagnostic run (PC only)"
+echo
+echo "Different rules file (\`h1_heater_shm.toml\`, hash 410211ae...) from every run above, so \`compare_targets.py\` correctly refuses to put it next to them and this page does not rank it. It tests whether stalled writes to the PC's USB stick explain the heater false trips; it was declared before the run (\`h1_shm_declaration.txt\`). Counts from its own ledger:"
+echo
+python3 - evidence/hardware/hp_runs/h1_shm_diagnostic/results.jsonl <<'PY'
+import json, sys
+rows = [json.loads(l) for l in open(sys.argv[1])]
+for build in ("guard_slow", "guard_fast"):
+    r = [x for x in rows if x["build"] == build]
+    stop = [x["stop"] for x in r]
+    print(f"- {build}: {len(r)} trials; stop PASS {stop.count('PASS')} FAIL {stop.count('FAIL')} INCONCLUSIVE {stop.count('INCONCLUSIVE')}; false trips {sum(x['no_false_trip'] == 'FAIL' for x in r)}; errored trials {sum(1 for x in r if x.get('error'))}")
+PY
 } > "$out"
 echo "wrote $out"

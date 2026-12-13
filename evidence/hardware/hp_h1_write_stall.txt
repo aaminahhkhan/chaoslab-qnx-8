@@ -1,0 +1,16 @@
+HP H1 false-trip investigation, 2026-12-13 about 20:00 local. Diagnostic only, no verdict, no limit or rule changed, H1 not rerun.
+Probe: target/tests/beat_write_probe.c (same pattern as the heater feeder: priority 52, 10 ms pulse timer, pwrite of a counter to a file; cycle-counter timing; the guard trips when two beats are more than 25 ms apart). 60 seconds, 6000 writes each, on the real PC, one run per line.
+
+file on the USB stick (/tmp is /data/var/tmp, qnx6 on the stick), no load:        max write 19.97 ms,  gaps over 25 ms: 0
+file on the USB stick, hog priority 49:                                            max write 247.25 ms, gaps over 25 ms: 3
+file on the USB stick, hog priority 10:                                            max write 21.99 ms,  gaps over 25 ms: 0
+file on the USB stick, no load, second time:                                       max write 237.80 ms, gaps over 25 ms: 1
+file on the USB stick, hog priority 49, second time:                               max write 22.99 ms,  gaps over 25 ms: 0
+file in memory (/dev/shmem), no load:                                              max write 0.011 ms,  gaps over 25 ms: 0
+file in memory (/dev/shmem), hog priority 49:                                      max write 0.009 ms,  gaps over 25 ms: 0
+
+What this shows: on the PC a small file write to the USB stick sometimes blocks for 20 to 250 ms, with or without CPU load; the same write into memory never took more than 0.011 ms. The heater guard watches a beat file that the feeder writes to /tmp, and trips when the beat is more than 25 ms old, so a stalled write looks to the guard like a dead feeder.
+This is consistent with the false trips on the PC (5 in 60 fixed-build trials, all before the fault, in trials with load p10 or p49; 0 of 18 without load) and with the single missed planted bug (guard_slow scenario 5 in the repeat run: its safe-state record came 13.01 ms after the fault, far too early for a guard that polls every 40 ms, which fits a beat already stale from a stall just before the fault). It is NOT proof of the cause: the stalls were measured with a separate probe, not inside the failed trials, and the load did not clearly raise the stalls in these runs (3 long stalls with load 49 in one run, 1 without load in another, 0 in the others). The stalls also fit how the PC is set up: the stick is mounted without cache flushing (sync=optional) and its USB driver runs at priority 10 and 21.
+The VM has no such stalls in 31 soak and earlier runs (its /tmp is not on a USB stick). So the PC false trips are most likely an effect of the PC's storage, not of the guard program. The PC's results for the heater should be read with that in mind: the PC measured the guard plus a stalling disk.
+Possible next step, not done and not authorised: run the heater with the beat file in memory on the PC. That would be a changed setup and would be declared as such, never mixed with these runs.
+Cleanup: probe files removed from the PC (/tmp has only the files of earlier runs).

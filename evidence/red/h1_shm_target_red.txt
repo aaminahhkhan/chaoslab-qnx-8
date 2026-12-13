@@ -1,0 +1,4 @@
+ERROR: test_the_copy_loads_and_has_a_different_hash (test_h1_shm_target.ShmTargetTests.test_the_copy_loads_and_has_a_different_hash)
+ERROR: test_the_generated_trial_script_moves_both_files_out_of_shmem_into_the_trial_dir (test_h1_shm_target.ShmTargetTests.test_the_generated_trial_script_moves_both_file
+Ran 7 tests in 0.014s
+FAILED (errors=2)

@@ -63,6 +63,7 @@ def main():
     import time
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
+    samples, gap = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) == 3 else (6, 5)
     def setting(name):
         got = subprocess.run([sys.executable, str(root / "host/guest_config.py"), "--get", name], capture_output=True, text=True, timeout=20)
         if got.returncode != 0 or not got.stdout.strip():
@@ -84,7 +85,7 @@ def main():
         subprocess.run(ssh + [f"{path}; cat > {remote_path} && chmod 700 {remote_path}"], input=probe.read_bytes(), check=True, timeout=30)
     lines, host = [], []
     try:
-        proc = subprocess.Popen(ssh + [f"{path}; exec {remote_path} 6 5"], stdout=subprocess.PIPE, text=True)
+        proc = subprocess.Popen(ssh + [f"{path}; exec {remote_path} {samples} {gap}"], stdout=subprocess.PIPE, text=True)
         for line in proc.stdout:
             stamp = (time.monotonic_ns(), time.time_ns())
             lines.append(line.rstrip("\n"))

@@ -7,6 +7,7 @@ How to read this page
 - Same rules file, same limits file (`spec/limits.toml`, hash unchanged), same seed and same scenarios on both sides; the tool refuses to compare runs where any of these differ.
 - The HP side is ONE run per program (30 trials per build). The VM side is every run of the same program version that exists, each shown separately. One run cannot show whether a difference is luck.
 - A PASS means no violation was seen in the trials run, not proof. ChaosLab is not a certified tool.
+- Times from the PC are real-hardware timing, measured with the PC's own clock, which runs about 5 to 7 percent slow against the laptop's clock (see `hp_clock_check.txt`); times from the VM are VM timing. Neither is corrected here.
 - Differences are shown with both intervals. This page does not explain them; the causes are not known.
 
 # Nav/motor (seed 11, 30 trials per build): the HP run against each VM run made with the same program version
@@ -416,3 +417,10 @@ The two sets are reported separately and never merged. This page ranks nothing; 
     Cause not established. The heater program on the real PC showed false trips too (see evidence/hardware); with one false trip in 400 here, whether the two have a common cause is not known. Two other trials with the same fault and jitter passed.
     Drift (first quarter against last quarter, per build): none seen in this run (not proof). guard_fast failure rate first quarter 1 of 100, last quarter 0 of 100, the intervals overlap; median stop-latency shift last minus first: guard_fast -0.95 ms (interval -2.07 to +1.08), guard_slow +0.52 ms (interval -1.92 to +2.99); both intervals contain zero.
     Limit: virtual-machine timing, one run, one target.
+
+# Heater with beat file in memory, diagnostic run (PC only)
+
+Different rules file (`h1_heater_shm.toml`, hash 410211ae...) from every run above, so `compare_targets.py` correctly refuses to put it next to them and this page does not rank it. It tests whether stalled writes to the PC's USB stick explain the heater false trips; it was declared before the run (`h1_shm_declaration.txt`). Counts from its own ledger:
+
+- guard_slow: 30 trials; stop PASS 0 FAIL 30 INCONCLUSIVE 0; false trips 0; errored trials 0
+- guard_fast: 30 trials; stop PASS 30 FAIL 0 INCONCLUSIVE 0; false trips 0; errored trials 0

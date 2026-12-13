@@ -182,7 +182,7 @@ def load(path, check_sources=True):
     _ident(t["name"], "[target]", "name")
     if not isinstance(t["frozen_limits"], bool) or not isinstance(t["tier_profile"], str):
         raise RulesError("[target]: 'frozen_limits' must be a boolean and 'tier_profile' a string")
-    _str_list(t["stale_files"], "[target]", "stale_files", re.compile(r"^/tmp/[A-Za-z0-9_.-]+$"))
+    _str_list(t["stale_files"], "[target]", "stale_files", re.compile(r"^(/tmp|/dev/shmem)/(?!\.+$)[A-Za-z0-9_.-]+$"))
     _str_list(t["collect"], "[target]", "collect", re.compile(r"^/tmp/[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+$"))
     _str_list(t["report_logs"], "[target]", "report_logs", re.compile(r"^[A-Za-z0-9_.-]+$"))
 
