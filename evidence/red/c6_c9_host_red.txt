@@ -1,0 +1,5 @@
+FAIL: test_c6_empty_read_before_any_dump_is_a_fail (tests.test_fuzz_verdict.VerdictTests.test_c6_empty_read_before_any_dump_is_a_fail)
+FAIL: test_c6_missing_probe_is_inconclusive (tests.test_fuzz_verdict.VerdictTests.test_c6_missing_probe_is_inconclusive)
+FAIL: test_c6_quoted_or_duplicated_probe_line_is_not_accepted (tests.test_fuzz_verdict.VerdictTests.test_c6_quoted_or_duplicated_probe_line_is_not_accepted)
+Ran 14 tests in 0.292s
+FAILED (failures=3)

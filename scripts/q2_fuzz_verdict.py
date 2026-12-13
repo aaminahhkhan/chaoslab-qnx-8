@@ -21,6 +21,7 @@ def main(argv):
     out = Path(argv[1])
     try:
         fuzz = (out / "fuzz.txt").read_text()
+        nodump = (out / "recorder-nodump.txt").read_text().splitlines()
         before, after, status = kv(out / "metrics-before.txt"), kv(out / "metrics-after.txt"), kv(out / "status-after.txt")
     except (OSError, ValueError) as error:
         print("INCONCLUSIVE:", error)
@@ -37,9 +38,13 @@ def main(argv):
         answering = True
     except (KeyError, ValueError):
         rejected, answering = 0, False
+    # C-6: a recorder read before any dump exists must fail with ENOENT (errno 2), never read as an empty file.
+    expected = "CLIENT_RESULT op=read uid=-1 bytes=0 calls=0 errno=2"
+    probe_ok = nodump == [expected]
+    print(f"recorder_nodump_probe={'OK' if probe_ok else 'BAD'}")
     print(f"cases={cases} failures={failures} bad_lines={len(bad)} rejected_malformed_delta={rejected} "
           f"manager_answering={answering} state={status.get('state')}")
-    if failures or bad or exit_line[0] != "0" or not answering or status.get("state") != "RUNNING" or rejected < 1:
+    if not probe_ok or failures or bad or exit_line[0] != "0" or not answering or status.get("state") != "RUNNING" or rejected < 1:
         print("FAIL")
         return 1
     print("PASS (no violation seen in these cases; not proof)")

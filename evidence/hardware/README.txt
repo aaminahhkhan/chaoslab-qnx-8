@@ -27,3 +27,8 @@ Result of the second boot: "devb-usb-hp: USB disk ready (attempt 'both')" - the 
 Cause (from the QNX fs-qnx6 documentation): sync=mandatory is the default; a drive that cannot synchronize its cache (cheap USB sticks) gets EROFS on a read/write mount. Fix: the wrapper mounts /boot, /system and /data itself with sync=optional (the image's mount_fs.sh exits at once when /data and /system exist). Risk: no cache flush, so a power cut can damage the stick (test target, image can be rewritten).
 Red: evidence/red/hp_mount_readonly_red.txt (HpMountTests). QEMU check (IDE variant, same mount lines): all three mounted, /data and /system writable, sshd running, hostname chaoslab-hp. Not testable in QEMU: the stick itself.
 New image sha256 c3feb25fd9f778ee772dc6559540c253a69f8a50db72436822797783b3444a3b (results/runs/hp_image_usb4); copied to the Windows folder; NOT yet written.
+
+THIRD IMAGE WRITTEN: Disk 1, WRITE_OK_VERIFIED, read-back sha256 = image sha256 = c3feb25fd9f778ee772dc6559540c253a69f8a50db72436822797783b3444a3b. Log: write_usb_third_image.log
+
+THIRD BOOT (photos hp_third_boot_1..4.jpg, image sha256 c3feb25f...): the HP booted QNX from the USB stick and reached "Startup complete" with "QNX chaoslab-hp 8.0.0 x86_64" and a prompt. Screen shows: USB disk ready (attempt 'both'), partitions mounted (sync=optional), Starting Networking, Starting sshd, Starting misc, Process count 26. Photo 1 shows the BIOS first tried a network boot (Intel Boot Agent) and then booted from the USB device.
+NOT yet shown: network (no cable yet, so em0 has no link and no DHCP address), ssh login, /dev/chaoslab, the recorder, any campaign. Boot from the stick therefore works; the rest of step 4 waits for the ethernet cable.

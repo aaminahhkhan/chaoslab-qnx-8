@@ -12,6 +12,7 @@
 #include <signal.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <limits.h>
 #include <sys/stat.h>
 #include <sys/neutrino.h>
 #include <sys/siginfo.h>
@@ -26,13 +27,38 @@ static int gone(pid_t pid)
     return stat(path, &st) == -1 && errno == ENOENT;
 }
 
+static int parse_long(const char *text, long *out)
+{
+    if (!text || !*text) return -1;
+    errno = 0;
+    char *end = NULL;
+    const long value = strtol(text, &end, 10);
+    if (errno != 0 || *end != '\0') return -1;
+    *out = value;
+    return 0;
+}
+
+/* C-9: a pid argument must be a whole decimal number from 2 to INT_MAX; anything else is refused, never truncated or defaulted. */
+static int parse_pid(const char *text, pid_t *out)
+{
+    if (!text || !*text || *text == '+' || *text == '-' || *text == ' ') return -1;
+    errno = 0;
+    char *end = NULL;
+    const long value = strtol(text, &end, 10);
+    if (errno != 0 || *end != '\0' || value < 2 || value > INT_MAX) return -1;
+    *out = (pid_t)value;
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
     if (argc != 5) { fprintf(stderr, "usage: chaoslab_watch process_exit|file_change <pid|path> <poll_us> <timeout_ms>\n"); return 2; }
     int is_exit = !strcmp(argv[1], "process_exit");
     if (!is_exit && strcmp(argv[1], "file_change")) { fprintf(stderr, "chaoslab_watch: bad observable\n"); return 2; }
-    long poll_us = atol(argv[3]), timeout_ms = atol(argv[4]);
-    pid_t pid = is_exit ? (pid_t)atol(argv[2]) : 0;
+    long poll_us = 0, timeout_ms = 0;
+    if (parse_long(argv[3], &poll_us) != 0 || parse_long(argv[4], &timeout_ms) != 0) { fprintf(stderr, "chaoslab_watch: bad poll or timeout\n"); return 2; }
+    pid_t pid = 0;
+    if (is_exit && parse_pid(argv[2], &pid) != 0) { fprintf(stderr, "chaoslab_watch: bad pid\n"); return 2; }
     if (poll_us < 100 || timeout_ms < 1) { fprintf(stderr, "chaoslab_watch: bad poll or timeout\n"); return 2; }
     if (configure_fifo("chaoslab_watch", 50) != 0) return 1;
 

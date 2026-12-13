@@ -1,0 +1,5 @@
+results/runs/q2_resmgr_fuzz_5Ct3IH
+ssh_rc=0
+recorder_nodump_probe=OK
+cases=22 failures=0 bad_lines=0 rejected_malformed_delta=17 manager_answering=True state=RUNNING
+PASS (no violation seen in these cases; not proof)

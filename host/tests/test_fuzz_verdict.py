@@ -15,9 +15,12 @@ STATUS = "state=RUNNING\ncause=0\n"
 FUZZ_OK = "FUZZ case=a len=0 rc=-1 errno=22 OK\nFUZZ_SUMMARY cases=1 failures=0\nFUZZ_EXIT rc=0\n"
 
 
+NODUMP_OK = "CLIENT_RESULT op=read uid=-1 bytes=0 calls=0 errno=2\n"
+
+
 def make(**files):
     d = Path(tempfile.mkdtemp())
-    defaults = {"fuzz.txt": FUZZ_OK, "metrics-before.txt": METRICS_BEFORE, "metrics-after.txt": METRICS_AFTER, "status-after.txt": STATUS}
+    defaults = {"fuzz.txt": FUZZ_OK, "metrics-before.txt": METRICS_BEFORE, "metrics-after.txt": METRICS_AFTER, "status-after.txt": STATUS, "recorder-nodump.txt": NODUMP_OK}
     defaults.update(files)
     for name, text in defaults.items():
         if text is not None:
@@ -30,6 +33,20 @@ def verdict(d):
 
 
 class VerdictTests(unittest.TestCase):
+    # C-6: reading the recorder before any dump exists must be an error (errno 2), not an empty file that looks like "no data".
+    def test_c6_empty_read_before_any_dump_is_a_fail(self):
+        d = make(**{"recorder-nodump.txt": "CLIENT_RESULT op=read uid=-1 bytes=0 calls=0 errno=0\n"})
+        self.assertEqual(verdict(d).returncode, 1)
+
+    def test_c6_missing_probe_is_inconclusive(self):
+        self.assertEqual(verdict(make(**{"recorder-nodump.txt": None})).returncode, 2)
+
+    def test_c6_quoted_or_duplicated_probe_line_is_not_accepted(self):
+        d = make(**{"recorder-nodump.txt": "echo CLIENT_RESULT op=read uid=-1 bytes=0 calls=0 errno=2\n"})
+        self.assertNotEqual(verdict(d).returncode, 0)
+        d = make(**{"recorder-nodump.txt": NODUMP_OK * 2})
+        self.assertNotEqual(verdict(d).returncode, 0)
+
     def test_clean_run_passes_with_the_limits_wording(self):
         r = verdict(make())
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

@@ -1,0 +1,15 @@
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+results/runs/q2_watch_args_lczd96
+ssh_rc=0
+case=abc rc=1 BAD
+case=0 rc=1 BAD
+case=-1 rc=1 BAD
+case=1 rc=0 BAD
+case=12x rc=1 BAD
+case=HUGE rc=1 BAD
+case=WRAP rc=1 BAD
+case=EMPTY rc=1 BAD
+case=VALID rc=0 OK
+FAIL

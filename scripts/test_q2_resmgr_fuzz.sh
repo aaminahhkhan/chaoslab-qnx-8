@@ -17,9 +17,9 @@ qrun "mkdir '$guest'"
 trap 'qrun "rm -rf $guest" >/dev/null 2>&1 || :' EXIT
 tdir=${CHAOSLAB_TARGET_DIR:-target}    # the C mutation check points this at a mutated copy
 sdk=("$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -Werror -O2 -I"$tdir")
-programs=(safety_supervisor robot_sim flight_drain chaoslab_rm chaos_inject hog chaoslab_rm_fuzz)
+programs=(safety_supervisor robot_sim flight_drain chaoslab_rm chaos_inject hog chaoslab_rm_fuzz chaoslab_client)
 for program in "${programs[@]}"; do
-    src="$tdir/$program.c"; [ "$program" = chaoslab_rm_fuzz ] && src="$tdir/tests/$program.c"
+    src="$tdir/$program.c"; { [ "$program" = chaoslab_rm_fuzz ] || [ "$program" = chaoslab_client ]; } && src="$tdir/tests/$program.c"
     qcc "${sdk[@]}" -o "$out/$program" "$src"
 done
 for program in "${programs[@]}"; do
@@ -71,6 +71,8 @@ i=0
 while ! grep -q 'state=RUNNING' /dev/chaoslab/status 2>/dev/null && [ $i -lt 150 ]; do sleep 0.1; i=$((i+1)); done
 cat /dev/chaoslab/status > status-start.txt
 cat /dev/chaoslab/metrics > metrics-before.txt
+# C-6: no dump exists yet, so reading the recorder must fail with ENOENT, not look like an empty file.
+./chaoslab_client read -1 /dev/chaoslab/recorder > recorder-nodump.txt 2>&1 || :
 fuzz_rc=0
 ./chaoslab_rm_fuzz /dev/chaoslab > fuzz.txt 2>&1 || fuzz_rc=$?
 echo "FUZZ_EXIT rc=$fuzz_rc" >> fuzz.txt
@@ -80,7 +82,7 @@ cat /dev/chaoslab/metrics > metrics-after.txt
 echo GUEST_DONE
 EOF
 printf 'ssh_rc=%s\n' "$rc"
-for f in fuzz status-start status-after metrics-before metrics-after; do qpull "$guest/$f.txt" "$out/$f.txt" 2>/dev/null || :; done
+for f in recorder-nodump fuzz status-start status-after metrics-before metrics-after; do qpull "$guest/$f.txt" "$out/$f.txt" 2>/dev/null || :; done
 for f in rm.log sup.log drain.log; do qpull "$guest/$f" "$out/$f" 2>/dev/null || :; done
 # Verdict: exact key=value checks, fail closed (scripts/q2_fuzz_verdict.py, covered by host tests).
 python3 "$(dirname "${BASH_SOURCE[0]}")/q2_fuzz_verdict.py" "$out"

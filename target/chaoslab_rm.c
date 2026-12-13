@@ -101,6 +101,7 @@ static int io_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb)
         return ENOSYS;
     const enum file_kind kind = ((chaos_attr_t *)ocb->attr)->kind;
     size_t available = 0;
+    int read_error = EOK;   /* C-6: a recorder read that cannot be served is an error, not an empty file */
     const char *source = text;
     pthread_mutex_lock(&lock);
     ++reads;
@@ -113,12 +114,19 @@ static int io_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb)
         if (fd != -1) {
             size_t want = msg->i.nbytes < CHUNK_MAX ? msg->i.nbytes : CHUNK_MAX;
             const ssize_t got = pread(fd, chunk, want, ocb->offset);
+            const int pread_errno = errno;
             close(fd);
+            if (got < 0)
+                read_error = pread_errno ? pread_errno : EIO;
             available = got > 0 ? (size_t)got : 0;
             source = chunk;
+        } else {
+            read_error = errno ? errno : EIO;
         }
     }
     pthread_mutex_unlock(&lock);
+    if (read_error != EOK)
+        return read_error;
     if (kind == FILE_CONTROL)
         return EBADF;
     size_t offset = kind == FILE_RECORDER ? 0 : (size_t)ocb->offset;

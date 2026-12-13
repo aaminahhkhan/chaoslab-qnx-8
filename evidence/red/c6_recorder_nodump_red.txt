@@ -1,0 +1,5 @@
+results/runs/q2_resmgr_fuzz_2dHBMx
+ssh_rc=0
+recorder_nodump_probe=BAD
+cases=22 failures=0 bad_lines=0 rejected_malformed_delta=17 manager_answering=True state=RUNNING
+FAIL
