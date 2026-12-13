@@ -1,8 +1,21 @@
 # ChaosLab
 
-ChaosLab injects faults into a simulated navigation and motor system on **QNX 8.0**. It measures how long the motor takes to stop, checks watchdog timing, and saves event traces and counterexamples. The experiments run on an x86-64 QNX guest in QEMU under Ubuntu/WSL.
+ChaosLab tests whether a QNX 8.0 program reaches its safe state within a declared deadline when something goes wrong. It crashes or freezes your program on a real QNX target, under CPU load, and measures the time to the safe state with two independent clocks. It then gives a verdict (PASS, FAIL or INCONCLUSIVE) that anyone can re-derive from the saved raw logs. You describe your program in a rules file; you do not change ChaosLab.
 
-Navigation sends commands approximately every 10 ms using QNX message passing. The Watchdog V2 motor checks for stale commands from a separate FIFO thread, with a 30 ms stale timeout. The injector and motor record timestamps using the guest's monotonic clock. The host orchestrates tests and reads the traces.
+![ChaosLab evidence view of a saved run: planted bug FAIL 30 of 30, fixed build PASS 30 of 30](evidence/bundle/h1_view.svg)
+
+**Judge path** (no QNX, no guest, no SDK needed; Python 3.11 or newer):
+
+```bash
+./chaoslab view evidence/bundle/h1_bundle.tar --text
+python3 -m unittest discover -s host/tests
+```
+
+The first command checks a SHA-256 manifest of 248 files, re-derives every verdict row from the raw trial logs, and prints the result above. It exits 3 with `INTEGRITY ERROR` if any file was changed. The second runs the host test suite. Then read [the rules checklist](docs/rules-checklist.md) and the ten-step tutorial below.
+
+**Honest limits.** Every measurement comes from a simulated plant on a QNX 8.0 guest in QEMU/KVM. Virtual-machine timing is not hardware timing: on this setup the watchdog's R2 rule (a tick later than 5 ms) fails about 2 in 100 scored fixed-build trials, and a controlled test showed that a busy host alone produces such late ticks while an idle host produced none in 36,300 ticks (`evidence/r2_investigation/README.txt`). A PASS means no violation was seen in the trials run, not proof. ChaosLab is not a certified tool and makes no certification, tool-qualification or worst-case-time claim.
+
+Status: CI runs the host suite and the claims check on every push. Real-hardware campaigns (an HP desktop booted from USB) are not done yet; see `evidence/hardware/README.txt`.
 
 ## Test your own process in ten steps
 
@@ -10,7 +23,7 @@ ChaosLab can test a QNX program you wrote, using only a rules file. You do not e
 
 ### Step 1: Prepare the guest
 
-You need QNX SDP 8.0 at `~/qnx800`, a dedicated two-vCPU QNX 8.0 guest under QEMU/KVM with root SSH, and that guest's QEMU monitor socket. The campaign refuses to start on anything else, and it refuses a guest that is already running your programs.
+You need QNX SDP 8.0 at `~/qnx800`, a dedicated two-vCPU QNX 8.0 guest under QEMU/KVM with root SSH, and that guest's QEMU monitor socket. The guest's address, port, architecture and vCPU count come from `targets/guest.toml`. The campaign refuses to run if the guest it finds does not match that file (for example a different vCPU count), and it refuses a guest that is already running your programs.
 
 `scripts/launch_phase_a_kvm.sh` builds a guest image with `mkqnximage`, starts it with KVM, forwards SSH to `127.0.0.1:2226`, and prints `KVM run: <folder>`. The monitor socket is the `-qmp unix:<folder>/qmp.sock` option of that QEMU command, so it is `<folder>/qmp.sock`. If you start the guest another way, give QEMU a `-qmp unix:PATH,server=on,wait=off` option and use that PATH. The script needs `/dev/kvm` access and a public key (`~/.ssh/id_ed25519.pub`, or set `QNX_SSH_PUBLIC_KEY`).
 
@@ -158,6 +171,10 @@ The command exits with exit code 0 when every selected build passes, exit code 1
 
 `report.md` lists the target, the rules file hash, the adapter level, per-build counts with bounds, every inconclusive trial, and states that each ledger row was re-derived from the raw logs and that `results.jsonl` matches the hash recorded at the end of the run. The counterexample is a failing trial of the buggy build with its candidate twin; the replay reruns that scenario and the timeline draws both side by side with the replay count.
 
+## Legacy phase tools
+
+The rest of this file documents the earlier phase tools (the original crash comparison, Watchdog V2 checks, the timed matrix and the historical results). They hard-code the nav/motor programs and are kept for the record; the rules-file path above is the supported way to use ChaosLab.
+
 ## Run the original crash comparison
 
 Use Bash, Python 3, an SSH client, QNX SDP 8.0 at `~/qnx800`, and an x86-64 QNX 8.0 QEMU guest with working root SSH access. Run the following from the repository root in Ubuntu. The guest's address, port, architecture and expected vCPU count are read from `targets/guest.toml`; `QIP` and `QPORT` in the environment override the address and port. `arch` (`x86_64` or `aarch64`) chooses the QNX compiler variant, and `scripts/build.sh` writes to `build/<arch>/`. Run `python3 host/preflight.py` to check Python (3.11 or newer), the SDK and ssh before anything else.
@@ -251,7 +268,7 @@ python3 host/matrix_report.py "$run/watchdog_v2/results.csv" --out "$run/report"
 
 Pass `--replay` to `host/matrix.py` with a saved `counterexample_R1.json` or `counterexample_R2.json` to repeat the exact fault, load, and jitter. Use the same build, guest helper directory, and candidate setting as the original run. The default replay count is ten, and `--out` takes a fresh directory.
 
-## Selected QNX results
+## Selected QNX results (historical builds)
 
 The supervised D7 runner stages the pulse-driven motor, navigation, armed injector and independent actuator supervisor on the dedicated two-vCPU KVM profile. It records the motor's STOP and the supervisor's SAFE_ESTOP separately, with fault-onset and stop clock brackets. The runner writes a new schedule and ledger under `results/runs/` and archives each guest trial before reclaiming its files.
 
@@ -263,7 +280,7 @@ bash scripts/run_p7_matrix.sh
 
 Run `python3 host/campaign_inventory.py RUN_DIR NEW_AUDIT_DIR` to reconcile the completed D7 ledger to the guest archives. The exported `stops.csv` includes both fault-clock brackets, both STOP clocks, latency intervals and the event's ordering relative to the fault. The JSON summary retains inconclusive trials and their reasons.
 
-The historical measurements below belong to earlier build profiles. Raw CSVs remain in the local evidence archive.
+The historical measurements below belong to earlier build profiles and earlier binaries (before the C-2 and C-8 fixes); they are not re-measured with the current binaries. Raw CSVs remain in the local evidence archive.
 
 | Experiment | Observation |
 |---|---|

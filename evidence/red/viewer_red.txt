@@ -1,0 +1,4 @@
+FAIL: test_changed_verdict_with_a_rebuilt_manifest_is_still_refused (tests.test_viewer.RealBundleTests.test_changed_verdict_with_a_rebuilt_manifest_is_still_refused)
+FAIL: test_tampered_trial_log_is_an_integrity_error (tests.test_viewer.RealBundleTests.test_tampered_trial_log_is_an_integrity_error)
+Ran 10 tests in 1.185s
+FAILED (failures=2)

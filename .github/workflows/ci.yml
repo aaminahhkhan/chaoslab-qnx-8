@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Host test suite (no guest, no QNX SDK)
+        run: |
+          cd host
+          python3 -m unittest discover -s tests 2>&1 | tee ../unittest.log
+          tail -n 3 ../unittest.log
+          echo "SKIPPED TESTS: $(grep -o 'skipped=[0-9]*' ../unittest.log || echo skipped=0)"
+          grep -q '^OK' ../unittest.log
+      - name: Claims check on README and docs
+        run: python3 scripts/claims_check_docs.py
+      - name: Code freeze check (only when the tag exists)
+        run: |
+          if git rev-parse -q --verify refs/tags/code-freeze >/dev/null; then python3 scripts/freeze_check.py; else echo "no code-freeze tag yet"; fi

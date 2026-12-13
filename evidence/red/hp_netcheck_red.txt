@@ -1,0 +1,49 @@
+F.FF
+======================================================================
+FAIL: test_ide_variant_also_starts_it (tests.test_hp_image.HpNetcheckTests.test_ide_variant_also_starts_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_hp_image.py", line 148, in test_ide_variant_also_starts_it
+    self.assertEqual(netcheck_problems(self._read("devb-ide-test.sh"), self._read("hp-netcheck.sh")), [])
+AssertionError: Lists differ: ['the wrapper does not start hp-netcheck.s[118 chars]p `'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'the wrapper does not start hp-netcheck.sh on the console'
+
++ []
+- ['the wrapper does not start hp-netcheck.sh on the console',
+-  'hp-netcheck.sh lacks `ifconfig em0`',
+-  'hp-netcheck.sh lacks `while `',
+-  'hp-netcheck.sh lacks `sleep `']
+
+======================================================================
+FAIL: test_the_script_is_in_the_boot_image_list (tests.test_hp_image.HpNetcheckTests.test_the_script_is_in_the_boot_image_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_hp_image.py", line 154, in test_the_script_is_in_the_boot_image_list
+    self.assertIn("hp-netcheck.sh=local/misc_files/hp-netcheck.sh", (RECIPE / "snippets" / "ifs_files.type_hp800g1").read_text())
+AssertionError: 'hp-netcheck.sh=local/misc_files/hp-netcheck.sh' not found in '# The system partition is ON the USB pen drive, so everything needed to reach it must be in the boot image.\nsbin/io-usb-otg\nsbin/devb-umass\nlib/dll/devu-hcd-xhci.so\nlib/dll/devu-hcd-ehci.so\nlib/libusbdi.so.2\nsbin/usb\nbin/slog2info\nbin/slay\n[perms=0755] devb-usb-hp.sh=local/misc_files/devb-usb-hp.sh\n'
+
+======================================================================
+FAIL: test_wrapper_and_script (tests.test_hp_image.HpNetcheckTests.test_wrapper_and_script)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_hp_image.py", line 145, in test_wrapper_and_script
+    self.assertEqual(netcheck_problems(self._read("devb-usb-hp.sh"), self._read("hp-netcheck.sh")), [])
+AssertionError: Lists differ: ['the wrapper does not start hp-netcheck.s[118 chars]p `'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'the wrapper does not start hp-netcheck.sh on the console'
+
++ []
+- ['the wrapper does not start hp-netcheck.sh on the console',
+-  'hp-netcheck.sh lacks `ifconfig em0`',
+-  'hp-netcheck.sh lacks `while `',
+-  'hp-netcheck.sh lacks `sleep `']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=3)

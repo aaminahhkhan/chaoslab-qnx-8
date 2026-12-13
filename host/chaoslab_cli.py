@@ -163,6 +163,14 @@ def main(argv=None):
     live.add_argument("--run", type=Path, required=True)
     live.add_argument("--interval", type=float, default=1.0)
     live.add_argument("--once", action="store_true", help="print one frame and exit")
+    bundle = sub.add_parser("bundle", help="pack a finished --out folder into a tar with a SHA-256 manifest")
+    bundle.add_argument("dir", type=Path)
+    bundle.add_argument("out", type=Path)
+    view = sub.add_parser("view", help="verify a bundle or --out folder, re-derive every row from the raw logs, and show it (host only)")
+    view.add_argument("path", type=Path)
+    view.add_argument("--text", action="store_true", help="print the summary only; no local page")
+    view.add_argument("--svg", type=Path, help="also write the summary as an SVG image")
+    view.add_argument("--port", type=int, default=0, help="local page port (127.0.0.1 only; 0 = any free port)")
     report = sub.add_parser("report", help="write report.md and report.json from a campaign directory")
     report.add_argument("--run", type=Path, required=True)
     report.add_argument("--cases", type=int, required=True)
@@ -175,6 +183,18 @@ def main(argv=None):
         args = parser.parse_args(argv)
     except SystemExit as stop:
         return 3 if stop.code else 0
+    if args.command == "bundle":
+        import viewer
+        try:
+            manifest = viewer.write_bundle(args.dir, args.out)
+        except (viewer.IntegrityError, OSError) as error:
+            print(f"INFRASTRUCTURE ERROR: {error}")
+            return 3
+        print(f"bundle {args.out}: {len(manifest['files'])} files, sha256 {viewer._sha(args.out)}")
+        return 0
+    if args.command == "view":
+        import viewer
+        return viewer.view(args.path, text=args.text or bool(args.svg), port=args.port, svg=args.svg)
     if args.command == "report":
         return _report(args)
     if args.command == "live":

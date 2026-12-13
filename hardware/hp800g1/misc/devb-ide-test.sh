@@ -13,3 +13,4 @@ mount_partitions() {
     echo "devb-usb-hp: partitions mounted"
 }
 mount_partitions
+on -d -t /dev/con1 /proc/boot/hp-netcheck.sh

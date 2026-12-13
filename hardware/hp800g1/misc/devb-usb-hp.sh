@@ -28,6 +28,7 @@ try_usb() {   # $1 = label, rest = io-usb-otg arguments
         sleep 2
         echo "devb-usb-hp: USB disk ready (attempt '$label')"
         mount_partitions
+        on -d -t /dev/con1 /proc/boot/hp-netcheck.sh   # on-screen network status for a photo
         return 0
     fi
     echo "devb-usb-hp: no USB disk with '$label'"

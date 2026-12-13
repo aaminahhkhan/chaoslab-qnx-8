@@ -7,7 +7,7 @@
 !/results/runs/phase_a_kvm_provenance/phase-b/phase-b-exit-review.md
 !/results/runs/phase_a_kvm_provenance/phase-b/target-and-clock-evidence.json
 
-# Machine-local builds, handoffs, backup snapshots, and Windows download metadata.
+# Machine-local builds, notes, backup snapshots, and Windows download metadata.
 /build/
 /backups/
 /hanoffs/

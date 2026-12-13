@@ -102,3 +102,38 @@ class FileReferenceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FirstScreenTests(unittest.TestCase):
+    """Q11: the first 40 lines show what this is, an image that exists, and a judge path of commands that exist."""
+
+    def head(self):
+        return "\n".join(README.splitlines()[:40])
+
+    def test_pitch_image_and_limits(self):
+        head = self.head()
+        self.assertRegex(head, r"(?i)tests? .*safe[- ]state|safe[- ]state .*deadline")
+        images = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", head)
+        self.assertTrue(images, "no image in the first screen")
+        for image in images:
+            self.assertTrue((ROOT / image).is_file(), image)
+        for needle in ("simulated", "not a certified", "QEMU"):
+            self.assertIn(needle, head, needle)
+
+    def test_judge_path_commands_exist(self):
+        head = self.head()
+        self.assertIn("Judge path", head)
+        commands = re.findall(r"^\s*(\./chaoslab view [^\n]+)$", head, re.M)
+        self.assertTrue(commands, "no ./chaoslab view command in the judge path")
+        for command in commands:
+            for part in command.split()[2:]:
+                if not part.startswith("--"):
+                    self.assertTrue((ROOT / part).exists(), part)
+        for link in re.findall(r"\]\((docs/[^)]+)\)", head):
+            self.assertTrue((ROOT / link).exists(), link)
+
+    def test_legacy_tools_come_after_the_tutorial(self):
+        self.assertLess(README.index("## Test your own process in ten steps"), README.index("## Legacy phase tools"))
+
+    def test_step_one_does_not_claim_a_fixed_address_requirement(self):
+        self.assertNotIn("refuses to start on anything else", README)

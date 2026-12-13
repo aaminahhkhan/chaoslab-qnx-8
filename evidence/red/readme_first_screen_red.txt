@@ -1,0 +1,6 @@
+ERROR: test_legacy_tools_come_after_the_tutorial (tests.test_readme.FirstScreenTests.test_legacy_tools_come_after_the_tutorial)
+FAIL: test_judge_path_commands_exist (tests.test_readme.FirstScreenTests.test_judge_path_commands_exist)
+FAIL: test_pitch_image_and_limits (tests.test_readme.FirstScreenTests.test_pitch_image_and_limits)
+FAIL: test_step_one_does_not_claim_a_fixed_address_requirement (tests.test_readme.FirstScreenTests.test_step_one_does_not_claim_a_fixed_address_requirement)
+Ran 14 tests in 0.541s
+FAILED (failures=3, errors=1)

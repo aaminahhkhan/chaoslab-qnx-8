@@ -121,3 +121,34 @@ class HpMountTests(unittest.TestCase):
 
     def test_negative_control(self):
         self.assertEqual(len(mount_problems("mount -t qnx6 /dev/hd0t178 /system\n")), 3)
+
+
+def netcheck_problems(wrapper, script):
+    """Third HP boot: the machine booted but was not found on the network, and its keyboard cannot type (no USB keyboard driver). The image must show
+    its own network state on the screen, repeatedly, so a photo says why."""
+    found = []
+    wcode = "\n".join(l.split("#", 1)[0] for l in wrapper.splitlines())
+    scode = "\n".join(l.split("#", 1)[0] for l in script.splitlines())
+    if not re.search(r"(?m)^\s*on -d -t /dev/con1 /proc/boot/hp-netcheck\.sh\b", wcode):
+        found.append("the wrapper does not start hp-netcheck.sh on the console")
+    for need in ("ifconfig em0", "while ", "sleep "):
+        if need not in scode:
+            found.append(f"hp-netcheck.sh lacks `{need}`")
+    return found
+
+
+class HpNetcheckTests(unittest.TestCase):
+    def _read(self, name):
+        return (RECIPE / "misc" / name).read_text() if (RECIPE / "misc" / name).exists() else ""
+
+    def test_wrapper_and_script(self):
+        self.assertEqual(netcheck_problems(self._read("devb-usb-hp.sh"), self._read("hp-netcheck.sh")), [])
+
+    def test_ide_variant_also_starts_it(self):
+        self.assertEqual(netcheck_problems(self._read("devb-ide-test.sh"), self._read("hp-netcheck.sh")), [])
+
+    def test_negative_control(self):
+        self.assertEqual(len(netcheck_problems("echo hi\n", "echo hi\n")), 4)
+
+    def test_the_script_is_in_the_boot_image_list(self):
+        self.assertIn("hp-netcheck.sh=local/misc_files/hp-netcheck.sh", (RECIPE / "snippets" / "ifs_files.type_hp800g1").read_text())

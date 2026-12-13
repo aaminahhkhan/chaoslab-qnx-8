@@ -1,0 +1,2 @@
+distinct nav/motor ledgers, motor_fixed rows scored for R2: 19 FAIL of 892 (2.1%); p10 6/307, p49 5/272, p49x2 8/313; kill 11/483, freeze 8/409; jitter 0: 5/182, jitter>0: 14/710
+motor.c priority 50; hogs 10 and 49 (below it)

@@ -8,3 +8,4 @@ sbin/usb
 bin/slog2info
 bin/slay
 [perms=0755] devb-usb-hp.sh=local/misc_files/devb-usb-hp.sh
+[perms=0755] hp-netcheck.sh=local/misc_files/hp-netcheck.sh

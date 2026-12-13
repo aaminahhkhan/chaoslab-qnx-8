@@ -1,0 +1,10 @@
+{
+  "declared_before_the_runs": true,
+  "date": "2026-12-13",
+  "question": "Do fixed-build R2 FAILs (watchdog tick late by more than 5 ms) come from CPU hogs inside the guest, or from the host/VM layer?",
+  "known_before_running": "motor.c runs at priority 50 and every hog is at priority 10 or 49, so a hog cannot preempt the motor inside the guest. Across 38 distinct nav/motor ledgers the fixed-build R2 FAIL rate is 19 of 892 R2-scored trials (p10 6/307, p49 5/272, p49x2 8/313), see analysis.txt.",
+  "design": "No faults, no guest hogs. Guest runs motor_fixed (STALE_TIMEOUT_MS=30) and nav for 120 s; every tick's lateness is read from motor.csv (TICK_LATE rows). Condition IDLE: host (WSL) idle. Condition BUSY: 12 CPU-burning loops on the host (nproc=12) for the same 120 s. Order A B B A A B (IDLE BUSY BUSY IDLE IDLE BUSY), six runs, fresh guest folder each, same binaries.",
+  "reported": "per run: ticks, count of ticks later than 5 ms, p99, p99.9, max. All six runs reported. No run is repeated, dropped or relabelled.",
+  "not_claimed": "Six runs of 120 s cannot give a cause with certainty. A difference shows host contention can produce late ticks; no difference shows only that this load did not. Neither changes any verdict or limit.",
+  "limit_5ms_is_from": "spec/limits.toml R2 (hash unchanged); nothing is tuned."
+}

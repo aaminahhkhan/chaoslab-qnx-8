@@ -26,7 +26,7 @@ sshdrop_D2iSaS  ssh drop at row ~23 (before the settle fix): 3 errored rows (23 
                 Whether the ssh drop or the VM caused it is not known; the other Q4 runs had 0 fixed-build FAIL in 120 fixed trials.
 sshdrop_lfGbGV  refused at preflight because that old orphan was still running ("Guest already has a test workload"). Kept.
 sshdrop_5fUY1q  run with the settle-after-error fix: the ssh kill landed but no row errored (0 error rows, 60 rows, buggy FAIL 30, fixed PASS 30).
-                So the settle fix is covered by host tests only; it has NOT been seen working live. Rerun needed (see handoff).
+                So the settle fix is covered by host tests only; it has NOT been seen working live. Rerun needed.
 sigkill_ZBuJmg (kill between trials, nothing to archive) and sigkill_0yDgzq (DELAY=4): torn-line resume, the second one with DELAY=4 so the kill lands mid-trial: interrupted trial's guest folder
                 archived by the code (guest.tar inside 003.interrupted-1), no new /tmp/chaoslab-matrix-* left on the guest.
 

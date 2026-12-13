@@ -1,0 +1,6 @@
+FAIL: test_skip_count_is_printed (tests.test_ci_and_docs_claims.CiTests.test_skip_count_is_printed)
+FAIL: test_workflow_cannot_pass_on_a_failed_suite (tests.test_ci_and_docs_claims.CiTests.test_workflow_cannot_pass_on_a_failed_suite)
+FAIL: test_overclaims_fail (tests.test_ci_and_docs_claims.DocsClaimsTests.test_overclaims_fail)
+FAIL: test_script_exits_nonzero_on_a_bad_document (tests.test_ci_and_docs_claims.DocsClaimsTests.test_script_exits_nonzero_on_a_bad_document)
+Ran 8 tests in 0.050s
+FAILED (failures=4)

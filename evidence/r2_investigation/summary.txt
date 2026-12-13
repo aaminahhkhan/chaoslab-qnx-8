@@ -1,0 +1,7 @@
+run4.IDLE.motor.csv 12100 0 0.836 1.347 2.316 0
+run5.IDLE.motor.csv 12100 0 0.873 1.075 1.393 0
+run6.BUSY.motor.csv 12103 299 6.145 13.762 38.104 0
+
+real	12m13.976s
+user	71m57.835s
+sys	0m13.706s
