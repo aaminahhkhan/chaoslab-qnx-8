@@ -237,7 +237,13 @@ def main(argv=None):
             proc = subprocess.Popen(command, env=env, cwd=ROOT)
             if args.live:
                 _follow(proc, args.out, target, 1.0)
-            code = proc.wait()
+            try:
+                code = proc.wait()
+            except KeyboardInterrupt:
+                # Ctrl-C reaches this process and the campaign together; let the campaign finish its own clean-up, then stop plainly.
+                proc.wait()
+                print("interrupted: the rows already written are kept; continue with `chaoslab run --resume` and the same --out folder")
+                return 130
             hint = "its own output above says why (the guest, the QMP socket and the SSH key are the usual causes)"
             try:
                 run_dir = _find_run(args.out)

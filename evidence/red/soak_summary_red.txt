@@ -1,0 +1,6 @@
+# Red: the drift summary tests run against a deliberately broken copy (failures never counted, drift never reported)
+FAIL: test_a_latency_shift_is_flagged (test_soak_summary.SoakTests.test_a_latency_shift_is_flagged)
+FAIL: test_builds_are_summarised_separately (test_soak_summary.SoakTests.test_builds_are_summarised_separately)
+FAIL: test_failures_only_late_are_flagged (test_soak_summary.SoakTests.test_failures_only_late_are_flagged)
+Ran 6 tests in 0.095s
+FAILED (failures=3)

@@ -1,0 +1,59 @@
+{
+  "comparisons": {
+    "on": [
+      -0.44420000000000215,
+      1.0109054999999998
+    ],
+    "ring": [
+      -0.5157319999999999,
+      1.0090385000000026
+    ]
+  },
+  "inconclusive_overhead": true,
+  "median_diff_ci_ms": [
+    -0.44420000000000215,
+    1.0109054999999998
+  ],
+  "notes": [
+    "overhead interval straddles the threshold for variant ring",
+    "overhead interval straddles the threshold for variant on"
+  ],
+  "threshold_ms": 1.0,
+  "trial_errors": 0,
+  "variants": {
+    "off": {
+      "max_ms": 28.946393,
+      "median_ms": 25.998533,
+      "min_ms": 14.660969,
+      "n": 71,
+      "p95_ms": 28.8951425,
+      "p99_ms": 28.946393,
+      "r1_fail": 0,
+      "r1_straddle": 0,
+      "unexpected_cause": 0
+    },
+    "on": {
+      "max_ms": 28.876341,
+      "median_ms": 26.6953295,
+      "min_ms": 24.080204,
+      "n": 71,
+      "p95_ms": 28.826027,
+      "p99_ms": 28.876341,
+      "r1_fail": 0,
+      "r1_straddle": 0,
+      "unexpected_cause": 0
+    },
+    "ring": {
+      "max_ms": 28.8967395,
+      "median_ms": 26.649823,
+      "min_ms": 23.861587,
+      "n": 71,
+      "p95_ms": 28.8498355,
+      "p99_ms": 28.8967395,
+      "r1_fail": 0,
+      "r1_straddle": 0,
+      "unexpected_cause": 0
+    }
+  },
+  "verdict": "INCONCLUSIVE"
+}

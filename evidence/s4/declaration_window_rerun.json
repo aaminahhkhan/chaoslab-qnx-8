@@ -1,0 +1,22 @@
+{
+  "declared_before_run": true,
+  "date": "2026-12-13",
+  "why": "The owner reported that another session on the same laptop built HP images and ran QEMU with KVM on 4 cores from about 16:30 to 17:20 Pakistan time (11:30 to 12:20 UTC) while the R6 overhead run (14:13 to 16:56) was still running, so the last part of R6 shared the host with another VM.",
+  "check_made_first (on the saved raw ledger, no guest use)": {
+    "mapping": "each trial's guest monotonic time was mapped to wall time using the run's end time (16:56:07) and the 1:1 guest clock; the first trial maps to 14:14:03, consistent with the script start at 14:13:35",
+    "trials_from_16_30": 192,
+    "trials_before_16_30": 1005,
+    "errors_from_16_30": "2 of 3 (on index 355 at about 16:37, ring index 395 at about 16:53); error rate about 1.0% against 0.10% before. Chance of 2 or more of the 3 errors falling in the window if errors were unrelated to time: 7.0%",
+    "very_low_latencies": "4 trials with a stop latency of 14.95 to 18.87 ms, all between 16:33 and 16:44; none anywhere before 16:30 (lowest there 22.80 ms)",
+    "ring_median_window_minus_before": "-0.914 ms (permutation p = 0.042); off -0.121 ms (p = 0.141); on +0.103 ms (p = 0.207)",
+    "within_window_only": "on minus off median +0.188 ms; ring minus off -0.898 ms",
+    "reading": "The window differs from the rest (errors, very low latencies, one 30.2 ms high value), so its samples are treated as affected by the other session's load. Nothing is deleted: all 1200 original trials and 3 errors stay in the evidence."
+  },
+  "rerun": {
+    "what": "only the affected part: blocks 330 to 400 of the same seeded schedule (seed 20261212; same variant order and robot start delays), 71 blocks x 3 variants = 213 trials; block 330 starts at 16:27:26, about 2.5 minutes before the reported start",
+    "command": "bash scripts/test_phase_d_overhead.sh 400 330",
+    "when": "after the blind-target run finishes; the guest runs one campaign at a time; the host is kept otherwise idle (no builds, no test suite, no other VM; the other session is asked to stay off the host for the duration)",
+    "fixture_change": "target/tests/flight_fault.c now prints mode, stop cause and times when the actuator is not RUNNING at the fault (test tests/test_overhead_slice.py, red evidence/red/overhead_slice_red.txt). Only the error path changed; a trial that does not error prints the same line. The new binary hash is recorded in the rerun's deployed.sha256."
+  },
+  "reporting": "Three analyses are reported side by side under the same rule as before: (A) the original 400 per variant as run; (B) original blocks 1 to 329 only; (C) blocks 1 to 329 plus the rerun of blocks 330 to 400. The errored original trial 152 (15:15, outside the window) stays in B and C, so under the declared rule (PASS needs no errored trial) B and C cannot be PASS; the interval for on minus off is reported against the 1.0 ms margin as before. Any new error is listed with its stop cause. Nothing is tuned, dropped or repeated until it looks good."
+}

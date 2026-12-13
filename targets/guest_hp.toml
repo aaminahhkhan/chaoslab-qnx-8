@@ -1,0 +1,10 @@
+# The real HP EliteDesk 800 G1 (x86_64, 4 cores), booted from a USB stick (see hardware/hp800g1/). Select it with:
+#   CHAOSLAB_GUEST_CONFIG=targets/guest_hp.toml
+# The address is the fixed one in hardware/hp800g1/network.conf (used when the router gives no DHCP lease). Change both together.
+address = "192.168.100.240"
+port = 22
+ssh_user = "root"
+arch = "x86_64"
+expected_vcpus = 4          # the HP reports 4 processors; a target that reports another count is refused, never assumed to match
+require_kvm = false         # real hardware, not the QEMU/KVM guest
+sdk_env = "~/qnx800/qnxsdp-env.sh"

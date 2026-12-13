@@ -26,9 +26,13 @@ A planted defect in two different programs was caught in every trial, and the fi
 
 Timing evidence is only as good as its weakest clock and its weakest log. Treating missing data as a failure, and counting errored trials, changed several results from PASS to INCONCLUSIVE.
 
+## A bug we were not told about
+
+A valve controller with a planted defect was written separately, and its description was sealed outside the repository before any rules were written. The rules file was written from the interface description alone, without opening the sealed description or either build's source. ChaosLab failed the defective build in every kill trial and passed the other build (`evidence/blind/comparison.md`). The failure rests on missing output after the kill, under a rule setting chosen after a plumbing run, and it is one target in one run.
+
 ## What is next
 
-Real-hardware campaigns on a desktop PC booted from USB, a blind-target test, and a longer soak run.
+Real-hardware campaigns on a desktop PC booted from USB, a longer soak run, and more blind targets (the first one is described above).
 
 ## Built with
 
@@ -45,6 +49,7 @@ Every number above and in the README comes from a saved file. The test `host/tes
 | Same pattern for the heater program | 30/30 | `evidence/bundle/h1_view.svg` |
 | Upper bound on failures with zero in 30 | 9.50% | `evidence/usecase/run_output.txt` |
 | Host idle: no late ticks over 5 ms | 36300 ticks | `evidence/r2_investigation/README.txt` |
+| Blind target: defective build failed the kill trials | `27 of 60 trials failed, 33 passed` | `evidence/blind/verdict_notes.txt` |
 | Python checker defects all caught | `"py_killed_after": 42` | `evidence/trust_numbers.json` |
 | C defects caught | `"c_killed": 14` | `evidence/trust_numbers.json` |
 | Existing real ledgers re-derive with no mismatch | `"ledgers_ok": 15` | `evidence/trust_numbers.json` |

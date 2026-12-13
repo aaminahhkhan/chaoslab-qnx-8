@@ -9,8 +9,8 @@ Open item or fix: the VM limit is stated in the README. Real-hardware campaigns 
 
 ### 2. The planted bug is caught in every trial
 Objection: the bug was planted by the same people who wrote the tool, so catching it shows little about bugs they did not think of.
-Evidence: `evidence/usecase/run_output.txt`, `evidence/h1_disclosure.md` (the second target's guard was tuned after one false trip).
-Open item or fix: the blind-target test (a bug sealed by someone else, rules file written without seeing it) is not done; its result will be added here as hit, miss or false alarm.
+Evidence: `evidence/usecase/run_output.txt`, `evidence/h1_disclosure.md` (the second target's guard was tuned after one false trip), `evidence/blind/comparison.md`.
+Open item or fix: the blind-target test (a bug sealed by someone else, rules file written without seeing it) gave a hit with no false alarm: the defective build failed 27 of 60 trials (every kill trial, no safe-stop line printed) and the other build passed 60 of 60. The FAIL rests on silence after the kill under a rule setting chosen after a plumbing run; with the earlier setting it would have been INCONCLUSIVE. One target, one run.
 
 ### 3. The fixed build passes
 Objection: 30 passes in 30 trials only bounds the failure rate at about 9.5%; it does not show the build is safe.
@@ -48,6 +48,6 @@ Evidence: `evidence/robustness/README.txt`.
 Open item or fix: the host disk-full case and the ssh drop on the candidate build were not seen live; the interrupt now ends with status 130 and a resume hint (host test only; the live guest check is still to do). Open.
 
 ### 10. The exporter costs less than the 1 ms margin
-Objection: the comparison has now been INCONCLUSIVE three times, each time because of errored trials whose cause is not established, so no cost claim can be made.
-Evidence: `evidence/s4/overhead_rerun_2.json`, `evidence/s4/overhead_rerun_2_summary.txt`, `evidence/s4/declaration_rerun.json`.
-Open item or fix: the declared 400-per-variant rerun gave INCONCLUSIVE under its own rule (3 errored trials of 1200). Where trials ran, the differences were inside the 1.0 ms margin (on minus off [-0.079, +0.066] ms; ring minus off [-0.932, +0.003] ms), which is not a PASS. The cause of the errors (the actuator left RUNNING before any fault) is being measured next. Open.
+Objection: the comparison has been INCONCLUSIVE three times (and a fourth time after a rerun of the disturbed part), each time because of errored trials whose cause is not established, so no cost claim can be made.
+Evidence: `evidence/s4/overhead_rerun_2_summary.txt`, `evidence/s4/window_rerun_summary.txt`, `evidence/s4/declaration_rerun.json`, `evidence/s4/declaration_window_rerun.json`.
+Open item or fix: the declared 400-per-variant rerun gave INCONCLUSIVE (3 errored trials of 1200). Another VM ran on the laptop during its last 26 minutes; that part was rerun. Without it, and with it replaced, the differences stay inside the 1.0 ms margin (on minus off [-0.117, +0.077] ms; ring minus off [-0.710, +0.043] ms), and one error from the clean part keeps the verdict INCONCLUSIVE. Very fast stops (14.7 to 18.9 ms) appeared late in the day in both the original and the rerun and are unexplained. This is not a PASS. Open.

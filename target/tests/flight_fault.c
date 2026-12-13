@@ -24,7 +24,19 @@ int main(int argc, char **argv)
     while (atomic_load(&act->mode) != ACTUATOR_RUNNING)
         if (now_ns() > give_up) { puts("FIXTURE_ERROR never_running"); return 1; }
     sleep(settle_s);                                   /* let the ring wrap at production size */
-    if (atomic_load(&act->mode) != ACTUATOR_RUNNING) { puts("FIXTURE_ERROR not_running_at_fault"); return 1; }
+    if (atomic_load(&act->mode) != ACTUATOR_RUNNING) {
+        /* The actuator left RUNNING before any fault was injected: say what it is now and why, so the cause is on record. */
+        const unsigned mode = atomic_load(&act->mode);
+        if (mode == SAFE_ESTOP) {
+            const actuator_stop_t early = actuator_latest_stop(act);
+            printf("FIXTURE_ERROR not_running_at_fault mode=%u cause=%u stop_mono_ns=%llu now_mono_ns=%llu\n", mode, early.cause,
+                   (unsigned long long)early.decision.after, (unsigned long long)now_ns());
+        } else {
+            printf("FIXTURE_ERROR not_running_at_fault mode=%u cause=0 stop_mono_ns=0 now_mono_ns=%llu\n", mode,
+                   (unsigned long long)now_ns());
+        }
+        return 1;
+    }
     const clock_stamp_t before = sample_clocks();
     if (kill(robot, SIGSTOP) == -1) return 1;
     const clock_stamp_t after = sample_clocks();

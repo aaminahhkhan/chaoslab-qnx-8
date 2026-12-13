@@ -1,0 +1,25 @@
+======================================================================
+ERROR: test_hardware_accepts_the_guest_reported_count (tests.test_hardware_target.HardwareCheckTests.test_hardware_accepts_the_guest_reported_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_hardware_target.py", line 45, in test_hardware_accepts_the_guest_reported_count
+    guest_config.check_environment(hardware_config(), {"accelerator": None, "guest_cpus": 4})
+  File "/home/amina/chaoslab-qnx/host/guest_config.py", line 89, in check_environment
+    raise GuestMismatch(f"cannot confirm the vCPU count (config expects {config.expected_vcpus})")
+guest_config.GuestMismatch: cannot confirm the vCPU count (config expects 4)
+
+======================================================================
+FAIL: test_the_hardware_config_gets_no_socket (tests.test_hardware_target.ScriptTests.test_the_hardware_config_gets_no_socket)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_hardware_target.py", line 75, in test_the_hardware_config_gets_no_socket
+    self.assertEqual(self._qmp_seen_by_the_python_program(ROOT / "targets" / "guest_hp.toml"), "QMP=[]")
+AssertionError: 'QMP=[/home/amina/chaoslab-qnx/results/runs/phase_a_kvm_OumGxk/qmp.sock]' != 'QMP=[]'
+- QMP=[/home/amina/chaoslab-qnx/results/runs/phase_a_kvm_OumGxk/qmp.sock]
++ QMP=[]
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.146s
+
+FAILED (failures=1, errors=5)

@@ -85,6 +85,8 @@ def check_environment(config, environment):
     if config.require_kvm and acc.get("enabled") is not True:
         raise GuestMismatch("the config requires KVM, but the run did not confirm it is enabled")
     vcpus = acc.get("vcpus")
+    if not isinstance(vcpus, int) and not config.require_kvm:
+        vcpus = environment.get("guest_cpus")      # real hardware: the count the machine itself reported (None if unreadable)
     if not isinstance(vcpus, int):
         raise GuestMismatch(f"cannot confirm the vCPU count (config expects {config.expected_vcpus})")
     if vcpus != config.expected_vcpus:

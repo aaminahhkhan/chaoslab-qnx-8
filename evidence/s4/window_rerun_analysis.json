@@ -1,0 +1,139 @@
+{
+  "A_original_all": {
+    "errors": 3,
+    "n": {
+      "off": 399,
+      "on": 399,
+      "ring": 399
+    },
+    "name": "original, all blocks",
+    "notes": [],
+    "on_minus_off_ci_ms": [
+      -0.07904399999999967,
+      0.06612949999999884
+    ],
+    "ring_minus_off_ci_ms": [
+      -0.932499,
+      0.0034915000000026453
+    ],
+    "verdict": "INCONCLUSIVE"
+  },
+  "B_original_before_window": {
+    "errors": 1,
+    "n": {
+      "off": 328,
+      "on": 329,
+      "ring": 329
+    },
+    "name": "original, blocks before 330",
+    "notes": [],
+    "on_minus_off_ci_ms": [
+      -0.11230275000000134,
+      0.04019800000000018
+    ],
+    "ring_minus_off_ci_ms": [
+      -0.9126492499999976,
+      0.014223999999998682
+    ],
+    "verdict": "INCONCLUSIVE"
+  },
+  "C_before_window_plus_rerun": {
+    "errors": 1,
+    "n": {
+      "off": 399,
+      "on": 400,
+      "ring": 400
+    },
+    "name": "B plus the rerun",
+    "notes": [],
+    "on_minus_off_ci_ms": [
+      -0.11716499999999996,
+      0.07678349999999767
+    ],
+    "ring_minus_off_ci_ms": [
+      -0.7100769999999983,
+      0.043054749999999586
+    ],
+    "verdict": "INCONCLUSIVE"
+  },
+  "original_window_alone": {
+    "errors": 2,
+    "n": {
+      "off": 71,
+      "on": 70,
+      "ring": 70
+    },
+    "name": "original blocks from the window",
+    "notes": [
+      "overhead interval straddles the threshold for variant on"
+    ],
+    "on_minus_off_ci_ms": [
+      -0.4030667500000007,
+      1.0062120000000014
+    ],
+    "ring_minus_off_ci_ms": [
+      -1.312820000000002,
+      0.173938500000002
+    ],
+    "verdict": "INCONCLUSIVE"
+  },
+  "rerun_alone": {
+    "errors": 0,
+    "n": {
+      "off": 71,
+      "on": 71,
+      "ring": 71
+    },
+    "name": "rerun alone",
+    "notes": [
+      "overhead interval straddles the threshold for variant ring",
+      "overhead interval straddles the threshold for variant on"
+    ],
+    "on_minus_off_ci_ms": [
+      -0.44420000000000215,
+      1.0109054999999998
+    ],
+    "ring_minus_off_ci_ms": [
+      -0.5157319999999999,
+      1.0090385000000026
+    ],
+    "verdict": "INCONCLUSIVE"
+  },
+  "stop_below_22_ms": {
+    "original_before_window": [],
+    "original_window": [
+      {
+        "index": 343,
+        "stop_ms": 17.94,
+        "variant": "on"
+      },
+      {
+        "index": 348,
+        "stop_ms": 15.91,
+        "variant": "ring"
+      },
+      {
+        "index": 352,
+        "stop_ms": 18.87,
+        "variant": "ring"
+      },
+      {
+        "index": 372,
+        "stop_ms": 14.95,
+        "variant": "on"
+      }
+    ],
+    "rerun": [
+      {
+        "index": 347,
+        "stop_ms": 18.77,
+        "variant": "off"
+      },
+      {
+        "index": 355,
+        "stop_ms": 14.66,
+        "variant": "off"
+      }
+    ]
+  }
+}

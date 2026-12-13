@@ -1,0 +1,10 @@
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+/home/amina/chaoslab-qnx/results/runs/hp_smoke/h1b/supervised_d7_8pm26kzl
+guard_slow   FAIL         (expected: bug detected) PASS=0 FAIL=3 INCONCLUSIVE=0
+guard_fast   INCONCLUSIVE PASS=3 FAIL=0 INCONCLUSIVE=0
+headline: planted bug detected in guard_slow: stop FAIL 3/3 decided trials (95% lower bound on detection 36.84%), as expected; guard_fast: stop PASS 3/3 decided trials (95% upper bound on failures 63.16%); build verdict INCONCLUSIVE
+note: with this few trials every scenario comes from the fixed grid, so --seed does not change them
+exit code 1  (rules file sha256 69673375ecd5…)
+exit 1

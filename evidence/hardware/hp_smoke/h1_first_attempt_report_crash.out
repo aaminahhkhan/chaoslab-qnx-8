@@ -1,0 +1,19 @@
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+/home/amina/chaoslab-qnx/results/runs/hp_smoke/h1/supervised_d7_o9c8qeox
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/./chaoslab", line 11, in <module>
+    sys.exit(chaoslab_cli.main())
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/chaoslab_cli.py", line 265, in main
+    report = evidence_report.build_report(run_dir, args.cases, builds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/evidence_report.py", line 96, in build_report
+    data["markdown"] = _markdown(data, run.name)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/evidence_report.py", line 135, in _markdown
+    f"accelerator enabled {acc.get('enabled')}, vCPUs {acc.get('vcpus')})")
+                           ^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+exit 1

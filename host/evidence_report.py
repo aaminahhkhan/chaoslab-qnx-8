@@ -104,6 +104,18 @@ def _pct(value):
     return f"{100 * value:.2f}%"
 
 
+def fingerprint_line(fp):
+    """One report line that says what the run really used: the QEMU/KVM guest, or real hardware (no hypervisor, no QMP)."""
+    env = fp["content"]
+    acc = env.get("accelerator")
+    if acc:
+        return (f"- Environment fingerprint sha256: {fp['sha256']} (QEMU/KVM, two-vCPU guest: "
+                f"accelerator enabled {acc.get('enabled')}, vCPUs {acc.get('vcpus')})")
+    cpus = env.get("guest_cpus")
+    count = f"{cpus} processors reported by the machine" if isinstance(cpus, int) else "processor count NOT confirmed"
+    return f"- Environment fingerprint sha256: {fp['sha256']} (real hardware, no hypervisor: {count})"
+
+
 def _markdown(data, run_name):
     fp = data["fingerprint"]
     primary = data["primary_rule"]
@@ -129,10 +141,7 @@ def _markdown(data, run_name):
         for r in data["rules"] if r["limit_ms"] is not None) or "none")
     lines.append(f"- Trials retried: {data['retried']}; trials excluded: {data['excluded']}")
     if fp:
-        env = fp["content"]
-        acc = env.get("accelerator", {})
-        lines.append(f"- Environment fingerprint sha256: {fp['sha256']} (QEMU/KVM, two-vCPU guest: "
-                     f"accelerator enabled {acc.get('enabled')}, vCPUs {acc.get('vcpus')})")
+        lines.append(fingerprint_line(fp))
     else:
         lines.append("- Environment fingerprint: MISSING, so the verdict cannot be PASS")
     for build, b in data["builds"].items():

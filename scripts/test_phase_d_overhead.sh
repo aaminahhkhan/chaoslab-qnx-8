@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Phase D: matched recorder-on (ring + Tier-4 drain) vs recorder-off stop-latency trials on the QNX KVM guest.
-# Usage: scripts/test_phase_d_overhead.sh [TRIALS_PER_VARIANT]   (default 40)
+# Usage: scripts/test_phase_d_overhead.sh [TRIALS_PER_VARIANT] [FIRST_BLOCK]   (default 40, 1)
+# FIRST_BLOCK reruns only blocks FIRST..N of the same seeded schedule (order and delays identical to the full run).
 # Variants off / ring (ring, no drain) / on (ring + Tier-4 drain). The order of the three variants in each
 # block and the robot start delay (0-4 ms, to randomise the supervisor/robot timer phase) come from a
 # seeded host schedule (seed 20261212), so no variant is tied to a fixed launch phase.
@@ -9,6 +10,8 @@ source ~/qnx800/qnxsdp-env.sh
 source scripts/env.sh
 eval "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../host/guest_config.py" --shell)" || exit 3
 N=${1:-40}
+FIRST=${2:-1}
+(( FIRST >= 1 && FIRST <= N )) || { echo "FIRST_BLOCK must be from 1 to $N"; exit 2; }
 out=$(mktemp -d results/runs/phase_d_overhead_XXXXXX)
 guest="/tmp/${out##*/}"
 printf '%s\n' "$out"
@@ -30,19 +33,22 @@ for program in sup_on sup_off robot_sim flight_drain flight_fault; do
     cmp "$out/$program" "$out/$program.deployed"
 done
 sha256sum spec/limits.toml "$out"/*.deployed > "$out/deployed.sha256"
-schedule=$(python3 - "$N" <<'PY'
+schedule=$(python3 - "$N" "$FIRST" <<'PY'
 import random, sys
 rng = random.Random(20261212)
+first = int(sys.argv[2]) if len(sys.argv) > 2 else 1
 for i in range(1, int(sys.argv[1]) + 1):
     order = ["off", "ring", "on"]
     rng.shuffle(order)
     for variant in order:
-        print(f"{i}:{variant}:{rng.randrange(5)}")
+        delay = rng.randrange(5)
+        if i >= first:
+            print(f"{i}:{variant}:{delay}")
 PY
 )
 printf '%s\n' "$schedule" > "$out/schedule.txt"
 rc=0
-timeout $((N * 3 * 14 + 120)) ssh -oBatchMode=yes -oStrictHostKeyChecking=yes -p "$QPORT" "root@$QIP" \
+timeout $(((N - FIRST + 1) * 3 * 14 + 120)) ssh -oBatchMode=yes -oStrictHostKeyChecking=yes -p "$QPORT" "root@$QIP" \
     "cd '$guest' && N='$N' COMMIT='$commit' SCHEDULE='$(tr '\n' ' ' < "$out/schedule.txt")' sh -s" <<'EOF' > "$out/trials.raw" 2>&1 || rc=$?
 set -e
 if pidin ar | awk '$2 ~ /\/(robot_sim|safety_supervisor|sup_on|sup_off|flight_drain|motor[^/ ]*|nav|hog[^/ ]*)$/ {f=1} END {exit !f}'; then

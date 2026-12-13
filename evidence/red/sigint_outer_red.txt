@@ -1,0 +1,3 @@
+# Red: live check on the guest showed a traceback from the outer 'chaoslab run' even after the campaign process handled Ctrl-C (exit 130 but 'Traceback ... KeyboardInterrupt' at chaoslab_cli.py line 240, code = proc.wait()); host test:
+    raise KeyboardInterrupt
+KeyboardInterrupt

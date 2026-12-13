@@ -1,0 +1,43 @@
+{
+  "builds": [
+    "guard_slow",
+    "guard_fast"
+  ],
+  "seed": 5,
+  "cases": [
+    [
+      "kill",
+      "none",
+      0
+    ],
+    [
+      "kill",
+      "p10",
+      0
+    ],
+    [
+      "kill",
+      "p49",
+      0
+    ]
+  ],
+  "attempts_per_case": 1,
+  "target": "h1_heater",
+  "rules_file": "targets/h1_heater/h1_heater.toml",
+  "rules_sha256": "69673375ecd5f345b95818b546b5941be98056dbe9227f44831d30dfec3dff28",
+  "adapter_level": 1,
+  "roles": {
+    "guard_slow": "planted_bug",
+    "guard_fast": "candidate"
+  },
+  "limits_sha256": null,
+  "guest_config": {
+    "address": "192.168.100.240",
+    "port": 22,
+    "ssh_user": "root",
+    "arch": "x86_64",
+    "expected_vcpus": 4,
+    "require_kvm": false,
+    "sdk_env": "~/qnx800/qnxsdp-env.sh"
+  }
+}

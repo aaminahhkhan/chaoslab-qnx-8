@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import select
 import socket
 import subprocess
@@ -34,6 +35,14 @@ def query_kvm(path):
                 if command == "query-kvm":
                     kvm = response["return"]
     return dict(kvm, vcpus=len(response["return"]))
+
+
+def guest_cpu_count(pidin_text):
+    """Processors reported by `pidin info`: lines that START with ProcessorN: (N = 1, 2, 3, ... each once). Anything else gives None, never a guess."""
+    numbers = [int(m.group(1)) for line in pidin_text.splitlines() if (m := re.match(r"Processor(\d+):", line))]
+    if not numbers or sorted(numbers) != list(range(1, len(numbers) + 1)):
+        return None
+    return len(numbers)
 
 
 def checked_remote(command):
@@ -134,7 +143,7 @@ def record_environment(path):
         "limits_sha256": LIMITS_SHA256,
         "source": source_identity(),
         "ssh_endpoint": {"address": QIP, "port": int(port), "host_key_fingerprints": fingerprints.splitlines()},
-        "host": platform.platform(), "guest_identity": identity,
+        "host": platform.platform(), "guest_identity": identity, "guest_cpus": guest_cpu_count(identity),
         "qmp_socket": qmp_socket, "accelerator": kvm, "qemu_process": qemu_process,
         "clock_period_ns": int(clock_info.splitlines()[0].split("=")[1]),
         "clock_resolution_ns": int(clock_info.splitlines()[1].split("=")[1]),

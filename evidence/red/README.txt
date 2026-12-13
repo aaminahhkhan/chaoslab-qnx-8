@@ -30,11 +30,13 @@ Files:
   hp_image_internal_disk_red.txt
   hp_mount_readonly_red.txt
   hp_netcheck_red.txt
+  hp_reach_check_red.txt
   hp_static_fallback_red.txt
   hp_wrapper_first_try_red.txt
   inject_args_red.txt
   ledger_hash_required_red.txt
   mutation_copy_red.txt
+  overhead_slice_red.txt
   priority_claims_red.txt
   qualified_fix_red.txt
   readme_first_screen_red.txt
@@ -54,7 +56,9 @@ Files:
   s6_blackbox_red.txt
   s6_loader_red.txt
   scratch_leak_red.txt
+  sigint_outer_red.txt
   sigint_red.txt
+  soak_summary_red.txt
   unfinished_campaign_red.txt
   viewer_red.txt
 

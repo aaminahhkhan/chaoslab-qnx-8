@@ -1,0 +1,23 @@
+R6 window rerun: blocks 330 to 400 of the same seeded schedule, run again after the other session's load (QEMU/KVM, 4 cores, about 16:30 to 17:20 local) was reported.
+Declared before the run: declaration_window_rerun.json. Run folder (not tracked): results/runs/phase_d_overhead_hn6E7h, 17:42 to about 18:11 local, same guest, host otherwise idle by agreement.
+Files: window_rerun_trials.raw.gz (SHA-256 of the uncompressed raw: 0d12e1cf2231cf488b9aeb48e52972871aecc6c55c2e84827f3fd785684a0623), window_rerun_overhead.json (the script's own result for the slice alone),
+window_rerun_schedule.txt, window_rerun_deployed.sha256, window_rerun_analysis.json (made by host/overhead_window.py from the two raw ledgers).
+Fixture: the rerun used the fixture with the stop-cause report (target/tests/flight_fault.c changed after the first run); its binary hash differs from the original run's (window_rerun_deployed.sha256 against the earlier deployed.sha256). Only the error path changed.
+
+Rerun result: 213 trials, 0 errors (original blocks 330 to 400: 211 scored trials and 2 errors).
+
+Three analyses (stop-latency difference, median of per-trial midpoints, 95% bootstrap interval, margin 1.0 ms, same rule as declared: any errored trial keeps the verdict at INCONCLUSIVE):
+  A  original, all 400 blocks:               n = 399 per variant, 3 errors   on-off [-0.079, +0.066] ms   ring-off [-0.932, +0.003] ms   INCONCLUSIVE
+  B  original blocks 1 to 329 only:          n = 328 to 329, 1 error         on-off [-0.112, +0.040] ms   ring-off [-0.913, +0.014] ms   INCONCLUSIVE
+  C  B plus the rerun of blocks 330 to 400:  n = 399 to 400, 1 error         on-off [-0.117, +0.077] ms   ring-off [-0.710, +0.043] ms   INCONCLUSIVE
+  The one remaining error is original trial off 152 (15:15), outside the window and kept. No analysis can be PASS under the declared rule.
+  In all three the intervals lie inside the 1.0 ms margin: no overhead difference above 1.0 ms was seen. This is not a PASS.
+  The slice on its own (71 trials per variant) is too small to say anything: its intervals straddle the margin.
+
+What the window showed and what the rerun did to it:
+  errors:                 original window 2 of 213 trials; rerun 0 of 213. Consistent with host load causing the errors, not proof (a difference of 2 against 0 is not conclusive).
+  stop below 22 ms:       original blocks 1 to 329: 0 of 986 trials; original window: 4 of 211 (14.95 to 18.87 ms); rerun: 2 of 213 (14.66 and 18.77 ms).
+  The very fast stops therefore did NOT disappear when the host was idle. They are not explained by the other session's VM alone. Cause not established. They appear only in the last part of the day's run (after about 16:27), in both the original and the rerun,
+  and none occurred in the first 986 trials. Possible but unproven: a change in the guest or host state over hours (guest uptime, thermal or power state of the laptop).
+  Why a stop can be faster than the usual 22 to 29 ms: not known. The latency is measured from the fault-clock stamp to the supervisor's own decision stamp; a delayed fault stamp or a changed timer phase would shorten it. Not tested.
+All original trials and errors stay in evidence/s4/overhead_rerun_2_*; nothing was deleted, tuned or dropped.

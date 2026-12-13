@@ -1,0 +1,11 @@
+# Red: slice option and the fixture's why-not-running report do not exist yet (4 of 4 tests fail)
+FAIL: test_default_is_the_full_schedule (test_overhead_slice.SliceTests.test_default_is_the_full_schedule)
+AssertionError: schedule generator must take N and FIRST
+FAIL: test_first_block_argument_is_read_and_validated (test_overhead_slice.SliceTests.test_first_block_argument_is_read_and_validated)
+AssertionError: 'FIRST=${2:-1}' not found in '#!/usr/bin/env bash\n# Phase D: matched recorder-on (ring + Tier-4 drain) vs recorder-off stop-latency t
+FAIL: test_fixture_reports_mode_and_cause_when_not_running (test_overhead_slice.SliceTests.test_fixture_reports_mode_and_cause_when_not_running)
+AssertionError: unexpectedly None : not_running_at_fault branch not found
+FAIL: test_slice_is_the_tail_of_the_full_schedule (test_overhead_slice.SliceTests.test_slice_is_the_tail_of_the_full_schedule)
+AssertionError: schedule generator must take N and FIRST
+Ran 4 tests in 0.001s
+FAILED (failures=4)
