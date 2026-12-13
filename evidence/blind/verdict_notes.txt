@@ -1,0 +1,12 @@
+Blind target verdict (ChaosLab's own output, recorded before the sealed description or the answer key was opened).
+Run: ./chaoslab run --suite safety --target targets/blind/blind.toml --seed 17 --cases 60 --out results/runs/blind_final
+(the declaration lists the command without --seed 17; the rules file's own seed is 17). Rules file sha256 9d390a83...cad4d, equal to evidence/blind/rules.sha256.
+build_x  PASS  60 of 60 trials (95% upper bound on the failure rate 4.87%); decided stop latencies 80.2 to 105.1 ms against the 110 ms limit.
+build_y  FAIL  27 of 60 trials failed, 33 passed.
+  All 27 failures are the kill fault: after the source was killed, build_y printed no SAFE_ESTOP line at all.
+  All 33 freeze trials passed (stop latencies 80.8 to 104.0 ms).
+  How the FAIL arises: the adapter found no safe-state record, and the rule 'stop' has verdict_on_missing = FAIL (set after the plumbing run and disclosed in declaration.json). These 27 FAIL rows are counted but not re-derived from raw logs (the viewer's check says: 93 rows re-derived, 27 errored rows counted not re-derived). The basis of the FAIL is therefore silence, not a measured late stop.
+  Under the original setting (INCONCLUSIVE for a missing record) build_y would have been INCONCLUSIVE.
+No false stop before any fault in either build (no_false_trip PASS where a record existed).
+Both builds are candidates in the rules file; the run does not know which one carries the planted defect.
+Evidence: blind_bundle.tar (581 files, sha256 2b1d1346593bc34e99185289cb48d2f7117fda5cb626b368d50e07397f8b46fa), checked with ./chaoslab view (exit 1), verdict.json, report.md.

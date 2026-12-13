@@ -1,0 +1,71 @@
+{
+  "adapter_level": 1,
+  "builds": [
+    "build_x",
+    "build_y"
+  ],
+  "cases": 60,
+  "counts": {
+    "build_x": {
+      "FAIL": 0,
+      "INCONCLUSIVE": 0,
+      "PASS": 60
+    },
+    "build_y": {
+      "FAIL": 27,
+      "INCONCLUSIVE": 0,
+      "PASS": 33
+    }
+  },
+  "exit_code": 1,
+  "expectation": {},
+  "headline": "build_x: stop PASS 60/60 decided trials (95% upper bound on failures 4.87%); build verdict PASS; build_y: stop FAIL 27/60 decided trials (95% upper bound on failures 56.40%); build verdict FAIL",
+  "ledger": {
+    "hash": "verified",
+    "rederived_rows": 93,
+    "results_sha256": "a8017dfa51ce14f0f94ba5b3790e189bd40d7c04982ee5d62eb6cc27c60b2508",
+    "skipped_error_rows": 27
+  },
+  "ledger_path": "results/runs/blind_final/supervised_d7_b36bmcsy/results.jsonl",
+  "limits_sha256": null,
+  "measures": {
+    "build_x": {
+      "no_false_trip": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 60
+      },
+      "stop": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 60
+      }
+    },
+    "build_y": {
+      "no_false_trip": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 27,
+        "PASS": 33
+      },
+      "stop": {
+        "FAIL": 27,
+        "INCONCLUSIVE": 0,
+        "PASS": 33
+      }
+    }
+  },
+  "roles": {
+    "build_x": "candidate",
+    "build_y": "candidate"
+  },
+  "rules_provenance": "recorded",
+  "rules_sha256": "9d390a834086fde9fd481152bf9aa7133051ffc215ae810a58b670206aecad4d",
+  "seed": 17,
+  "seed_changes_scenarios": true,
+  "suite": "safety",
+  "target": "blind_ctl",
+  "verdicts": {
+    "build_x": "PASS",
+    "build_y": "FAIL"
+  }
+}

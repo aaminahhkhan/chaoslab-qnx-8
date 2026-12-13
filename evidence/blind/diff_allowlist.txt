@@ -1,0 +1,26 @@
+git diff --name-status -M dc27495 HEAD  (base = the commit that holds all ChaosLab code before the blind run)
+A	evidence/blind/blind_bundle.sha256
+A	evidence/blind/blind_bundle.tar
+A	evidence/blind/declaration.json
+A	evidence/blind/report.md
+A	evidence/blind/rules.sha256
+A	evidence/blind/seal_check.txt
+A	evidence/blind/verdict.json
+A	evidence/blind/verdict_notes.txt
+A	evidence/blind/verdict_recorded.txt
+M	evidence/hardware/README.txt
+A	evidence/hardware/hp_sixth_boot_fixed_address.jpg
+A	evidence/red/hp_reach_check_red.txt
+M	hardware/hp800g1/misc/hp-netcheck.sh
+M	host/tests/test_hp_image.py
+M	targets/blind/blind.toml
+
+Outside targets/blind/ and evidence/blind/ (all from the HP session, not the blind target):
+evidence/hardware/README.txt
+evidence/hardware/hp_sixth_boot_fixed_address.jpg
+evidence/red/hp_reach_check_red.txt
+hardware/hp800g1/misc/hp-netcheck.sh
+host/tests/test_hp_image.py
+
+Pipeline code changed since the base (host/ modules, target/, scripts/, spec/, limits):
+none; the only path under host/ is the HP image test host/tests/test_hp_image.py

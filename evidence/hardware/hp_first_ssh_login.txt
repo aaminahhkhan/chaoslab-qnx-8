@@ -1,0 +1,11 @@
+QNX chaoslab-hp 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+chaoslab-hp
+CPU:X86_64 Release:8.0.0  FreeMem:7815MB/8082MB BootTime:Dec 13 17:43:51 UTC 2026
+Processes: 26, Threads: 144
+Processor1: 197294 Core i7/5/3 Stepping 3 3500MHz FPU 
+Processor2: 197294 Core i7/5/3 Stepping 3 3500MHz FPU 
+/dev/hd0t179              412320     15036    397284       4%  /data/          
+/dev/hd0t178               77556     57692     19864      75%  /system/        
+hp-net-fixup: no DHCP lease after 60 s, using the fixed address 192.168.100.240
+add net default: gateway 192.168.100.1
+hp-net-fixup: done
