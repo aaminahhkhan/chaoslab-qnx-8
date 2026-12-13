@@ -164,7 +164,7 @@ def serve(derived, port=0, once=False):
 
 
 def view(path, text=True, port=0, svg=None):
-    """Returns the exit code: the run's own verdict code, or 3 on any integrity problem."""
+    """Returns 0 when the saved evidence verified (the run's own verdict code is printed, never changed or turned into an exit status) and 3 on any integrity problem."""
     path = Path(path)
     tmp = None
     try:
@@ -181,10 +181,11 @@ def view(path, text=True, port=0, svg=None):
         if tmp and text:
             tmp.cleanup()
     print(summary_text(derived))
+    print(f"run verdict code {derived['exit_code']} (0 PASS, 1 FAIL, 2 INCONCLUSIVE); this command exits 0 because the evidence verified")
     if svg:
         Path(svg).write_text(render_svg(summary_text(derived)))
     if not text:
         serve(derived, port)
         if tmp:
             tmp.cleanup()
-    return derived["exit_code"]
+    return 0

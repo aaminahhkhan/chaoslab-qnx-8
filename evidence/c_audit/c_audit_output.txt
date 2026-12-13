@@ -1,5 +1,5 @@
-compiled 82 file/architecture pairs with -Wall -Wextra -Werror
+compiled 86 file/architecture pairs with -Wall -Wextra -Werror
 cppcheck: ran (findings are compared with the baseline below)
 clang-tidy: ran (findings are compared with the baseline below)
-findings=80 baselined=80 new=0 stale=0 open=0
+findings=84 baselined=84 new=0 stale=0 open=0
 C audit clean

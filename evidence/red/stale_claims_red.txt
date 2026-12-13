@@ -1,0 +1,15 @@
+# Red: stale 'not done yet' claims (real-hardware results, soak, blind target) were not caught by the claims check (reviewer finding); new tests before the code existed:
+ERROR: test_ordinary_sentences_pass (test_ci_and_docs_claims.StaleClaimTests.test_ordinary_sentences_pass)
+ERROR: test_stale_claims_fail_when_the_evidence_exists (test_ci_and_docs_claims.StaleClaimTests.test_stale_claims_fail_when_the_evidence_exists)
+ERROR: test_the_repository_documents_have_no_stale_claim (test_ci_and_docs_claims.StaleClaimTests.test_the_repository_documents_have_no_stale_claim)
+ERROR: test_the_same_sentences_are_fine_when_the_work_is_really_missing (test_ci_and_docs_claims.StaleClaimTests.test_the_same_sentences_are_fine_when_the_work_is_really_missing)
+ERROR: test_topics_come_from_evidence_files_on_disk (test_ci_and_docs_claims.StaleClaimTests.test_topics_come_from_evidence_files_on_disk)
+Ran 13 tests in 0.057s
+FAILED (errors=5)
+
+# The same check against the documents as committed before the fix (all four stale claims found):
+README.md:18: stale (the evidence exists): Real-hardware campaigns (an HP desktop booted from USB) are not done yet; see
+docs/impact-case.md:32: stale (the evidence exists): Real-hardware results are not recorded yet.
+docs/submission.md:35: stale (the evidence exists): Real-hardware campaigns on a desktop PC booted from USB, a longer so
+docs/use_case_actuator.md:30: stale (the evidence exists): - Real-hardware results are not recorded yet.
+checked 6 documents, 4 problem(s)

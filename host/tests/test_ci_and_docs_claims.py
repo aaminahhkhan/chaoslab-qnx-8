@@ -48,5 +48,44 @@ class DocsClaimsTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
 
 
+class StaleClaimTests(unittest.TestCase):
+    """A sentence saying a piece of work is not done must fail once the repository holds that work's evidence."""
+    STALE = ("Real-hardware campaigns are not done yet.",
+             "Real-hardware results are not recorded yet.",
+             "Next: real-hardware campaigns on a desktop PC.",
+             "A longer soak run is still to do.",
+             "The soak run has not been run yet.",
+             "The blind target has not been run yet.")
+    FINE = ("Real-hardware results are in evidence/hardware.", "Hardware timing is not VM timing.",
+            "The soak run is described below.")
+
+    def test_stale_claims_fail_when_the_evidence_exists(self):
+        for text in self.STALE:
+            self.assertTrue(docs_claims.check_stale(text, {"hardware", "soak", "blind"}), text)
+
+    def test_a_done_topic_listed_under_a_what_is_next_heading_fails(self):
+        text = "## What is next\n\nReal-hardware campaigns on a desktop PC booted from USB, a longer soak run, and more blind targets.\n\n## Other\n\nThe soak run is described below.\n"
+        self.assertEqual([n for n, _ in docs_claims.check_stale(text, {"hardware", "soak", "blind"})], [3])
+
+    def test_the_same_sentences_are_fine_when_the_work_is_really_missing(self):
+        for text in self.STALE:
+            self.assertEqual(docs_claims.check_stale(text, set()), [], text)
+
+    def test_ordinary_sentences_pass(self):
+        for text in self.FINE:
+            self.assertEqual(docs_claims.check_stale(text, {"hardware", "soak", "blind"}), [], text)
+
+    def test_topics_come_from_evidence_files_on_disk(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(docs_claims.done_topics(d), set())
+            (Path(d) / "evidence" / "soak").mkdir(parents=True)
+            (Path(d) / "evidence" / "soak" / "summary.txt").write_text("x")
+            self.assertEqual(docs_claims.done_topics(d), {"soak"})
+
+    def test_the_repository_documents_have_no_stale_claim(self):
+        for f in docs_claims.targets(ROOT):
+            self.assertEqual(docs_claims.check_stale(f.read_text(), docs_claims.done_topics(ROOT)), [], str(f))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -22,11 +22,19 @@ Files:
   c_fuzz_mutant_red.txt
   c_mutation_check_red.txt
   ci_red.txt
+  clock_rate_check_red.txt
+  compare_targets_nolimits_red.txt
+  compare_targets_red.txt
   default_cases_red.txt
   determinism_red.txt
   full_suite_name_clash_red.txt
   fuzz_verdict_red.txt
   guest_config_red.txt
+  h1_shm_target_red.txt
+  hardware_inherited_socket_red.txt
+  hardware_report_line_red.txt
+  hardware_target_red.txt
+  hp_docs_red.txt
   hp_image_internal_disk_red.txt
   hp_mount_readonly_red.txt
   hp_netcheck_red.txt
@@ -40,6 +48,7 @@ Files:
   priority_claims_red.txt
   qualified_fix_red.txt
   readme_first_screen_red.txt
+  readme_legacy_link_red.txt
   readme_red.txt
   redteam_check_red.txt
   rehearsal_gaps_red.txt
@@ -59,7 +68,10 @@ Files:
   sigint_outer_red.txt
   sigint_red.txt
   soak_summary_red.txt
+  stale_claims_red.txt
+  test_import_path_red.txt
   unfinished_campaign_red.txt
+  view_exit_code_red.txt
   viewer_red.txt
 
 Notes on how some red outputs were made:

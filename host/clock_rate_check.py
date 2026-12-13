@@ -70,11 +70,8 @@ def main():
             raise ClockCheckError(f"no usable target configuration for {name}: {got.stderr.strip()[:200]}")
         return got.stdout.strip()
     found = {"QIP": setting("address"), "QPORT": setting("port")}
-    variants = {"x86_64": "-Vgcc_ntox86_64", "aarch64": "-Vgcc_ntoaarch64le"}
-    arch = setting("arch")
-    if arch not in variants:
-        raise ClockCheckError(f"unknown architecture {arch!r}")
-    variant = variants[arch]
+    import guest_config
+    variant = guest_config.load().qcc_variant      # the one place that maps the configured architecture to the compiler variant
     ssh = ["ssh", "-oBatchMode=yes", "-oStrictHostKeyChecking=yes", "-p", found["QPORT"], f"{setting('ssh_user')}@{found['QIP']}"]
     path = "export PATH=/system/bin:/proc/boot:/usr/bin:/bin"
     remote_path = f"/tmp/clock_compare-{os.getpid()}"

@@ -1,0 +1,15 @@
+# Red: the README test command (run from the repository root) gave 2 import errors (reviewer finding)
+ERROR: test_accuracy (unittest.loader._FailedTest.test_accuracy)
+ModuleNotFoundError: No module named 'accuracy_stats'
+Ran 1 test in 0.000s
+FAILED (errors=1)
+ERROR: test_blind_check (unittest.loader._FailedTest.test_blind_check)
+ModuleNotFoundError: No module named 'blind_check'
+Ran 1 test in 0.000s
+FAILED (errors=1)
+FAIL: test_each_test_file_loads_on_its_own_from_the_root (test_discovery.DiscoveryTests.test_each_test_file_loads_on_its_own_from_the_root)
+Ran 1 test in 0.000s
+FAILED (errors=1)
+FAIL: test_every_test_file_loads_from_the_repository_root (test_discovery.DiscoveryTests.test_every_test_file_loads_from_the_repository_root)
+Ran 2 tests in 0.312s
+FAILED (failures=2)

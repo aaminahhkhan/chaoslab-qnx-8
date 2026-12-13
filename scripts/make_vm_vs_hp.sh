@@ -43,7 +43,7 @@ echo; sed 's/^/    /' evidence/soak/summary.txt | cut -c1-600
 echo
 echo "# Heater with beat file in memory, diagnostic run (PC only)"
 echo
-echo "Different rules file (\`h1_heater_shm.toml\`, hash 410211ae...) from every run above, so \`compare_targets.py\` correctly refuses to put it next to them and this page does not rank it. It tests whether stalled writes to the PC's USB stick explain the heater false trips; it was declared before the run (\`h1_shm_declaration.txt\`). Counts from its own ledger:"
+echo "Different rules file (\`h1_heater_shm.toml\`, hash 410211ae...) from every run above, so \`compare_targets.py\` correctly refuses to put it next to them and this page does not rank it. It tests whether stalled writes to the PC's USB stick explain the heater false trips; it was declared before the run (\`h1_shm_declaration.txt\`). Counts from its own ledger. The stick theory is consistent with the PC results, not proven, and it does not explain the one false trip on the VM soak run (scenario 21, VM, no load, 8000 us jitter), because the VM has no USB stick:"
 echo
 python3 - evidence/hardware/hp_runs/h1_shm_diagnostic/results.jsonl <<'PY'
 import json, sys

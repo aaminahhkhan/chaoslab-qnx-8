@@ -27,4 +27,4 @@ Two builds: `motor_buggy` (stale-command timeout 100 ms, a planted defect) and `
 - The independent observer is the supervisor's own clock on the same guest, not separate hardware.
 - 30 trials per build bound the failure rate, they do not prove it is zero. A PASS means no violation was seen in the trials run.
 - ChaosLab is not a certified tool; no certification, tool-qualification or worst-case-time claim is made.
-- Real-hardware results are not recorded yet.
+- Real-hardware results for the nav/motor actuator come from one HP desktop PC (`evidence/hardware/HP_REAL_HARDWARE.md`): planted bug detected 30 of 30, fixed build no violation seen in 30, stop at most 30 ms against 50 ms, with the PC clock reading about 5 to 7 percent slow. The actuator use-case run itself (`evidence/usecase/`) was on the VM.

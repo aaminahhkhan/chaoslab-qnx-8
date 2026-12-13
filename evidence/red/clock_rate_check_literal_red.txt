@@ -1,0 +1,4 @@
+FAIL: test_no_literal_variant_outside_the_config (test_build_config.VariantTests.test_no_literal_variant_outside_the_config)
+AssertionError: Lists differ: ['host/clock_rate_check.py:73'] != []
+Ran 16 tests in 0.210s
+FAILED (failures=1)

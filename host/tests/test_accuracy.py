@@ -1,4 +1,8 @@
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # importable when run from the repository root too
 
 from accuracy_stats import binomial_interval, paired_test, quantile_ci, zero_failure_upper
 from clock_quality import fit

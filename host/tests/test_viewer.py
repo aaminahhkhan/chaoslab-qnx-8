@@ -39,10 +39,11 @@ class RealBundleTests(unittest.TestCase):
                     t.add(p, arcname=p.relative_to(d).as_posix())
         return out
 
-    def test_clean_bundle_views_with_the_runs_verdict_code(self):
+    def test_clean_bundle_exits_0_and_still_shows_the_runs_own_verdict_code(self):
         code, text = run_view(REAL)
         stored = json.loads((self.unpack() / "suite-verdict.json").read_text())["exit_code"]
-        self.assertEqual(code, stored, text)
+        self.assertEqual(code, 0, text)            # the evidence verified; viewing never produces a verdict
+        self.assertIn(f"run verdict code {stored}", text)
         self.assertIn("not proof", text)
 
     def test_tampered_trial_log_is_an_integrity_error(self):
@@ -94,8 +95,7 @@ class RealBundleTests(unittest.TestCase):
     def test_cli_has_bundle_and_view(self):
         buf = io.StringIO()
         with redirect_stdout(buf):
-            self.assertEqual(chaoslab_cli.main(["view", str(REAL), "--text"]), json.loads(
-                (self.unpack() / "suite-verdict.json").read_text())["exit_code"])
+            self.assertEqual(chaoslab_cli.main(["view", str(REAL), "--text"]), 0)
 
 
 class NoBundleTests(unittest.TestCase):

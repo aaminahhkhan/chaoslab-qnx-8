@@ -3,7 +3,7 @@
 Scope: every `.c` file under `target/` and `target/tests/`, for the list in the plan: syscall return values, time arithmetic
 overflow, malformed resource-manager messages. Method and honest limits:
 
-- **Compiler:** all 40 files build with `-Wall -Wextra -Werror` for x86_64 and aarch64 (80 pairs; `evidence/c_audit/c_audit_output.txt`).
+- **Compiler:** all 43 files build with `-Wall -Wextra -Werror` for x86_64 and aarch64 (86 pairs; `evidence/c_audit/c_audit_output.txt`).
 - **Static analysers:** cppcheck 2.13.0 and clang-tidy 18.1.3 ran over every file (`evidence/c_audit/run/`). clang-tidy needed the QNX target macros (taken from `qcc -dM`) and the SDK headers; the first run without them was not a valid analysis (116 front-end errors, `evidence/red/c_audit_analysers_first_run.txt`). The analysers reported 86 distinct (file, check) findings. Each is in `evidence/c_audit/baseline.txt` with a status and a reason, and `scripts/c_audit_compare.py` fails on any finding that is not baselined and on any baseline entry that no longer matches. Result today: 0 new, 0 stale, 9 still open, so the audit exits 3 (open findings), not 0. clang-tidy runs for the x86_64 variant only.
 - **Syscall review:** a scan of every call to the QNX message, timer, channel, thread, shared-memory and resource-manager functions for a checked result, plus a close read of the files marked in the table. Depth is stated per file; "call-site scan" means call sites were read, not the whole file.
 - **Malformed messages:** `target/tests/chaoslab_rm_fuzz.c` ran on the real QNX guest through `scripts/test_q2_resmgr_fuzz.sh`: 20 cases, 0 failures, the manager kept answering (`evidence/c_audit/fuzz_green_run/`). A deliberately broken parser (a second trailing newline accepted) made the same client report 1 failure, so the check can fail (`evidence/c_audit/fuzz_mutant_run/`, `evidence/red/c_fuzz_mutant_red.txt`).
@@ -59,6 +59,8 @@ overflow, malformed resource-manager messages. Method and honest limits:
 | `target/tests/flight_fault.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/tests/flight_recorder_unit.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/tests/independent_actuator.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
+| `target/tests/beat_write_probe.c` | full read | diagnostic probe, no verdict. Every syscall result is checked (open, ChannelCreate, ConnectAttach, timer_create, timer_settime, pwrite length); a failed MsgReceivePulse retries; the argument is parsed with strtol and range-checked; no finding. |
+| `target/tests/clock_compare.c` | full read | diagnostic probe, no verdict. clock_gettime and printf/fflush results are checked, nanosleep resumes on EINTR, arguments are range-checked, cycles_per_sec of 0 is refused, the cycles-to-nanoseconds conversion splits seconds so it cannot overflow; no finding. |
 | `target/tests/p7_commands.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/tests/trial_deadline_unit.c` | call-site scan | new in Q3: guest unit test for `trial_deadline.h` (parsing, overflow guards, the wait itself). |
 | `target/tests/rcvid_probe.c` | call-site scan | new in Q2: prints rcvid values and tests a narrowed reply. |

@@ -20,7 +20,7 @@ Virtual-machine timing: a busy host produced late watchdog ticks on its own, so 
 
 ## Accomplishments
 
-A planted defect in two different programs was caught in every trial, and the fixed builds passed, through the same command and different rules files. The checkers themselves were attacked with planted defects. Failed and inconclusive runs are kept in the repository.
+A planted defect in two different programs was caught through the same command and different rules files. The claims table gives the counts: on the QEMU VM the planted defect was caught in every trial of the use-case runs and the long soak, but the soak's fixed build still false-tripped once. On the real PC the nav/motor planted bug was caught every time and its fixed build showed no violation, while on the heater the repeat run missed one planted bug and the fixed build false-tripped several times. The checkers themselves were attacked with planted defects. Failed and inconclusive runs are kept in the repository.
 
 ## What we learned
 
@@ -28,11 +28,11 @@ Timing evidence is only as good as its weakest clock and its weakest log. Treati
 
 ## A bug we were not told about
 
-A valve controller with a planted defect was written separately, and its description was sealed outside the repository before any rules were written. The rules file was written from the interface description alone, without opening the sealed description or either build's source. ChaosLab failed the defective build in every kill trial and passed the other build (`evidence/blind/comparison.md`). The failure rests on missing output after the kill, under a rule setting chosen after a plumbing run, and it is one target in one run.
+A valve controller with a planted defect was written separately, and its description was sealed outside the repository before any rules were written. The rules file was written from the interface description alone, without opening the sealed description or either build's source. ChaosLab failed the defective build in its kill trials and passed the other build in every trial (`evidence/blind/comparison.md`; counts in the claims table). Read this carefully: the failure rests on silence, meaning no safe-state record after the kill, and it counts as a failure only because the rule for missing output was set to FAIL after a plumbing run had shown that the first setting could not tell a silent build from a broken test. With the original setting that build would have been INCONCLUSIVE, which is a miss. It is one target in one run on the VM.
 
 ## What is next
 
-Real-hardware campaigns on a desktop PC booted from USB, a longer soak run, and more blind targets (the first one is described above).
+Finding the cause of the heater false trips and of the overhead-run errors, and testing more blind targets.
 
 ## Built with
 
@@ -50,6 +50,12 @@ Every number above and in the README comes from a saved file. The test `host/tes
 | Upper bound on failures with zero in 30 | 9.50% | `evidence/usecase/run_output.txt` |
 | Host idle: no late ticks over 5 ms | 36300 ticks | `evidence/r2_investigation/README.txt` |
 | Blind target: defective build failed the kill trials | `27 of 60 trials failed, 33 passed` | `evidence/blind/verdict_notes.txt` |
+| Real PC nav/motor: planted bug caught every time | `FAILED 30 of 30 on R1` | `evidence/hardware/HP_REAL_HARDWARE.md` |
+| VM soak: planted bug caught every time | `FAIL=400` | `evidence/soak/chaoslab_output.txt` |
+| Blind target: fixed build passed every trial | `PASS, 60 of 60 trials` | `evidence/blind/comparison.md` |
+| Real PC heater repeat: planted bug caught 29 of 30 | `FAIL in 29 of 30` | `evidence/hardware/HP_REAL_HARDWARE.md` |
+| Real PC heater fixed build false trips | `5 false trips in 60` | `evidence/hardware/HP_REAL_HARDWARE.md` |
+| VM soak: fixed build failed once | `399 of 399 decided trials PASS, 1 trial FAIL` | `evidence/soak/summary.txt` |
 | Python checker defects all caught | `"py_killed_after": 42` | `evidence/trust_numbers.json` |
 | C defects caught | `"c_killed": 14` | `evidence/trust_numbers.json` |
 | Existing real ledgers re-derive with no mismatch | `"ledgers_ok": 15` | `evidence/trust_numbers.json` |

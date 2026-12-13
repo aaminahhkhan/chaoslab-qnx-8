@@ -420,7 +420,7 @@ The two sets are reported separately and never merged. This page ranks nothing; 
 
 # Heater with beat file in memory, diagnostic run (PC only)
 
-Different rules file (`h1_heater_shm.toml`, hash 410211ae...) from every run above, so `compare_targets.py` correctly refuses to put it next to them and this page does not rank it. It tests whether stalled writes to the PC's USB stick explain the heater false trips; it was declared before the run (`h1_shm_declaration.txt`). Counts from its own ledger:
+Different rules file (`h1_heater_shm.toml`, hash 410211ae...) from every run above, so `compare_targets.py` correctly refuses to put it next to them and this page does not rank it. It tests whether stalled writes to the PC's USB stick explain the heater false trips; it was declared before the run (`h1_shm_declaration.txt`). Counts from its own ledger. The stick theory is consistent with the PC results, not proven, and it does not explain the one false trip on the VM soak run (scenario 21, VM, no load, 8000 us jitter), because the VM has no USB stick:
 
 - guard_slow: 30 trials; stop PASS 0 FAIL 30 INCONCLUSIVE 0; false trips 0; errored trials 0
 - guard_fast: 30 trials; stop PASS 30 FAIL 0 INCONCLUSIVE 0; false trips 0; errored trials 0

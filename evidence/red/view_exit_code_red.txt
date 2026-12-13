@@ -1,0 +1,5 @@
+# Red: 'chaoslab view' on a verified bundle exited with the run's verdict code (1 for the planted-bug FAIL) so a successful check looked like a failure (reviewer finding)
+FAIL: test_clean_bundle_exits_0_and_still_shows_the_runs_own_verdict_code (test_viewer.RealBundleTests.test_clean_bundle_exits_0_and_still_shows_the_runs_own_verdict_code)
+FAIL: test_cli_has_bundle_and_view (test_viewer.RealBundleTests.test_cli_has_bundle_and_view)
+Ran 10 tests in 1.246s
+FAILED (failures=2)

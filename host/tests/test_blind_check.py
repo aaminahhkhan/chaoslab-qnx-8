@@ -1,8 +1,11 @@
 """R5: the blind target's rules file loads through the strict loader; the seal check, allow-list and comparison behave, and the
 comparison refuses to run if the sealed file was opened before the verdict was recorded."""
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # importable when run from the repository root too
 
 import blind_check as bc
 import rules
