@@ -1,0 +1,14 @@
+{
+  "declared_before_run": true,
+  "date": "2026-12-13",
+  "source_commit": "5a1ee1d",
+  "question": "Does the exporter (ring plus Tier-4 drain, variant 'on') change stop latency by more than the margin versus recorder off?",
+  "margin_ms": 1.0,
+  "margin_note": "Unchanged from the earlier runs; not widened.",
+  "statistic": "median of per-trial stop-latency midpoints, on minus off; 95% bootstrap interval",
+  "trials_per_variant": 400,
+  "count_derivation": "In the 100-per-variant rerun the on-vs-off interval was [-0.68, +0.86] ms (half-width about 0.77 ms). The half-width shrinks with the square root of the count, so 400 per variant gives about 0.39 ms, well inside the 1.0 ms margin. This is a planning estimate, not a result.",
+  "schedule_seed": 20261212,
+  "harness_changes_since_the_earlier_runs": "none to the fixture: the cause of the two earlier fixture errors (not_running_at_fault, never_running) is not established, so the fixture is not changed. The harness keeps the logs of an errored trial and clears stale logs between trials (commits 482138a, 4ebe6f6).",
+  "rule": "PASS only if the whole interval is below the margin and no trial errored; FAIL if the interval lies above it; otherwise INCONCLUSIVE. Every errored trial is listed with its logs. Earlier runs stay on record whatever this one says."
+}

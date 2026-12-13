@@ -7,11 +7,7 @@
 !/results/runs/phase_a_kvm_provenance/phase-b/phase-b-exit-review.md
 !/results/runs/phase_a_kvm_provenance/phase-b/target-and-clock-evidence.json
 
-# Machine-local builds, notes, backup snapshots, and Windows download metadata.
-/build/
-/backups/
-/hanoffs/
-/results_backup_*/
+# Python caches and Windows download metadata.
 __pycache__/
 .pytest_cache/
 *.backup
@@ -36,8 +32,3 @@ ifs.bin
 id_rsa*
 *.tar.gz
 *.zip
-
-# Internal planning and review documents stay local.
-/ChaosLab Full Plan, Spec and Test Plan.md
-/results/phase-*.md
-/spec/phase-c-successor.md

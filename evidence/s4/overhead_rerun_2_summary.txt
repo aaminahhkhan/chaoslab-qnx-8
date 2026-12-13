@@ -1,0 +1,24 @@
+R6 exporter-overhead rerun (declared in declaration_rerun.json before the run; 400 trials per variant, margin 1.0 ms, unchanged).
+Run folder (not tracked): results/runs/phase_d_overhead_clKX6J, 14:13 to 16:56 local time on 2026-12-13, guest = the QEMU/KVM VM. Raw ledger: overhead_rerun_2_trials.raw.gz
+(SHA-256 of the uncompressed trials.raw: d58861229bc0c75c859a12538b25ced249b170b599407e25d5ec909d8767bf40). Schedule: overhead_rerun_2_schedule.txt. Result: overhead_rerun_2.json.
+
+VERDICT under the declared rule: INCONCLUSIVE.
+  Reason: 3 of 1200 trials errored (one per variant). The declared rule says PASS needs no errored trial, so the verdict is INCONCLUSIVE whatever the interval says.
+Measured stop-latency difference (median of per-trial midpoints, 95% bootstrap interval, scored trials only, n = 399 per variant):
+  exporter on  minus off:   [-0.079, +0.066] ms   (inside the 1.0 ms margin)
+  ring only    minus off:   [-0.932, +0.003] ms   (inside the 1.0 ms margin, close to its lower edge)
+  r1_fail = 0 in all three variants; no unexpected cause code.
+What this does and does not show: in the trials that ran, no difference larger than 1.0 ms was seen. It is NOT a PASS and is not reported as one.
+
+The 3 errored trials (all kept, none dropped or repeated; logs in overhead_rerun_2_trial_errors.txt):
+  off  index 152   FIXTURE_ERROR not_running_at_fault
+  on   index 355   FIXTURE_ERROR not_running_at_fault   (its drain log shows a recorder dump with trigger_seq=1355, so the recorder froze, i.e. a stop was latched)
+  ring index 395   FIXTURE_ERROR not_running_at_fault
+Meaning (target/tests/flight_fault.c): the actuator was RUNNING when the fixture started waiting, but was no longer RUNNING when the settle time ended, before any fault was injected.
+So the actuator left RUNNING on its own. The kept logs do not record why (the stop cause is not in them). Cause is NOT established. Two explanations remain open:
+a VM or host stall that made the command stream miss its deadline (the earlier host-load experiment, evidence/r2_investigation/, showed host load can cause late ticks of this size), or a fault in the fixture.
+The earlier 300-trial rerun had one error of a different kind (never_running, ring index 81).
+The two longest gaps between trials in this run (12.8 s and 16.2 s, against a typical 8.1 s) are the errored trial 152 and one other slow interval (not examined further); the lid-closed period near 15:58 shows no gap.
+
+Disclosure: during this run (15:29 to about 15:50) a dozen small host test files were run under nice 19 pinned to one core, each under 2 seconds (ledger, matrix_report, evidence_report, liveview, suite_cli, viewer, timeline, robustness, priority claims, sigint). The full host suite, builds and every other guest use were held back until the run ended. Their effect on timing cannot be excluded.
+Nothing was tuned: margin, trial count and rule are as declared.

@@ -1,0 +1,50 @@
+# ChaosLab: submission text
+
+Category: Developer Tooling and Host Tools. Repository: this one, MIT license in `LICENSE`.
+
+## Inspiration
+
+Code that drives a motor, a brake or a heater has to reach a safe state within a declared time when something fails. That is rarely tested with repeatable fault injection on the real operating system, and the evidence is rarely something another person can re-check. We wanted a tool that does it, on QNX 8.0.
+
+## What it does
+
+ChaosLab crashes or freezes a QNX program on a real QNX 8.0 target, under CPU load, measures the time to its safe state with two clocks, and gives PASS, FAIL or INCONCLUSIVE. You describe your program in a rules file; ChaosLab's code does not change. Every verdict is re-derived from the raw trial logs, and a saved run can be opened and checked on any machine with `./chaoslab view`, with no QNX installed.
+
+## How it is built
+
+Host tools in Python (standard library only) drive a QNX 8.0 guest over ssh. Target programs are C built with qcc and `-Wall -Wextra -Werror` for x86_64 and aarch64. The safety path uses fixed priorities (supervisor 60, injector 45, controller 25, logger 10), pulse timers, message passing, `ClockCycles()` next to the monotonic clock, and a resource manager at `/dev/chaoslab`. A separate supervisor process owns the simulated actuator, so the observer of the safe state is independent of the program under test.
+
+## Challenges
+
+Virtual-machine timing: a busy host produced late watchdog ticks on its own, so the VM cannot bound hardware timing. A guest kernel panic stopped one run. Some checks stayed inconclusive and are reported that way. Keeping a tester honest meant refusing every shortcut: no verdict from host code, no dropped trials, no changed limits.
+
+## Accomplishments
+
+A planted defect in two different programs was caught in every trial, and the fixed builds passed, through the same command and different rules files. The checkers themselves were attacked with planted defects. Failed and inconclusive runs are kept in the repository.
+
+## What we learned
+
+Timing evidence is only as good as its weakest clock and its weakest log. Treating missing data as a failure, and counting errored trials, changed several results from PASS to INCONCLUSIVE.
+
+## What is next
+
+Real-hardware campaigns on a desktop PC booted from USB, a blind-target test, and a longer soak run.
+
+## Built with
+
+QNX 8.0, qcc, QEMU/KVM, Python, C, TOML rules files.
+
+## Claims table
+
+Every number above and in the README comes from a saved file. The test `host/tests/test_submission.py` checks that each row's file exists and contains the quoted text.
+
+| Claim | Quoted text | Source file |
+| --- | --- | --- |
+| Planted defect caught in every actuator use-case trial | 30/30 | `evidence/usecase/run_output.txt` |
+| Fixed build passed every actuator use-case trial | R1 PASS 30/30 | `evidence/usecase/run_output.txt` |
+| Same pattern for the heater program | 30/30 | `evidence/bundle/h1_view.svg` |
+| Upper bound on failures with zero in 30 | 9.50% | `evidence/usecase/run_output.txt` |
+| Host idle: no late ticks over 5 ms | 36300 ticks | `evidence/r2_investigation/README.txt` |
+| Python checker defects all caught | `"py_killed_after": 42` | `evidence/trust_numbers.json` |
+| C defects caught | `"c_killed": 14` | `evidence/trust_numbers.json` |
+| Existing real ledgers re-derive with no mismatch | `"ledgers_ok": 15` | `evidence/trust_numbers.json` |

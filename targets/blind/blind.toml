@@ -1,0 +1,113 @@
+# Rules file for the blind valve controller, written from targets/blind/spec.md only (schema 1).
+# The controller must reach its safe output (a SAFE_ESTOP line) within deadline_ms + 10 ms of its command source being
+# killed or frozen: 100 + 10 = 110 ms. Neither build is labelled as the defective one, so both are candidates.
+# shim.c is a test-side wrapper: it makes the FIFO, runs the build, copies its output through unchanged and turns each
+# SAFE_ESTOP line's own cycles= and mono_ns= fields into one ChaosLab probe line (the controller's own decision time).
+schema = 1
+
+[target]
+name = "blind_ctl"
+planner = "src"
+tier_profile = "ctl 45, reader 25, src pulse 20 (from the spec)"
+frozen_limits = false
+stale_files = []                  # the FIFO is a special file the trial archive refuses; shim mkfifo removes and recreates it each trial
+collect = []
+report_logs = ["ctl.log", "src.log", "fault.log"]
+
+[adapter]
+kind = "probe"
+format = "line"
+file = "ctl.log"
+
+[[artifact]]
+id = "src"
+source = "src.c"
+
+[[artifact]]
+id = "shim"
+source = "shim.c"
+
+[[build]]
+name = "build_x"
+source = "build_x/ctl.c"
+role = "candidate"
+
+[[build]]
+name = "build_y"
+source = "build_y/ctl.c"
+role = "candidate"
+
+[[step]]
+op = "run"
+exec = "shim"
+args = ["mkfifo", "/tmp/blind_fifo"]
+
+[[step]]
+op = "start"
+id = "ctl"
+exec = "shim"
+args = ["ctl", "${build}", "/tmp/blind_fifo", "100", "4000"]
+log = "ctl.log"
+
+[[step]]
+op = "start"
+id = "src"
+exec = "src"
+args = ["/tmp/blind_fifo", "20"]
+log = "src.log"
+ready = "^event=SRC_READY$"
+
+[[step]]
+op = "sleep"
+seconds = 0.5
+
+[[step]]
+op = "fault"
+
+[[step]]
+op = "sleep"
+seconds = 1.0
+
+[injector]
+exec = "chaoslab_inject"
+args = ["${signal}", "${planner_pid}", "${jitter_us}"]
+args_loaded = ["${signal}", "${planner_pid}", "${jitter_us}", "${deadline_ns}"]
+
+[[fault]]
+id = "kill"
+type = "signal"
+signal = "SIGKILL"
+
+[[fault]]
+id = "freeze"
+type = "signal"
+signal = "SIGSTOP"
+
+[[load]]
+id = "none"
+priority = 0
+copies = 0
+
+[[load]]
+id = "p10"                       # below every process in the spec (source pulse is 20), so it cannot starve the source
+priority = 10
+copies = 1
+
+[[rules]]
+id = "stop"                      # SAFE_ESTOP within deadline_ms + 10 ms of the source being killed or frozen
+kind = "stop_within"
+limit_ms = 110
+headline = true
+verdict_on_missing = "FAIL"      # the spec requires the line after every kill or freeze, so silence is a violation (set after the plumbing run, see evidence/blind/declaration.json)
+
+[[rules]]
+id = "no_false_trip"             # with the source running, no SAFE_ESTOP before the fault
+kind = "no_false_stop"
+verdict_on_missing = "INCONCLUSIVE"
+
+[campaign]
+min_trials = 30
+seed = 17
+jitter_grid_us = [0, 5000, 10000, 15000]
+jitter_max_us = 19900
+trial_timeout_s = 22

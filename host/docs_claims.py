@@ -25,7 +25,7 @@ def check_text(text):
 def targets(root):
     root = Path(root)
     files = [root / "README.md"] + sorted((root / "docs").glob("*.md"))
-    return [f for f in files if f.is_file() and f.name != "contest-rules.txt"]
+    return [f for f in files if f.is_file()]
 
 
 def main(argv):

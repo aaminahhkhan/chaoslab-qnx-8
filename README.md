@@ -4,18 +4,18 @@ ChaosLab tests whether a QNX 8.0 program reaches its safe state within a declare
 
 ![ChaosLab evidence view of a saved run: planted bug FAIL 30 of 30, fixed build PASS 30 of 30](evidence/bundle/h1_view.svg)
 
-**Judge path** (no QNX, no guest, no SDK needed; Python 3.11 or newer):
+**Quick check** (no QNX, no guest, no SDK needed; Python 3.11 or newer):
 
 ```bash
 ./chaoslab view evidence/bundle/h1_bundle.tar --text
 python3 -m unittest discover -s host/tests
 ```
 
-The first command checks a SHA-256 manifest of 248 files, re-derives every verdict row from the raw trial logs, and prints the result above. It exits 3 with `INTEGRITY ERROR` if any file was changed. The second runs the host test suite. Then read [the rules checklist](docs/rules-checklist.md) and the ten-step tutorial below.
+The first command checks a SHA-256 manifest of 248 files, re-derives every verdict row from the raw trial logs, and prints the result above. It exits 3 with `INTEGRITY ERROR` if any file was changed. The second runs the host test suite. Then read the ten-step tutorial below.
 
 **Honest limits.** Every measurement comes from a simulated plant on a QNX 8.0 guest in QEMU/KVM. Virtual-machine timing is not hardware timing: on this setup the watchdog's R2 rule (a tick later than 5 ms) fails about 2 in 100 scored fixed-build trials, and a controlled test showed that a busy host alone produces such late ticks while an idle host produced none in 36,300 ticks (`evidence/r2_investigation/README.txt`). A PASS means no violation was seen in the trials run, not proof. ChaosLab is not a certified tool and makes no certification, tool-qualification or worst-case-time claim.
 
-Status: CI runs the host suite and the claims check on every push. Real-hardware campaigns (an HP desktop booted from USB) are not done yet; see `evidence/hardware/README.txt`.
+Status: a CI workflow (`.github/workflows/ci.yml`) is set up to run the host suite and the claims check on every push; it has not run on GitHub yet. The C programs are built for x86_64 and aarch64, but only run on x86_64: no ARM hardware has been available. Real-hardware campaigns (an HP desktop booted from USB) are not done yet; see `evidence/hardware/README.txt`.
 
 ## Test your own process in ten steps
 
@@ -177,7 +177,7 @@ The rest of this file documents the earlier phase tools (the original crash comp
 
 ## Run the original crash comparison
 
-Use Bash, Python 3, an SSH client, QNX SDP 8.0 at `~/qnx800`, and an x86-64 QNX 8.0 QEMU guest with working root SSH access. Run the following from the repository root in Ubuntu. The guest's address, port, architecture and expected vCPU count are read from `targets/guest.toml`; `QIP` and `QPORT` in the environment override the address and port. `arch` (`x86_64` or `aarch64`) chooses the QNX compiler variant, and `scripts/build.sh` writes to `build/<arch>/`. Run `python3 host/preflight.py` to check Python (3.11 or newer), the SDK and ssh before anything else.
+Use Bash, Python 3, an SSH client, QNX SDP 8.0 at `~/qnx800`, and an x86-64 QNX 8.0 QEMU guest with working root SSH access. Run the following from the repository root in Ubuntu. The guest's address, port, architecture and expected vCPU count are read from `targets/guest.toml`; `QIP` and `QPORT` in the environment override the address and port. `arch` (`x86_64` or `aarch64`) chooses the QNX compiler variant, and `scripts/build.sh` writes to `build/<arch>/`. The aarch64 build is compiled with the same warning flags but never run, because no ARM hardware is available; every result here comes from the x86_64 QEMU/KVM guest. Run `python3 host/preflight.py` to check Python (3.11 or newer), the SDK and ssh before anything else.
 
 Use a dedicated test guest. The deployment and harness reuse ChaosLab paths under `/tmp`, including the deployed binaries, `motor.csv`, and `nav.pid`. Copy any guest results you want to retain before starting.
 
@@ -293,7 +293,7 @@ Crash and freeze latency uses the injector's target-side fault timestamp. Conten
 
 ## Project layout
 
-- `target/` contains the QNX motor revisions, navigation, injector, and timing and load utilities.
+- `host/` contains the Python scenario runner, rules loader, adapters, verdict and report code, and the evidence viewer.
 - `host/` contains the Python scenario runner, CSV analyzer, and plotting script.
 - `scripts/` contains the build, deploy, SSH helper, and manual stop-test scripts.
 

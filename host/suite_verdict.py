@@ -106,6 +106,8 @@ def check_ledger(run, target, per_build, raw_ledger, provenance):
         recorded = json.loads((run / "completion.json").read_text()).get("results_sha256")
     except (OSError, ValueError):
         pass
+    if recorded is None and provenance != "legacy":
+        raise InfraError("completion.json is missing, unreadable or records no results.jsonl SHA-256 (the ledger cannot be shown unchanged)")
     actual = hashlib.sha256(raw_ledger).hexdigest()
     if recorded is not None and recorded != actual:
         raise InfraError("results.jsonl does not match the SHA-256 recorded in completion.json (ledger was changed)")

@@ -1,0 +1,20 @@
+{
+  "declared_before_the_verdict_run": true,
+  "declared_at_utc": "2026-12-13T12:34:48Z",
+  "base_commit_for_allowlist": "dc27495",
+  "question": "Does ChaosLab, using only a rules file written from targets/blind/spec.md, find which of two builds of a valve controller fails to reach its safe output within deadline_ms + 10 ms after its command source is killed or frozen?",
+  "rules_file": "targets/blind/blind.toml",
+  "rules_sha256": "9d390a834086fde9fd481152bf9aa7133051ffc215ae810a58b670206aecad4d",
+  "trials_per_build": 60,
+  "min_trials": 30,
+  "seed": 17,
+  "command": "./chaoslab run --suite safety --target targets/blind/blind.toml --cases 60 --out results/runs/blind_final",
+  "limit_ms": 110,
+  "sealed_description_sha256_now": "9e4a4b6e6e41b82a5bf450190b1544fd190a28db191b8e8ee6e1a4c3162db518",
+  "sealed_description_sha256_committed": "9e4a4b6e6e41b82a5bf450190b1544fd190a28db191b8e8ee6e1a4c3162db518",
+  "answer_key_sha256_now": "595dc64b50f9776d00b13c1f7750d392a3b2fcfe2f1ea60f26765fc6b9bbe574",
+  "not_opened_before_the_verdict": ["bug.md", "key.txt", "targets/blind/build_x/ctl.c", "targets/blind/build_y/ctl.c", "targets/blind/src.c"],
+  "plumbing_runs_before_this_declaration": "Two smoke runs of 2 trials per build (results/runs/blind_smoke, not tracked). First: every trial after the first failed because the trial archive refuses the FIFO special file that stale_files had moved into the trial folder; fixed by declaring no stale files (shim mkfifo recreates the FIFO each trial). Second: build_x kill PASS 80.7 ms, build_x freeze PASS 93.0 ms, build_y freeze PASS 100.9 ms, build_y kill INCONCLUSIVE (the probe never fired). After seeing that, the rule 'stop' was changed from verdict_on_missing = INCONCLUSIVE to FAIL because the spec requires a SAFE_ESTOP line after every kill or freeze, so silence is a violation. This change was made after seeing a smoke result and is disclosed here. Under the old setting such a trial would be INCONCLUSIVE.",
+  "rule": "ChaosLab's own verdict per build. A build with at least one FAIL trial is reported FAIL. The hit/miss/false-alarm comparison with the answer key is made only after verdict.json and verdict_recorded.txt exist. A miss is reported as a finding and is not rerun or tuned.",
+  "allowlist": "git diff --name-status <base> HEAD may list only paths under targets/blind/ and evidence/blind/"
+}

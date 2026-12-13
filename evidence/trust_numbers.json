@@ -1,0 +1,16 @@
+{
+  "c_equivalent": 2,
+  "c_killed": 14,
+  "c_mutants": 16,
+  "ledgers_checked": 15,
+  "ledgers_ok": 15,
+  "limits_sha256": "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec",
+  "py_killed_after": 42,
+  "py_killed_before": 20,
+  "py_mutants_after": 42,
+  "py_mutants_before": 34,
+  "py_survived_after": 0,
+  "py_survived_before": 14,
+  "red_files": 54,
+  "rows_rederived": 1010
+}

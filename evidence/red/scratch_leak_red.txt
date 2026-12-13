@@ -1,0 +1,3 @@
+# Red: after one full host-suite run (2026-12-13 ~17:33) a scratch folder was left inside the repo:
+tmpoqitv_12
+# cause: test_suite_cli calls test_rules_loader.mutate() after that module's tearDownModule already ran

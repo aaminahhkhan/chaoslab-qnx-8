@@ -10,6 +10,7 @@ import re
 import secrets
 import shlex
 import subprocess
+import sys
 import tarfile
 import tempfile
 
@@ -261,5 +262,15 @@ def main(argv=None):
         return 0 if clean else 1
 
 
+def cli(argv=None):
+    """Entry point: an interrupt ends with a plain message and status 130; rows already written stay and the run can resume."""
+    try:
+        return main(argv)
+    except KeyboardInterrupt:
+        print("interrupted: the rows already written are kept; continue with `chaoslab run --resume` on the same folder",
+              file=sys.stderr)
+        return 130
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(cli())

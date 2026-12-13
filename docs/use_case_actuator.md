@@ -6,7 +6,7 @@
 
 ## What runs
 
-`targets/actuator_usecase.toml` is an ordinary rules file for the same programs as `targets/navmotor.toml`: a supervisor at priority 60, an injector at 45, the motor and robot at 25 and a logger at 10, with native message passing and pulse-driven timers. It differs only in the declared load set: CPU hogs at priority 10, 25 (the motor's own tier), 45 (the injector's tier) and 49 with two copies, plus no load.
+`targets/actuator_usecase.toml` is an ordinary rules file for the same programs as `targets/navmotor.toml`: a supervisor at priority 60, an injector at 55, the motor at 50, navigation and the robot at 30 and the command source at 25 (read from the program sources), with native message passing and pulse-driven timers. It differs only in the declared load set: CPU hogs at priority 10, 25, 45 and 49 (the last with two copies), all below the motor and the injector, plus no load.
 
 Faults: SIGKILL (crash) and SIGSTOP (freeze) of the command source, with a random delay (jitter) before the fault. Other fault types in the plan (stuck sensor, disk full, delay) are not built; the loader refuses them rather than ignoring them.
 

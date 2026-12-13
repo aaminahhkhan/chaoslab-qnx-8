@@ -1,3 +1,9 @@
+IMPORTANT: sha256.txt lists what scripts/build.sh produces (the manual demo path: motor_buggy and motor_fixed are built from
+target/motor.c). It does NOT list the binaries behind the nav/motor or actuator-use-case verdicts. Those are compiled by the
+campaign itself from the build sources named in the rules file (targets/navmotor.toml: target/motor_watchdog_v2.c) and each run
+records their hashes in its own deployed.json. Example: in results/runs/usecase_vm the verdict motor_buggy has SHA-256 878cd974...,
+not the 27d34e41... listed here. Read the hashes of a verdict from that run's deployed.json.
+
 Q6 build evidence. sha256.txt lists every program built for x86_64 and aarch64 (QNX 8.0 qcc, variants from targets/guest.toml).
 x86_64 unchanged check: motor_buggy, motor_fixed, nav, inject and robot_sim in the new build/x86_64 match the older build/ files byte for byte.
 safety_supervisor differed from the older file, which predated a later source edit (the file was built before target/safety_supervisor.c was last

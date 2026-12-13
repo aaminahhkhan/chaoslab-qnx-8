@@ -105,7 +105,7 @@ if __name__ == "__main__":
 
 
 class FirstScreenTests(unittest.TestCase):
-    """Q11: the first 40 lines show what this is, an image that exists, and a judge path of commands that exist."""
+    """Q11: the first 40 lines show what this is, an image that exists, and a quick-check path of commands that exist."""
 
     def head(self):
         return "\n".join(README.splitlines()[:40])
@@ -122,9 +122,9 @@ class FirstScreenTests(unittest.TestCase):
 
     def test_judge_path_commands_exist(self):
         head = self.head()
-        self.assertIn("Judge path", head)
+        self.assertIn("Quick check", head)
         commands = re.findall(r"^\s*(\./chaoslab view [^\n]+)$", head, re.M)
-        self.assertTrue(commands, "no ./chaoslab view command in the judge path")
+        self.assertTrue(commands, "no ./chaoslab view command in the quick-check path")
         for command in commands:
             for part in command.split()[2:]:
                 if not part.startswith("--"):

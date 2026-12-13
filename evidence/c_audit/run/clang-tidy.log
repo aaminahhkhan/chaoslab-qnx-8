@@ -266,7 +266,6 @@
 /home/amina/chaoslab-qnx/target/clock_burst.c:66:21: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
    66 |         int count = snprintf(reply, sizeof reply, "%.*s %llu %llu %llu %llu",
       |                     ^~~~~~~~
-3258 warnings generated.
 3255 warnings generated.
 6642 warnings generated.
 12548 warnings generated.

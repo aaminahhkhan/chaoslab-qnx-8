@@ -1,0 +1,7 @@
+# Red: full host suite, 2026-12-13, before renaming the script wrappers and regenerating trust numbers
+ERROR: test_freeze_check (unittest.loader._FailedTest.test_freeze_check)
+AttributeError: partially initialized module 'freeze_check' has no attribute 'main' (most likely due to a circular import)
+FAIL: test_generated_files_are_up_to_date (test_trust_numbers.TrustTests.test_generated_files_are_up_to_date)
+AssertionError: 1 != 0 : stale: evidence/trust_numbers.json, docs/why-trust-these-results.md
+Ran 528 tests in 19.739s
+FAILED (failures=1, errors=1)

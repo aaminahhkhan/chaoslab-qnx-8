@@ -2,6 +2,7 @@
 import contextlib
 import io
 import re
+import atexit
 import shutil
 import subprocess
 import tempfile
@@ -19,9 +20,17 @@ BUNDLED = ROOT / "targets" / "navmotor.toml"
 _SCRATCH = []
 
 
-def tearDownModule():
+def _clean_scratch():
     for d in _SCRATCH:
         shutil.rmtree(d, ignore_errors=True)
+
+
+def tearDownModule():
+    _clean_scratch()
+
+
+# Other test modules call mutate() after this module's tearDownModule has run; clean up what they leave when the process ends.
+atexit.register(_clean_scratch)
 
 
 def scratch():

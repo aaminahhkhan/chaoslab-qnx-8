@@ -13,7 +13,6 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {".git", "results", "hanoffs", "__pycache__", "evidence"}
 
 # (id, file, old text (must occur exactly once), new text, what it breaks)
 MUTANTS = [
@@ -57,6 +56,8 @@ MUTANTS = [
     ("M62", "host/suite_verdict.py", 'if row.get("error"):\n                skipped += 1', 'if True:\n                skipped += 1', "every row skipped from re-derivation"),
     ("M63", "host/recorder_dump.py", 'if not original.get("key_events") and not rerun.get("key_events"):', 'if False:', "empty replay lists match"),
     ("M64", "host/supersede_check.py", 'if passes and short:', 'if False:', "short PASS runs not listed"),
+    ("M66", "host/suite_verdict.py", 'if recorded is None and provenance != "legacy":', 'if False:', "missing ledger hash accepted"),
+    ("M68", "host/supervised_campaign.py", "        return 130", "        return 0", "interrupt reported as success"),
     ("M65", "host/chaoslab_cli.py", '        return 3\n    try:\n        if args.suite', '        return 0\n    try:\n        if args.suite', "refusal exits 0"),
 ]
 MUTANTS = [m for m in MUTANTS if m[2] is not None]
@@ -66,9 +67,16 @@ EQUIVALENT = {}
 
 
 def copy_repo(dest):
-    def ignore(directory, names):
-        return [n for n in names if n in SKIP or n.endswith(".pyc")]
-    shutil.copytree(ROOT, dest, ignore=ignore, symlinks=True)
+    """Copy what a fresh clone would hold: every tracked file plus new files that are not ignored (never scratch results)."""
+    listing = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
+                             capture_output=True, check=True).stdout.decode().split("\0")
+    for name in sorted(set(filter(None, listing))):
+        source = ROOT / name
+        if not source.is_file() and not source.is_symlink():
+            continue                      # removed from the working tree, not yet committed
+        target = Path(dest) / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target, follow_symlinks=False)
 
 
 def run_suite(repo):

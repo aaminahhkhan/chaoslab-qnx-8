@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = [ROOT / "README.md"] + sorted((ROOT / "docs").glob("*.md"))
 PREFIXES = ("evidence/", "docs/", "host/", "scripts/", "target/", "targets/", "spec/", ".github/")
-NOT_YET = {"docs/contest-rules.txt"}   # the owner pastes this file
+NOT_YET = set()
 
 
 class DocLinkTests(unittest.TestCase):

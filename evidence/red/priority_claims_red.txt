@@ -1,0 +1,4 @@
+# Red: the same check run against the document as committed in 5a1ee1d (before the correction)
+expected sentence in document: False
+document said: a supervisor at priority 60, an injector at 45, the motor and robot at 25
+RESULT: FAIL (document did not match the program sources)

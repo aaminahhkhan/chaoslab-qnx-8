@@ -187,3 +187,13 @@ class HpStaticFallbackTests(unittest.TestCase):
         ifs = (RECIPE / "snippets" / "ifs_files.type_hp800g1").read_text()
         self.assertIn("hp-net-fixup.sh=local/misc_files/hp-net-fixup.sh", ifs)
         self.assertIn("hp-network.conf=local/misc_files/hp-network.conf", ifs)
+
+
+class HpReachCheckTests(unittest.TestCase):
+    """Sixth boot: the HP has its fixed address but the laptop cannot reach it. The status page must show whether the HP itself can reach the
+    router (gateway from network.conf), so one photo separates 'router blocks the HP' from 'router blocks the laptop'."""
+    def test_netcheck_pings_the_gateway_from_the_conf_and_shows_the_arp_table(self):
+        text = "\n".join(l.split("#", 1)[0] for l in (RECIPE / "misc" / "hp-netcheck.sh").read_text().splitlines())
+        for need in (". /proc/boot/hp-network.conf", "ping -c 1", "$HP_GATEWAY", "arp -an"):
+            self.assertIn(need, text)
+        self.assertNotRegex(text, r"\b192\.168\.\d+\.\d+\b")

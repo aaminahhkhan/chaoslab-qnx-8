@@ -1,0 +1,20 @@
+# Red: ledger hash must be required (run before the fix to host/suite_verdict.py check_ledger)
+# command: python3 -m unittest discover -s tests -p test_ledger_trust.py (from host/)
+.FF.......
+======================================================================
+FAIL: test_a_run_without_a_recorded_hash_is_refused (test_ledger_trust.LedgerHashTests.test_a_run_without_a_recorded_hash_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_ledger_trust.py", line 103, in test_a_run_without_a_recorded_hash_is_refused
+    with self.assertRaises(sv.InfraError) as caught:
+AssertionError: InfraError not raised
+======================================================================
+FAIL: test_a_run_without_completion_record_is_refused (test_ledger_trust.LedgerHashTests.test_a_run_without_completion_record_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_ledger_trust.py", line 110, in test_a_run_without_completion_record_is_refused
+    with self.assertRaises(sv.InfraError) as caught:
+AssertionError: InfraError not raised
+----------------------------------------------------------------------
+Ran 10 tests in 0.538s
+FAILED (failures=2)

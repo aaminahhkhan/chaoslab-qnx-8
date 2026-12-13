@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_netcheck_pings_the_gateway_from_the_conf_and_shows_the_arp_table (tests.test_hp_image.HpReachCheckTests.test_netcheck_pings_the_gateway_from_the_conf_and_shows_the_arp_table)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_hp_image.py", line 198, in test_netcheck_pings_the_gateway_from_the_conf_and_shows_the_arp_table
+    self.assertIn(need, text)
+AssertionError: '. /proc/boot/hp-network.conf' not found in '\n\n\nexport PATH=$PATH:/proc/boot:/system/bin:/system/xbin:/system/sbin\nwaitfor /system/bin/ifconfig 180\nwaitfor /dev/pipe 180      \nn=0\nwhile [ $n -lt 180 ]; do\n    print -n "\\033[2J\\033[H"\n    echo "=== HP NETWORK CHECK $n  $(date) ==="\n    echo "--- em0 (address line starts with inet; status active = cable ok):"\n    ifconfig em0 2>&1 | grep -E "ether|inet |status|No such|not found" | cut -c1-78\n    echo "--- running (want io-sock, dhcpcd, sshd):"\n    pidin ar 2>&1 | grep -E "io-sock|dhcpcd|sshd" | grep -v grep | cut -c1-60\n    echo "--- last network log lines:"\n    slog2info 2>&1 | grep -iE "em0|dhcp|io-sock|link|if_up" | tail -5 | sed -e "s/^.*slog *[0-9]* *//" | cut -c1-78\n    echo "--- fixed-address helper log:"\n    tail -3 /dev/shmem/hp-net-fixup.log 2>&1 | cut -c1-78\n    n=$((n+1))\n    sleep 10\ndone'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

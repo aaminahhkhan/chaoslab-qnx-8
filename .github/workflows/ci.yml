@@ -19,4 +19,4 @@ jobs:
         run: python3 scripts/claims_check_docs.py
       - name: Code freeze check (only when the tag exists)
         run: |
-          if git rev-parse -q --verify refs/tags/code-freeze >/dev/null; then python3 scripts/freeze_check.py; else echo "no code-freeze tag yet"; fi
+          if git rev-parse -q --verify refs/tags/code-freeze >/dev/null; then python3 scripts/check_freeze.py; else echo "no code-freeze tag yet"; fi

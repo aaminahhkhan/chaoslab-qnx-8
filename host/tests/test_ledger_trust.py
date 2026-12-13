@@ -98,9 +98,18 @@ class LedgerHashTests(unittest.TestCase):
             sv.evaluate_run(run, BUILDS, 30)
         self.assertIn("SHA-256", str(caught.exception))
 
-    def test_a_run_without_a_recorded_hash_says_so(self):
+    def test_a_run_without_a_recorded_hash_is_refused(self):
         run, _ = h1_run(record_hash=False)
-        self.assertEqual(sv.evaluate_run(run, BUILDS, 30)["ledger"]["hash"], "not recorded")
+        with self.assertRaises(sv.InfraError) as caught:
+            sv.evaluate_run(run, BUILDS, 30)
+        self.assertIn("SHA-256", str(caught.exception))
+
+    def test_a_run_without_completion_record_is_refused(self):
+        run, _ = h1_run()
+        (run / "completion.json").unlink()
+        with self.assertRaises(sv.InfraError) as caught:
+            sv.evaluate_run(run, BUILDS, 30)
+        self.assertIn("completion.json", str(caught.exception))
 
     def test_the_report_states_both_checks(self):
         run, _ = h1_run()
