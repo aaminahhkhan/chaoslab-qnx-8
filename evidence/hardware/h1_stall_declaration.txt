@@ -1,0 +1,11 @@
+DECLARATION, written 2026-12-13T16:14:38Z UTC, BEFORE the run. Allowed by the other session ("declare first, keep it separate").
+
+Question: do the PC's false trips of the heater (fixed build) line up with long beat-file writes to the USB stick, seen INSIDE the trials themselves? (The earlier probe measured stalls outside the trials; the memory runs showed 0 false trips in 90. This run looks for direct evidence in the failing trials.)
+Changed target: heater with a feeder that logs every beat write slower than 10 ms ("WRITE_STALL beat=N ms=X" in feeder.log). The beat and safe files stay on /tmp, the USB stick, exactly as in the first two PC runs. Rules file targets/h1_heater/h1_heater_stall.toml, sha256 4b35b7b721c888076127a76fc6d052ec72354c9da71152d5d958c667619df0f3. The guard, rules, limits and fault scenarios are the original ones; the feeder only gains the timing and the log line (diff in h1_stall_source_diff.txt; host test test_h1_stall_target.py). Original h1_heater.toml (69673375...) unchanged.
+Run: 30 trials per build, seed 5, adapter level 1, real PC, one run. Not rerun whatever happens.
+How the result is read (fixed before the run):
+ - For every fixed-build (guard_fast) trial, list the largest WRITE_STALL in feeder.log and whether the trial false-tripped (no_false_trip FAIL).
+ - SUPPORTS the stick cause: every false-tripped trial has a logged stall of 25 ms or more (the guard trips after 25 ms without a new beat), and trials without a false trip have none of 25 ms or more.
+ - DOES NOT SUPPORT it: a false-tripped trial with no stall of 25 ms or more in its log, or if there are no false trips at all (then nothing is shown either way and that is reported as such).
+ - Mixed results are reported as mixed. The added logging could itself change timing slightly; a result can differ from the earlier PC runs and that is reported, not tuned away.
+This run is a separate setup, never merged with the earlier PC runs, labelled "heater with feeder stall logging, diagnostic run". No limits or rules are changed.

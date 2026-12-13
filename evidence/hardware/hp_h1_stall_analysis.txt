@@ -1,0 +1,9 @@
+guard_fast: 30 trials, false trips 3, trials with a stall >= 25 ms 5; reading by the declared rule: MIXED
+  scenario 1 kill p10 jitter 0: stop FAIL (50.156575 ms), no_false_trip PASS, stalls logged 0, longest 0.00 ms
+  scenario 10 freeze p10 jitter 1000: stop PASS (25.049688 ms), no_false_trip PASS, stalls logged 1, longest 29.16 ms
+  scenario 13 kill p10 jitter 4000: stop PASS (17.051256 ms), no_false_trip PASS, stalls logged 1, longest 25.00 ms
+  scenario 17 freeze p49 jitter 4000: stop INCONCLUSIVE (None ms), no_false_trip FAIL, stalls logged 1, longest 231.65 ms
+  scenario 23 freeze p49 jitter 8000: stop INCONCLUSIVE (None ms), no_false_trip FAIL, stalls logged 1, longest 32.35 ms
+  scenario 24 freeze p10 jitter 4185: stop INCONCLUSIVE (None ms), no_false_trip FAIL, stalls logged 1, longest 26.41 ms
+guard_slow: 30 trials, false trips 0, trials with a stall >= 25 ms 8; reading by the declared rule: NOTHING SHOWN
+

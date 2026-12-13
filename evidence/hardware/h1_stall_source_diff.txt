@@ -1,0 +1,18 @@
+12a13,14
+> #include <stdint.h>
+> #include <sys/syspage.h>
+15a18
+> #define STALL_LOG_MS 10.0   /* diagnostic copy: log every beat write that takes longer than this */
+39a43
+>         const uint64_t before = ClockCycles();
+40a45,46
+>         const double took_ms = (double)(ClockCycles() - before) / ((double)SYSPAGE_ENTRY(qtime)->cycles_per_sec / 1000.0);
+>         if (took_ms > STALL_LOG_MS) { printf("WRITE_STALL beat=%lu ms=%.3f\n", beat, took_ms); fflush(stdout); }
+8c8
+< name = "h1_heater"
+---
+> name = "h1_heater_stall"
+23c23
+< source = "feeder.c"
+---
+> source = "feeder_stall.c"

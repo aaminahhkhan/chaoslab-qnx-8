@@ -54,5 +54,11 @@ for build in ("guard_slow", "guard_fast"):
     print(f"- {build}: {len(r)} trials; stop PASS {stop.count('PASS')} FAIL {stop.count('FAIL')} INCONCLUSIVE {stop.count('INCONCLUSIVE')}; false trips {sum(x['no_false_trip'] == 'FAIL' for x in r)}; errored trials {sum(1 for x in r if x.get('error'))}")
 PY
 done
+echo
+echo "# Heater with feeder stall logging, diagnostic run (PC only, beat file on the USB stick)"
+echo
+echo "Separate rules file (h1_heater_stall.toml), not comparable with the runs above and not ranked. Declared before the run; reading rule fixed in advance. Output of host/h1_stall_analysis.py (guard_fast part):"
+echo
+sed -n "/^guard_fast/,/^guard_slow/p" evidence/hardware/hp_h1_stall_analysis.txt | grep -v "^guard_slow" | sed 's/^/    /'
 } > "$out"
 echo "wrote $out"

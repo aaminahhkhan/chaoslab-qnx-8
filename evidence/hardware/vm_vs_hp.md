@@ -431,3 +431,15 @@ Run folder hp_runs/h1_shm_diagnostic_2:
 Run folder hp_runs/h1_shm_diagnostic_3:
 - guard_slow: 30 trials; stop PASS 0 FAIL 30 INCONCLUSIVE 0; false trips 0; errored trials 0
 - guard_fast: 30 trials; stop PASS 30 FAIL 0 INCONCLUSIVE 0; false trips 0; errored trials 0
+
+# Heater with feeder stall logging, diagnostic run (PC only, beat file on the USB stick)
+
+Separate rules file (h1_heater_stall.toml), not comparable with the runs above and not ranked. Declared before the run; reading rule fixed in advance. Output of host/h1_stall_analysis.py (guard_fast part):
+
+    guard_fast: 30 trials, false trips 3, trials with a stall >= 25 ms 5; reading by the declared rule: MIXED
+      scenario 1 kill p10 jitter 0: stop FAIL (50.156575 ms), no_false_trip PASS, stalls logged 0, longest 0.00 ms
+      scenario 10 freeze p10 jitter 1000: stop PASS (25.049688 ms), no_false_trip PASS, stalls logged 1, longest 29.16 ms
+      scenario 13 kill p10 jitter 4000: stop PASS (17.051256 ms), no_false_trip PASS, stalls logged 1, longest 25.00 ms
+      scenario 17 freeze p49 jitter 4000: stop INCONCLUSIVE (None ms), no_false_trip FAIL, stalls logged 1, longest 231.65 ms
+      scenario 23 freeze p49 jitter 8000: stop INCONCLUSIVE (None ms), no_false_trip FAIL, stalls logged 1, longest 32.35 ms
+      scenario 24 freeze p10 jitter 4185: stop INCONCLUSIVE (None ms), no_false_trip FAIL, stalls logged 1, longest 26.41 ms
