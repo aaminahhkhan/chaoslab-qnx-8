@@ -1,0 +1,8 @@
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+/home/amina/chaoslab-qnx/results/runs/q5b/navmotor_1/supervised_d7_uex2pjrl
+motor_buggy  FAIL         (expected: bug detected) PASS=0 FAIL=49 INCONCLUSIVE=1
+motor_fixed  PASS         PASS=50 FAIL=0 INCONCLUSIVE=0
+headline: planted bug detected in motor_buggy: R1 FAIL 49/49 decided trials (95% lower bound on detection 94.07%), as expected; motor_fixed: R1 PASS 50/50 decided trials (95% upper bound on failures 5.82%); R2 PASS 38/38 loaded trials (95% upper bound on failures 7.58%); build verdict PASS
+exit code 1  (limits sha256 8d45ec702e3c…)

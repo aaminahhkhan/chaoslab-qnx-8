@@ -476,3 +476,11 @@ class FaultScriptTests(unittest.TestCase):
 
     def test_sigint_is_not_left_ignored(self):
         self.assertIn("signal.SIGINT, signal.SIG_DFL", self.SCRIPT.read_text())
+
+    def test_reboot_case_uses_the_reboot_flag_and_proves_the_reboot(self):
+        text = self.SCRIPT.read_text()
+        self.assertIn("shutdown -S reboot", text)       # QNX `shutdown -b` powers OFF; never use it
+        self.assertNotRegex(text, r"shutdown\s+-\w*b")
+        self.assertNotRegex(text, r"(?m)^\s*qrun \"reboot\"")   # the guest has no `reboot` command
+        self.assertIn("/dev/shmem/q4_boot_marker", text)  # RAM marker: it is gone only if the guest really restarted
+        self.assertIn("INCONCLUSIVE: the guest did not reboot", text)

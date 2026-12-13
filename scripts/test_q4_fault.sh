@@ -46,8 +46,10 @@ case "$fault" in
         qrun "dd if=/dev/zero of=/tmp/q4fill bs=1024 count=104000 2>/dev/null; df -k /tmp | tail -1" > "$run/injection.txt" 2>&1
         ;;
     reboot)
-        qrun "reboot" > "$run/injection.txt" 2>&1 || :
-        echo "in-guest reboot issued" >> "$run/injection.txt"
+        # A marker in RAM (/dev/shmem) disappears only if the guest really restarts. The shutdown flag that means "do not reboot" powers the guest off; never use it.
+        qrun "touch /dev/shmem/q4_boot_marker && test -e /dev/shmem/q4_boot_marker" > "$run/injection.txt" 2>&1 || { echo "INCONCLUSIVE: no boot marker could be written"; kill "$cl" 2> /dev/null; exit 2; }
+        qrun "shutdown -S reboot" >> "$run/injection.txt" 2>&1 || :
+        echo "in-guest reboot issued (shutdown -S reboot)" >> "$run/injection.txt"
         ;;
     *) echo "unknown fault $fault"; exit 3 ;;
 esac
@@ -58,6 +60,11 @@ if [ "$fault" = reboot ]; then   # wait (at most 180 s) for the guest to answer 
     up=0
     for _ in $(seq 1 90); do qrun true > /dev/null 2>&1 && { up=1; break; }; sleep 2; done
     echo "guest back after reboot: $up" >> "$run/injection.txt"
+    if [ "$up" = 1 ] && qrun "test -e /dev/shmem/q4_boot_marker" > /dev/null 2>&1; then
+        echo "INCONCLUSIVE: the guest did not reboot (the RAM boot marker survived), so this run proves nothing about a reboot" | tee -a "$run/injection.txt"
+        exit 2
+    fi
+    echo "boot marker gone: the guest really restarted" >> "$run/injection.txt"
 fi
 # What the fault left on the guest, recorded before it is cleaned up.
 qrun 'pidin ar | grep -E "motor|nav|hog|chaoslab_|inject" | grep -v grep; ls -d /tmp/chaoslab-matrix-* /tmp/supervised_* 2>/dev/null; df -k /tmp | tail -1' > "$run/guest_after.txt" 2>&1 || :

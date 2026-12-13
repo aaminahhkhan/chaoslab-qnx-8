@@ -1,0 +1,20 @@
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+/home/amina/chaoslab-qnx/results/runs/q5/navmotor_1/supervised_d7_ginymfvv
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/supervised_campaign.py", line 265, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/amina/chaoslab-qnx/host/supervised_campaign.py", line 221, in main
+    record_environment(env_path)
+  File "/home/amina/chaoslab-qnx/host/run_fingerprint.py", line 111, in record_environment
+    identity = checked_remote("set -e; uname -a; pidin info; df -k /tmp")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/run_fingerprint.py", line 41, in checked_remote
+    result.check_returncode()
+  File "/usr/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['ssh', '-p', '2226', '-o', 'StrictHostKeyChecking=accept-new', '-o', 'ConnectTimeout=10', 'root@127.0.0.1', 'export PATH=/system/bin:/proc/boot:/usr/bin:/bin; set -e; uname -a; pidin info; df -k /tmp']' returned non-zero exit status 255.
+INFRASTRUCTURE ERROR: The campaign process exited with code 1 before it finished the run (no completion record); its own output above says why (the guest, the QMP socket and the SSH key are the usual causes)
+exit code 3  (rules file sha256 e6e5b6791657…)

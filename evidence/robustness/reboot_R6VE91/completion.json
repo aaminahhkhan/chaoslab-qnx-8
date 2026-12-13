@@ -1,0 +1,10 @@
+{
+  "attempts": 60,
+  "qualified": false,
+  "resumed_rows": 0,
+  "quarantined_bytes": 0,
+  "interrupted_attempts": 0,
+  "rules_sha256": "e6e5b6791657d5c823b0fd5c3420186a9e9148510dc4109fd099ca14cfb8cadd",
+  "results_sha256": "5f0b509fe32efe4bd92cc59103f9b5653fba03e5c1812ef47abbcccbfad5b0b9",
+  "limits_sha256": "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec"
+}

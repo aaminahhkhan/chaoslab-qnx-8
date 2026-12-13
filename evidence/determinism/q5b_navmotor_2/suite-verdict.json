@@ -1,0 +1,83 @@
+{
+  "adapter_level": 1,
+  "builds": [
+    "motor_buggy",
+    "motor_fixed"
+  ],
+  "cases": 50,
+  "counts": {
+    "motor_buggy": {
+      "FAIL": 50,
+      "INCONCLUSIVE": 0,
+      "PASS": 0
+    },
+    "motor_fixed": {
+      "FAIL": 0,
+      "INCONCLUSIVE": 0,
+      "PASS": 50
+    }
+  },
+  "exit_code": 1,
+  "expectation": {
+    "motor_buggy": "expected: bug detected"
+  },
+  "headline": "planted bug detected in motor_buggy: R1 FAIL 50/50 decided trials (95% lower bound on detection 94.18%), as expected; motor_fixed: R1 PASS 50/50 decided trials (95% upper bound on failures 5.82%); R2 PASS 38/38 loaded trials (95% upper bound on failures 7.58%); build verdict PASS",
+  "ledger": {
+    "hash": "verified",
+    "rederived_rows": 100,
+    "results_sha256": "e08b0fa8dc09f1d275a05513e3fcbb49918baa174f540e4b52f95c692a05eedc",
+    "skipped_error_rows": 0
+  },
+  "ledger_path": "results/runs/q5b/navmotor_2/supervised_d7_g2x7r6dv/results.jsonl",
+  "limits_sha256": "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec",
+  "measures": {
+    "motor_buggy": {
+      "R1": {
+        "FAIL": 50,
+        "INCONCLUSIVE": 0,
+        "PASS": 0
+      },
+      "R2": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 38
+      },
+      "actuator_R1": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 50
+      }
+    },
+    "motor_fixed": {
+      "R1": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 50
+      },
+      "R2": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 38
+      },
+      "actuator_R1": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 50
+      }
+    }
+  },
+  "roles": {
+    "motor_buggy": "planted-bug",
+    "motor_fixed": "candidate"
+  },
+  "rules_provenance": "recorded",
+  "rules_sha256": "e6e5b6791657d5c823b0fd5c3420186a9e9148510dc4109fd099ca14cfb8cadd",
+  "seed": 11,
+  "seed_changes_scenarios": true,
+  "suite": "safety",
+  "target": "navmotor",
+  "verdicts": {
+    "motor_buggy": "FAIL",
+    "motor_fixed": "PASS"
+  }
+}

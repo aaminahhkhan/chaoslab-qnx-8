@@ -45,4 +45,13 @@ sigint_RUL2SO   Real Ctrl-C style SIGINT after 33 rows: exit 130 with a Python K
                 (sha256 compared), 003.interrupted-1 kept with guest.tar, old deployment manifest renamed *.before-resume-1.
                 `chaoslab live --run DIR --once` and `chaoslab report --run DIR --cases 30` both work on that resumed folder (exit 0, nothing broke on 003.interrupted-1).
 Known weakness (not fixed): SIGINT is not handled gracefully. The campaign dies with a Python traceback (resume still worked). phase_c_d7.lock stays in the out folder after every run, interrupted or not.
-Reboot: scripts/test_q4_fault.sh reboot is written and its shell syntax and case are tested, but it was NOT RUN. It restarts the owner's guest VM, so it waits for the owner's OK.
+Guest reboot (owner said yes; method: in-guest `shutdown -S reboot`; QEMU PID 5083 stayed up):
+reboot_pZTR2Z   FIRST ATTEMPT, a no-op, kept: the guest has no `reboot` command ("cannot execute"), nothing restarted, the run finished 60 rows normally, yet the script printed
+                "guest back after reboot: 1". Script bug (it could not tell). Fix, red first (evidence/red/robustness_reboot_proof_red.txt): the script now writes a marker in RAM
+                (/dev/shmem/q4_boot_marker) and reports INCONCLUSIVE (exit 2) if the marker survives; it uses `shutdown -S reboot` (QNX `shutdown -b` powers OFF, never used).
+reboot_R6VE91   REAL reboot after row 33, DELAY=1.5 (inside trial 34): ssh closed by the guest, RAM marker gone (the guest really restarted), guest answered ssh again by itself.
+                1 errored row (34, motor_fixed), counted INCONCLUSIVE; trials 35 to 60 ran normally after the guest was back; 60 rows, first 33 rows unchanged (prefix check OK);
+                motor_buggy FAIL 30/30 (expected), motor_fixed INCONCLUSIVE (29 PASS, 1 errored): no PASS from a run that lost a trial. Exit 1. FAULT_RUN_OK.
+                The rebooted trial's folder stayed on /data (persistent) and was removed by hand afterwards (it was this run's own). No resume was needed here because the campaign
+                survived (the ssh error is recorded as a normal errored trial); a reboot that also ends the campaign is the SIGKILL/resume case above.
+All five faults now have a live run: ssh drop, SIGKILL, SIGINT, disk full, guest reboot.

@@ -1,0 +1,15 @@
+{
+  "declared_before_any_run": true,
+  "date": "2026-12-13",
+  "question": "Does one seed give the same scenario list and the same per-build verdicts when the same run is made twice on the real guest?",
+  "runs": [
+    {"name": "h1", "target": "targets/h1_heater/h1_heater.toml", "seed": 5, "cases": 30, "repeats": 2, "why_cases": "the rules file's min_trials; the fixed grid has 24 scenarios, so 6 come from the seed"},
+    {"name": "navmotor", "target": "targets/navmotor.toml", "seed": 11, "cases": 50, "repeats": 2, "why_cases": "above min_trials 30 and above the fixed grid of 40, so 10 scenarios come from the seed (30 cases would be grid only)"}
+  ],
+  "rules": [
+    "runs are made one after the other, never at the same time, with the guest idle before each",
+    "every run is kept; a difference or an errored trial is reported as found, nothing is rerun to make it agree",
+    "per-trial timing values are expected to differ and are not compared; only scenario list, ledger order and per-build verdicts"
+  ],
+  "judged_by": "scripts/determinism_check.py (host/tests/test_determinism.py), files only"
+}

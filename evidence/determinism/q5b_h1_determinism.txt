@@ -1,0 +1,2 @@
+{"builds": ["guard_slow", "guard_fast"], "scenarios": 30, "seed": 5, "verdicts_a": {"guard_fast": "PASS", "guard_slow": "FAIL"}, "verdicts_b": {"guard_fast": "PASS", "guard_slow": "FAIL"}}
+DETERMINISM_OK

@@ -1,0 +1,4 @@
+Connection to 127.0.0.1 closed by remote host.
+in-guest reboot issued (shutdown -S reboot)
+guest back after reboot: 1
+boot marker gone: the guest really restarted

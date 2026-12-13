@@ -1,0 +1,4 @@
+FAIL: test_reboot_case_uses_the_reboot_flag_and_proves_the_reboot (tests.test_robustness.FaultScriptTests.test_reboot_case_uses_the_reboot_flag_and_proves_the_reboot)
+AssertionError: 'shutdown -S reboot' not found in '#!/usr/bin/env bash\n# Q4: inject one infrastructure fault into a running `chaoslab run` on the real guest and judge the result from files.\n# Usage:
+Ran 4 tests in 0.004s
+FAILED (failures=1)

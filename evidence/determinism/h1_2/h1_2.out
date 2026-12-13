@@ -1,0 +1,40 @@
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+/home/amina/chaoslab-qnx/results/runs/q5/h1_2/supervised_d7_326456w5
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/supervised_campaign.py", line 254, in main
+    settle_after_error(out, row)
+  File "/home/amina/chaoslab-qnx/host/supervised_campaign.py", line 119, in settle_after_error
+    clear_orphans(out, run("pidin ar"), run)
+                       ^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/supervised_campaign.py", line 41, in checked
+    reply.check_returncode()
+  File "/usr/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['ssh', '-p', '2226', '-o', 'StrictHostKeyChecking=accept-new', '-o', 'ConnectTimeout=10', 'root@127.0.0.1', 'export PATH=/system/bin:/proc/boot:/usr/bin:/bin; pidin ar']' returned non-zero exit status 255.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/supervised_campaign.py", line 265, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/amina/chaoslab-qnx/host/supervised_campaign.py", line 196, in main
+    with (root / "phase_c_d7.lock").open("a") as lock, ExitStack() as cleanup:
+  File "/usr/lib/python3.12/contextlib.py", line 610, in __exit__
+    raise exc_details[1]
+  File "/usr/lib/python3.12/contextlib.py", line 595, in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 478, in _exit_wrapper
+    callback(*args, **kwds)
+  File "/home/amina/chaoslab-qnx/host/guest_storage.py", line 66, in archive_deployment
+    _archive({name}, output / "deployment.tar", expected)
+  File "/home/amina/chaoslab-qnx/host/guest_storage.py", line 75, in _archive
+    result.check_returncode()
+  File "/usr/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['ssh', '-p', '2226', '-o', 'StrictHostKeyChecking=accept-new', '-o', 'ConnectTimeout=10', 'root@127.0.0.1', 'export PATH=/system/bin:/proc/boot:/usr/bin:/bin; tar -cf - -C /tmp supervised_d7_326456w5']' returned non-zero exit status 255.
+INFRASTRUCTURE ERROR: The campaign process exited with code 1 before it finished the run (no completion record); its own output above says why (the guest, the QMP socket and the SSH key are the usual causes)
+exit code 3  (rules file sha256 69673375ecd5…)

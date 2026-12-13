@@ -1,0 +1,2 @@
+{"builds": ["motor_buggy", "motor_fixed"], "scenarios": 50, "seed": 11, "verdicts_a": {"motor_buggy": "FAIL", "motor_fixed": "PASS"}, "verdicts_b": {"motor_buggy": "FAIL", "motor_fixed": "PASS"}}
+DETERMINISM_OK

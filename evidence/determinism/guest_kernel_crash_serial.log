@@ -1,0 +1,68 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+---> Mounting file systems
+
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:23
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+# 
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+---> Mounting file systems
+
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:23
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+Shutdown[1] S/C/F=5/4/3 C/D=ffff800000002050/ffff8000000e20c0 kernel persona
+QNX Version 8.0.0 Release 2026/10/30-09:10:05EDT KSB:ffff800005ca1000
+[0]PID-TID=1-3 P/T FL=09011001/00000000 S:02 M FL=00006003/00000000 S:02 "/proc/boot/procnto-smp-instr"
+[0]ASPACE PID=31883285 PF=49000400 "proc/boot/sh"
+[1]PID-TID=31911958-1 P/T FL=49020084/00000000 S:02 M FL=00000013/00000000 S:02 "tmp/supervised_d7_326456w5/feeder"
+[1]ASPACE PID=31883285 PF=49000400 "proc/boot/sh"
+x86_64 context[ffff800005ca1ea8]:
+0000: ffff800005ca1b60 ffff800005bd2040 0000000000000002 ffff800005ca1ea8
+0020: 0000000050525020 ffff800005ca1df0 ffff800005bd2000 ffff800005bd2040
+0040: ffff800005ca1b28 0000000050525020 0000000000001246 ffff800005b1a390
+0060: ffff800005ca1b60 0000000000000004 0000000040000000 ffff80000006c6fe
+0080: 0000000000000020 0000000000001297 ffff800005ca1b08 0000000000000028
+instruction[ffff80000006c6fe] (nto_process@1134):
+eb 0a 3e fe 0a 00 00 80 ff ff 6e 04 90 0f 1f 44 00 00 f6 43 04 10 74 6a 66 83 
+stack[ffff800005ca1b08]:
+0000:>ffff800005ca1df0 0000000000000002 ffff800005ca1df0 ffff800005ca1b60
+0020: ffff800005ca1b58 ffff800000065e60 ffff800004e859c0 ffff800005ca1dc0
+0040: ffff800004e859c0 ffff800005ca1dc0 ffff800004e8dfa0
