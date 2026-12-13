@@ -1,7 +1,7 @@
 {
   "c_equivalent": 2,
-  "c_killed": 14,
-  "c_mutants": 16,
+  "c_killed": 19,
+  "c_mutants": 21,
   "ledgers_checked": 15,
   "ledgers_ok": 15,
   "limits_sha256": "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec",

@@ -1,0 +1,10 @@
+{
+  "declared_before_the_run": true,
+  "declared_at_utc": "2026-12-13T15:36:38Z",
+  "question": "Why did 3 of 1200 trials in the R6 overhead run end with FIXTURE_ERROR not_running_at_fault (the actuator was not running when the fault was injected), and does it happen again with the fixture now reporting mode, stop cause and clocks?",
+  "command": "bash scripts/test_phase_d_overhead.sh 400   (from a clean copy of the current commit; same script, same seeded schedule, margin 1.0 ms, as the earlier R6 runs)",
+  "what_is_new": "target/tests/flight_fault.c prints the actuator mode, the stop cause and both clocks in the error line (changed after the first run; the window rerun already used it).",
+  "reading": "Errors are counted and kept; the overhead verdict follows the script's own rule (any error keeps INCONCLUSIVE). If an error appears, its stop cause decides the next step: CAUSE_SUPERVISOR or CAUSE_HEARTBEAT before the fault points to a stalled controller or supervisor tick (host or guest stall); anything else points to the fixture. No rerun to remove errors, no change of margins or rules.",
+  "host_conditions": "no other heavy work on the laptop during the run (HP session agreed); the VM is the only user of the QEMU guest; I run nothing else on the guest.",
+  "limits": "Virtual-machine timing. The cause may stay unknown; that is then the result."
+}

@@ -133,6 +133,8 @@ class SupervisorMutantTests(unittest.TestCase):
     def test_runner_reads_the_script_words_exactly(self):
         self.assertEqual(self._run(0, "INDEPENDENT_VERDICT PASS\n").tests_passed, True)
         self.assertEqual(self._run(1, "INDEPENDENT_VERDICT FAIL\n").tests_passed, False)
+        self.assertEqual(self._run(2, "INDEPENDENT_VERDICT FAIL\n").tests_passed, False)    # the audit tool's own failing status
+        self.assertEqual(self._run(0, "INDEPENDENT_VERDICT FAIL\n").kind, "infrastructure")   # marker and status must agree
         self.assertEqual(self._run(3, "BUILD_FAILED safety_supervisor\n").kind, "build_failed")
         self.assertEqual(self._run(1, "no marker, ssh died\n").kind, "infrastructure")
         self.assertEqual(self._run(0, "INDEPENDENT_VERDICT FAIL INDEPENDENT_VERDICT PASS").kind, "infrastructure")

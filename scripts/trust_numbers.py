@@ -17,6 +17,7 @@ def numbers():
     py_before = json.loads((ROOT / "evidence/mutation/before.json").read_text())["summary"]
     py_after = json.loads((ROOT / "evidence/mutation/after_audit_fixes.json").read_text())["summary"]
     c = json.loads((ROOT / "evidence/c_mutation/after_final.json").read_text())
+    sup = json.loads((ROOT / "evidence/c_mutation/supervisor_after_fix.json").read_text())   # supervisor mutants, run separately
     c_equiv = sum(1 for r in c["results"] if r["verdict"] == "EQUIVALENT")
     red = [p for p in (ROOT / "evidence/red").iterdir() if p.is_file() and p.name != "README.txt"]
     return {
@@ -24,7 +25,7 @@ def numbers():
         "ledgers_checked": len(ledgers), "ledgers_ok": len(ok), "rows_rederived": rederived,
         "py_mutants_before": sum(py_before.values()), "py_killed_before": py_before["KILLED"], "py_survived_before": py_before["SURVIVED"],
         "py_mutants_after": sum(py_after.values()), "py_killed_after": py_after["KILLED"], "py_survived_after": py_after["SURVIVED"],
-        "c_mutants": c["total"], "c_killed": c["killed"], "c_equivalent": c_equiv,
+        "c_mutants": c["total"] + sup["total"], "c_killed": c["killed"] + sup["killed"], "c_equivalent": c_equiv,
         "red_files": len(red),
     }
 
@@ -52,7 +53,7 @@ New rules and fixes are committed with the failing output in `evidence/red/` ({r
 ## The checkers were mutation-tested
 
 Python checkers: the first set of {py_mutants_before} planted defects had {py_killed_before} caught and {py_survived_before} missed; the set was then extended and, after adding tests, {py_killed_after} of {py_mutants_after} are caught and {py_survived_after} survive (`evidence/mutation/`). The mutants were chosen by the project, not by an outside party.
-C code: {c_mutants} planted defects run on the real QNX guest, {c_killed} caught and {c_equivalent} explained as equivalent by reasoning only (`evidence/c_mutation/`). There are no C mutants for the safety supervisor.
+C code: {c_mutants} planted defects run on the real QNX guest, {c_killed} caught and {c_equivalent} explained as equivalent by reasoning only (`evidence/c_mutation/`). They include five for the safety supervisor and its freshness check; the injector-lease branch and the heartbeat-frame checks have no mutant.
 
 ## Failures that were kept
 

@@ -4,3 +4,7 @@ FAIL: test_supervisor_files_are_covered_by_the_supervisor_runner (test_c_mutatio
 FAIL: test_the_guest_script_builds_from_the_folder_it_is_given_and_reports_its_outcome_in_words (test_c_mutation_check.SupervisorMutantTests.test_the_guest_script_builds_from_the_folder_it_is_given_and_reports_its_outcome_in_words)
 Ran 17 tests in 0.151s
 FAILED (failures=3)
+# Red: the first guest run of the supervisor mutants reported INFRASTRUCTURE for 4 of 5 because a failing audit exits with status 2, not 1; test written before the fix:
+FAIL: test_runner_reads_the_script_words_exactly (test_c_mutation_check.SupervisorMutantTests.test_runner_reads_the_script_words_exactly)
+Ran 17 tests in 0.140s
+FAILED (failures=1)

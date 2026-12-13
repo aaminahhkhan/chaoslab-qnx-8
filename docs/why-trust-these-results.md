@@ -21,7 +21,7 @@ New rules and fixes are committed with the failing output in `evidence/red/` (72
 ## The checkers were mutation-tested
 
 Python checkers: the first set of 34 planted defects had 20 caught and 14 missed; the set was then extended and, after adding tests, 42 of 42 are caught and 0 survive (`evidence/mutation/`). The mutants were chosen by the project, not by an outside party.
-C code: 16 planted defects run on the real QNX guest, 14 caught and 2 explained as equivalent by reasoning only (`evidence/c_mutation/`). There are no C mutants for the safety supervisor.
+C code: 21 planted defects run on the real QNX guest, 19 caught and 2 explained as equivalent by reasoning only (`evidence/c_mutation/`). They include five for the safety supervisor and its freshness check; the injector-lease branch and the heartbeat-frame checks have no mutant.
 
 ## Failures that were kept
 

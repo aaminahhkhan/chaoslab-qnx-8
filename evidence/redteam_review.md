@@ -28,9 +28,9 @@ Evidence: `evidence/a2_real_ledger_rederivation.txt`, `evidence/mutation/after_f
 Open item or fix: the planted-defect tests cover the rule code, but no independent second implementation of the rules exists. Open.
 
 ### 6. The checkers are mutation-tested
-Objection: the defects were chosen by the project, and the C safety supervisor has no mutants.
+Objection: the defects were chosen by the project, and the C safety supervisor has only a few mutants.
 Evidence: `evidence/mutation/table_a1.txt`, `evidence/c_mutation/README.txt`.
-Open item or fix: two C mutants are called equivalent by reasoning only. Mutants for the supervisor and `supervision.h` are not written. Open.
+Open item or fix: two C mutants are called equivalent by reasoning only. Five mutants of the supervisor and `supervision.h` were all caught on the guest (`evidence/c_mutation/supervisor_after_fix.json`); the injector-lease branch, the heartbeat-frame checks and `supervision_parse_id` have no mutant and no test that would catch one. The project chose these defects itself. Open.
 
 ### 7. The limits are frozen
 Objection: the 50 ms and 5 ms limits are the project's own choice, not derived from a hazard analysis.

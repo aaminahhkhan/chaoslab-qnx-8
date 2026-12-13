@@ -1,0 +1,37 @@
+{
+  "exit_code": 0,
+  "killed": 5,
+  "results": [
+    {
+      "equivalent_reason": null,
+      "file": "target/supervision.h",
+      "id": "S01",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/safety_supervisor.c",
+      "id": "S02",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/safety_supervisor.c",
+      "id": "S03",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/safety_supervisor.c",
+      "id": "S04",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/safety_supervisor.c",
+      "id": "S05",
+      "verdict": "KILLED"
+    }
+  ],
+  "total": 5
+}

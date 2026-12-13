@@ -135,7 +135,7 @@ def guest_runner(mutant, work):
             return Outcome("build_failed")
         if len(verdict_lines) == 1 and verdict_lines[0] == "INDEPENDENT_VERDICT PASS" and proc.returncode == 0:
             return Outcome("built", tests_passed=True)
-        if len(verdict_lines) == 1 and verdict_lines[0] == "INDEPENDENT_VERDICT FAIL" and proc.returncode == 1:
+        if len(verdict_lines) == 1 and verdict_lines[0] == "INDEPENDENT_VERDICT FAIL" and proc.returncode not in (0, 3, 4):
             return Outcome("built", tests_passed=False)
         return Outcome("infrastructure")
     proc = subprocess.run(["bash", str(ROOT / "scripts/test_q2_resmgr_fuzz.sh")], cwd=ROOT, env=env, capture_output=True, text=True, timeout=900)

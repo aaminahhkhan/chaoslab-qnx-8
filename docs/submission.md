@@ -57,5 +57,5 @@ Every number above and in the README comes from a saved file. The test `host/tes
 | Real PC heater fixed build false trips | `5 false trips in 60` | `evidence/hardware/HP_REAL_HARDWARE.md` |
 | VM soak: fixed build failed once | `399 of 399 decided trials PASS, 1 trial FAIL` | `evidence/soak/summary.txt` |
 | Python checker defects all caught | `"py_killed_after": 42` | `evidence/trust_numbers.json` |
-| C defects caught | `"c_killed": 14` | `evidence/trust_numbers.json` |
+| C defects caught | `"c_killed": 19` | `evidence/trust_numbers.json` |
 | Existing real ledgers re-derive with no mismatch | `"ledgers_ok": 15` | `evidence/trust_numbers.json` |
