@@ -138,8 +138,10 @@ Use at least 30 trials per build, the declared `min_trials`; with fewer, the can
 
 ```bash
 ./chaoslab run --suite safety --target targets/h1_heater/h1_heater.toml --seed 5 --cases 30 --out results/runs/mine --live
-./chaoslab live --run RUN_DIR --once
+./chaoslab live --run results/runs/mine --once
 ```
+
+The `--out` folder holds one `supervised_d7_*` run folder plus `report.md`, `report.json` and `suite-verdict.json`. The commands below take either the `--out` folder or the run folder inside it.
 
 `--live` shows rule lights, the latest safe-state time against the limit with its margin, a histogram, and a count of trials with missing evidence while the guest runs.
 
@@ -148,17 +150,17 @@ Use at least 30 trials per build, the declared `min_trials`; with fewer, the can
 The command exits with exit code 0 when every selected build passes, exit code 1 when any build fails, exit code 2 when something is inconclusive and nothing failed, and exit code 3 for an infrastructure or integrity problem (a bad rules file, an unreadable ledger, or a ledger row that does not match its raw logs). The planted-bug build is expected to fail, so a healthy demonstration exits with exit code 1 and a headline that says the bug was detected. A PASS means no violation was seen in the trials run; it is not a proof.
 
 ```bash
-./chaoslab report --run RUN_DIR --cases 30 --out results/runs/mine_report
-./chaoslab counterexample --run RUN_DIR --out results/runs/mine_cx.json
+./chaoslab report --run results/runs/mine --cases 30 --out results/runs/mine_report
+./chaoslab counterexample --run results/runs/mine --out results/runs/mine_cx.json
 ./chaoslab replay --counterexample results/runs/mine_cx.json --repeats 10 --out results/runs/mine_replay
-./chaoslab timeline --counterexample results/runs/mine_cx.json --replay-run REPLAY_RUN_DIR --out results/runs/mine_timeline
+./chaoslab timeline --counterexample results/runs/mine_cx.json --replay-run results/runs/mine_replay --out results/runs/mine_timeline
 ```
 
 `report.md` lists the target, the rules file hash, the adapter level, per-build counts with bounds, every inconclusive trial, and states that each ledger row was re-derived from the raw logs and that `results.jsonl` matches the hash recorded at the end of the run. The counterexample is a failing trial of the buggy build with its candidate twin; the replay reruns that scenario and the timeline draws both side by side with the replay count.
 
 ## Run the original crash comparison
 
-Use Bash, Python 3, an SSH client, QNX SDP 8.0 at `~/qnx800`, and an x86-64 QNX 8.0 QEMU guest with working root SSH access. Run the following from the repository root in Ubuntu. Set `QIP` to your guest's address before running the commands. The helper defaults to `192.168.122.163`.
+Use Bash, Python 3, an SSH client, QNX SDP 8.0 at `~/qnx800`, and an x86-64 QNX 8.0 QEMU guest with working root SSH access. Run the following from the repository root in Ubuntu. The guest's address, port, architecture and expected vCPU count are read from `targets/guest.toml`; `QIP` and `QPORT` in the environment override the address and port.
 
 Use a dedicated test guest. The deployment and harness reuse ChaosLab paths under `/tmp`, including the deployed binaries, `motor.csv`, and `nav.pid`. Copy any guest results you want to retain before starting.
 

@@ -4,7 +4,7 @@ set -e -o pipefail
 source ~/qnx800/qnxsdp-env.sh
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$repo"
-port=${QPORT:-2226}
+port=${QPORT:-$(python3 "$(dirname "$0")/../host/guest_config.py" --get port)}
 key=${QNX_SSH_PUBLIC_KEY:-$HOME/.ssh/id_ed25519.pub}
 test -r "$key"
 vm=$(mktemp -d "$repo/results/runs/phase_a_kvm_XXXXXX")
@@ -22,7 +22,7 @@ printf 'KVM run: %s\n' "$vm"
 qemu-system-x86_64 -accel kvm -cpu host -smp 2 -m 1G \
     -kernel "$vm/image/output/ifs.bin" \
     -drive "file=$vm/image/output/disk-qemu.vmdk,format=vmdk,if=ide,id=drv0" \
-    -netdev "user,id=net0,hostfwd=tcp:127.0.0.1:$port-:22" \
+    -netdev "user,id=net0,hostfwd=tcp:${QIP:-127.0.0.1}:$port-:22" \
     -device virtio-net-pci,netdev=net0 \
     -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 \
     -display none -monitor none \
@@ -56,5 +56,5 @@ with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
         if not state.get("enabled"):
             raise SystemExit("KVM is not enabled")
 PY
-printf 'QIP=127.0.0.1 QPORT=%s\n' "$port"
+printf 'QIP=%s QPORT=%s\n' "${QIP:-127.0.0.1}" "$port"
 

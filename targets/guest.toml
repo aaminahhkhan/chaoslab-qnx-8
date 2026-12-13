@@ -1,0 +1,8 @@
+# Where ChaosLab runs the target program. QIP and QPORT in the environment override address and port.
+address = "127.0.0.1"
+port = 2226
+ssh_user = "root"
+arch = "x86_64"             # x86_64 or aarch64
+expected_vcpus = 2          # a guest that reports another count is refused, never assumed to match
+require_kvm = true          # true for the QEMU/KVM guest; false for real hardware such as a Raspberry Pi
+sdk_env = "~/qnx800/qnxsdp-env.sh"

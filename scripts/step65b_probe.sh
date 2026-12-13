@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -u
-cd /home/amina/chaoslab-qnx || exit
+cd "$(dirname "$0")/.." || exit
 run=$(mktemp -d results/runs/step65b_XXXXXX)
 echo "$run"
 exec > >(tee "$run/terminal.log") 2>&1

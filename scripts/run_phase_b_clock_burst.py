@@ -129,8 +129,6 @@ def network_control(out):
 
 def run(out, network_priority_control):
     qmp_socket = os.environ["CHAOSLAB_QMP_SOCKET"]
-    if chaoslab.QIP != "127.0.0.1" or os.environ.get("QPORT") != "2226":
-        raise ValueError("Expected dedicated local guest on 127.0.0.1:2226")
     out.mkdir(exist_ok=False)
     record_environment(out / "environment.json")
     binary = out / "clock_burst"

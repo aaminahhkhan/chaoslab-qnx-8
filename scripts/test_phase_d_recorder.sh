@@ -4,7 +4,7 @@
 set -eo pipefail
 source ~/qnx800/qnxsdp-env.sh
 source scripts/env.sh
-[[ $QIP == 127.0.0.1 && $QPORT == 2226 ]]
+eval "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../host/guest_config.py" --shell)" || exit 3
 RUN_S=${RUN_S:-35}
 out=$(mktemp -d results/runs/phase_d_recorder_XXXXXX)
 guest="/tmp/${out##*/}"

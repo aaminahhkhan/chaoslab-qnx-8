@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eo pipefail
 source ~/qnx800/qnxsdp-env.sh >&2
-export QIP=127.0.0.1 QPORT=2226
+eval "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../host/guest_config.py" --shell)" || exit 3
 export CHAOSLAB_QMP_SOCKET=results/runs/phase_a_kvm_OumGxk/qmp.sock
 source scripts/env.sh
 out=$1 mode=$2

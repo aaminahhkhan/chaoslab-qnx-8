@@ -12,7 +12,7 @@ import tempfile
 import time
 import uuid
 
-from chaoslab import QIP, QPATH, SSH, remote
+from chaoslab import QIP, QPATH, SSH, _GUEST, remote
 from limits import LIMITS_SHA256, ROOT
 
 
@@ -99,7 +99,7 @@ def record_environment(path):
     kvm = query_kvm(qmp_socket) if qmp_socket else None
     if qmp_socket and not kvm["enabled"]:
         raise ValueError("KVM required for this run")
-    port = os.environ.get("QPORT", "22")
+    port = str(_GUEST.port)
     host_key_name = QIP if port == "22" else f"[{QIP}]:{port}"
     qemu_process = None
     if qmp_socket:

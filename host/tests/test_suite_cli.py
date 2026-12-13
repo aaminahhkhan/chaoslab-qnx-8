@@ -301,6 +301,49 @@ class UnfinishedCampaignTests(unittest.TestCase):
         self.assertNotIn("before writing a ledger", text)
 
 
+class RunFolderArgumentTests(unittest.TestCase):
+    """live, report and counterexample take the --out folder of a run or the run folder inside it."""
+
+    def out_folder(self):
+        import shutil
+        import test_ledger_trust as tlt
+        run, _ = tlt.h1_run()
+        out = Path(tempfile.mkdtemp())
+        shutil.copytree(run, out / "supervised_d7_x")
+        return out, out / "supervised_d7_x"
+
+    def test_report_accepts_both_folders(self):
+        out, run = self.out_folder()
+        for given in (out, run):
+            dest = Path(tempfile.mkdtemp()) / "r"
+            self.assertEqual(chaoslab_cli.main(["report", "--run", str(given), "--cases", "30", "--out", str(dest)]), 0)
+            self.assertTrue((dest / "report.md").is_file())
+
+    def test_live_accepts_both_folders(self):
+        out, run = self.out_folder()
+        for given in (out, run):
+            self.assertEqual(chaoslab_cli.main(["live", "--run", str(given), "--once"]), 0)
+
+    def test_counterexample_accepts_the_out_folder(self):
+        out, _ = self.out_folder()
+        dest = Path(tempfile.mkdtemp()) / "cx.json"
+        self.assertEqual(chaoslab_cli.main(["counterexample", "--run", str(out), "--out", str(dest)]), 0)
+        self.assertTrue(dest.is_file())
+
+    def test_an_ambiguous_or_empty_folder_is_refused_with_the_reason(self):
+        import contextlib
+        import io
+        out, run = self.out_folder()
+        import shutil
+        shutil.copytree(run, out / "supervised_d7_second")
+        for given in (out, Path(tempfile.mkdtemp())):
+            buffer = io.StringIO()
+            with contextlib.redirect_stdout(buffer):
+                code = chaoslab_cli.main(["live", "--run", str(given), "--once"])
+            self.assertEqual(code, 3)
+            self.assertIn("campaign run", buffer.getvalue())
+
+
 class CommandTests(unittest.TestCase):
     def test_evaluate_only_writes_a_verdict_file_and_returns_the_exit_code(self):
         run = write_run(good(3))

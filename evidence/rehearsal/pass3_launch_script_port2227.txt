@@ -1,0 +1,11 @@
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+KVM run: /tmp/rehearsal/results/runs/phase_a_kvm_zg2wVB
+{"enabled": true, "present": true}
+QIP=127.0.0.1 QPORT=2227
+
+real	0m3.611s
+user	0m1.540s
+sys	0m1.082s
+rc=0

@@ -1,0 +1,6 @@
+FAIL: test_an_ambiguous_or_empty_folder_is_refused_with_the_reason (test_suite_cli.RunFolderArgumentTests.test_an_ambigu
+FAIL: test_counterexample_accepts_the_out_folder (test_suite_cli.RunFolderArgumentTests.test_counterexample_accepts_the_
+FAIL: test_live_accepts_both_folders (test_suite_cli.RunFolderArgumentTests.test_live_accepts_both_folders)
+FAIL: test_report_accepts_both_folders (test_suite_cli.RunFolderArgumentTests.test_report_accepts_both_folders)
+Ran 31 tests in 0.516s
+FAILED (failures=4)

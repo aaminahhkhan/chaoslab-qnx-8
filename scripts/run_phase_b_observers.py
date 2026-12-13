@@ -14,14 +14,15 @@ import sys
 import time
 import uuid
 
+from chaoslab import _GUEST
 from limits import LIMITS_SHA256
 from sentinel import observe, write_capture
 
 MODES = ("baseline", "qnx-process-pause", "qemu-pause", "wsl-observer-pause", "windows-load")
-REPO = "/home/amina/chaoslab-qnx"
+REPO = str(Path(__file__).resolve().parents[1])
 QMP = "results/runs/phase_a_kvm_OumGxk/qmp.sock"
 SSH = ["ssh", "-oBatchMode=yes", "-oStrictHostKeyChecking=yes", "-oConnectTimeout=3",
-       "-p2226", "root@127.0.0.1"]
+       f"-p{_GUEST.port}", f"{_GUEST.ssh_user}@{_GUEST.address}"]
 
 
 def qemu_pause(out):

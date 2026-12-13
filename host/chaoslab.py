@@ -23,9 +23,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analyze  # noqa: E402
 
-QIP = os.environ.get("QIP", "192.168.122.163")
+import guest_config  # noqa: E402
+
+_GUEST = guest_config.load()
+QIP = _GUEST.address
 QPATH = "export PATH=/system/bin:/proc/boot:/usr/bin:/bin"
-SSH = ["ssh", "-p", os.environ.get("QPORT", "22"), "-o", "StrictHostKeyChecking=accept-new", "-o", "ConnectTimeout=10", f"root@{QIP}"]
+SSH = ["ssh", "-p", str(_GUEST.port), "-o", "StrictHostKeyChecking=accept-new", "-o", "ConnectTimeout=10", f"{_GUEST.ssh_user}@{QIP}"]
 LIMIT_MS = analyze.LIMIT_MS
 
 

@@ -15,6 +15,7 @@ import tempfile
 
 import adapters
 import chaoslab
+import guest_config
 import guest_script
 import rules as rules_module
 from guest_storage import archive_deployment, archive_trials, check_space, deployment_path
@@ -133,8 +134,6 @@ def main(argv=None):
     seed = target.campaign["seed"] if args.seed is None else args.seed
     roles = SELECTION[args.builds]
     builds = tuple(b["name"] for b in target.builds if b["role"] in roles)
-    if (chaoslab.QIP, os.environ.get("QPORT")) != ("127.0.0.1", "2226"):
-        raise SystemExit("Dedicated local guest required")
     if target.frozen_limits and LIMITS_SHA256 != "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec":
         raise ValueError("Frozen specification changed")
     root = Path(os.environ.get("CHAOSLAB_RESULTS", str(ROOT / "results/runs"))).resolve()
@@ -156,8 +155,7 @@ def main(argv=None):
             roles=target.roles, limits_sha256=LIMITS_SHA256 if target.frozen_limits else None))
         record_environment(out / "environment.json")
         env = json.loads((out / "environment.json").read_text())
-        if not env["accelerator"]["enabled"] or env["accelerator"]["vcpus"] != 2:
-            raise ValueError("Requires two-vCPU KVM")
+        guest_config.check_environment(chaoslab._GUEST, env)
         check_space(checked("df -k /tmp"))
         processes = checked("pidin ar")
         (out / "guest-preflight.log").write_text(processes)

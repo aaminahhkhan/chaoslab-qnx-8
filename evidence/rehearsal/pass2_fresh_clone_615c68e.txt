@@ -1,0 +1,2797 @@
+### Step 1
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+rc=0
+### Step 9
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+/tmp/rehearsal/results/runs/mine/supervised_d7_nuy4o_zw
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  running now: trial 0: fault kill, load none, jitter 0 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 1/30 trials
+  rules: [        FAIL] stop P0 F1 I0
+         [        PASS] no_false_trip P1 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 212.42 ms, limit 50 ms, margin -162.42 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 1
+  timeline, last trial: fault kill, load none, jitter 0 us
+    fault onset -> safe state 212.42 ms
+  running now: trial 1: fault kill, load p10, jitter 0 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 2/30 trials
+  rules: [        FAIL] stop P0 F2 I0
+         [        PASS] no_false_trip P2 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 226.98 ms, limit 50 ms, margin -176.98 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 2
+  timeline, last trial: fault kill, load p10, jitter 0 us
+    fault onset -> safe state 226.98 ms
+  running now: trial 2: fault kill, load p49, jitter 0 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 3/30 trials
+  rules: [        FAIL] stop P0 F3 I0
+         [        PASS] no_false_trip P3 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.14 ms, limit 50 ms, margin -175.14 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 3
+  timeline, last trial: fault kill, load p49, jitter 0 us
+    fault onset -> safe state 225.14 ms
+  running now: trial 3: fault freeze, load none, jitter 0 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 4/30 trials
+  rules: [        FAIL] stop P0 F4 I0
+         [        PASS] no_false_trip P4 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 212.21 ms, limit 50 ms, margin -162.21 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 4
+  timeline, last trial: fault freeze, load none, jitter 0 us
+    fault onset -> safe state 212.21 ms
+  running now: trial 4: fault freeze, load p10, jitter 0 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 5/30 trials
+  rules: [        FAIL] stop P0 F5 I0
+         [        PASS] no_false_trip P5 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.55 ms, limit 50 ms, margin -175.55 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 5
+  timeline, last trial: fault freeze, load p10, jitter 0 us
+    fault onset -> safe state 225.55 ms
+  running now: trial 5: fault freeze, load p49, jitter 0 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 6/30 trials
+  rules: [        FAIL] stop P0 F6 I0
+         [        PASS] no_false_trip P6 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.29 ms, limit 50 ms, margin -175.29 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 6
+  timeline, last trial: fault freeze, load p49, jitter 0 us
+    fault onset -> safe state 225.29 ms
+  running now: trial 6: fault kill, load none, jitter 1000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 7/30 trials
+  rules: [        FAIL] stop P0 F7 I0
+         [        PASS] no_false_trip P7 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 210.62 ms, limit 50 ms, margin -160.62 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 7
+  timeline, last trial: fault kill, load none, jitter 1000 us
+    fault onset -> safe state 210.62 ms
+  running now: trial 7: fault kill, load p10, jitter 1000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 8/30 trials
+  rules: [        FAIL] stop P0 F8 I0
+         [        PASS] no_false_trip P8 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 223.15 ms, limit 50 ms, margin -173.15 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 8
+  timeline, last trial: fault kill, load p10, jitter 1000 us
+    fault onset -> safe state 223.15 ms
+  running now: trial 8: fault kill, load p49, jitter 1000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 9/30 trials
+  rules: [        FAIL] stop P0 F9 I0
+         [        PASS] no_false_trip P9 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.97 ms, limit 50 ms, margin -175.97 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 9
+  timeline, last trial: fault kill, load p49, jitter 1000 us
+    fault onset -> safe state 225.97 ms
+  running now: trial 9: fault freeze, load none, jitter 1000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 10/30 trials
+  rules: [        FAIL] stop P0 F10 I0
+         [        PASS] no_false_trip P10 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 209.75 ms, limit 50 ms, margin -159.75 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 10
+  timeline, last trial: fault freeze, load none, jitter 1000 us
+    fault onset -> safe state 209.75 ms
+  running now: trial 10: fault freeze, load p10, jitter 1000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 11/30 trials
+  rules: [        FAIL] stop P0 F11 I0
+         [        PASS] no_false_trip P11 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 227.12 ms, limit 50 ms, margin -177.12 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 11
+  timeline, last trial: fault freeze, load p10, jitter 1000 us
+    fault onset -> safe state 227.12 ms
+  running now: trial 11: fault freeze, load p49, jitter 1000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 12/30 trials
+  rules: [        FAIL] stop P0 F12 I0
+         [        PASS] no_false_trip P12 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.17 ms, limit 50 ms, margin -175.17 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 12
+  timeline, last trial: fault freeze, load p49, jitter 1000 us
+    fault onset -> safe state 225.17 ms
+  running now: trial 12: fault kill, load none, jitter 4000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 13/30 trials
+  rules: [        FAIL] stop P0 F13 I0
+         [        PASS] no_false_trip P13 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 208.95 ms, limit 50 ms, margin -158.95 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 13
+  timeline, last trial: fault kill, load none, jitter 4000 us
+    fault onset -> safe state 208.95 ms
+  running now: trial 13: fault kill, load p10, jitter 4000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 14/30 trials
+  rules: [        FAIL] stop P0 F14 I0
+         [        PASS] no_false_trip P14 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 222.42 ms, limit 50 ms, margin -172.42 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 14
+  timeline, last trial: fault kill, load p10, jitter 4000 us
+    fault onset -> safe state 222.42 ms
+  running now: trial 14: fault kill, load p49, jitter 4000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 15/30 trials
+  rules: [        FAIL] stop P0 F15 I0
+         [        PASS] no_false_trip P15 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 223.42 ms, limit 50 ms, margin -173.42 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 15
+  timeline, last trial: fault kill, load p49, jitter 4000 us
+    fault onset -> safe state 223.42 ms
+  running now: trial 15: fault freeze, load none, jitter 4000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 16/30 trials
+  rules: [        FAIL] stop P0 F16 I0
+         [        PASS] no_false_trip P16 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 208.73 ms, limit 50 ms, margin -158.73 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 16
+  timeline, last trial: fault freeze, load none, jitter 4000 us
+    fault onset -> safe state 208.73 ms
+  running now: trial 16: fault freeze, load p10, jitter 4000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 17/30 trials
+  rules: [        FAIL] stop P0 F17 I0
+         [        PASS] no_false_trip P17 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 223.11 ms, limit 50 ms, margin -173.11 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 17
+  timeline, last trial: fault freeze, load p10, jitter 4000 us
+    fault onset -> safe state 223.11 ms
+  running now: trial 17: fault freeze, load p49, jitter 4000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 18/30 trials
+  rules: [        FAIL] stop P0 F18 I0
+         [        PASS] no_false_trip P18 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 223.08 ms, limit 50 ms, margin -173.08 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 18
+  timeline, last trial: fault freeze, load p49, jitter 4000 us
+    fault onset -> safe state 223.08 ms
+  running now: trial 18: fault kill, load none, jitter 8000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 19/30 trials
+  rules: [        FAIL] stop P0 F19 I0
+         [        PASS] no_false_trip P19 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 204.79 ms, limit 50 ms, margin -154.79 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 19
+  timeline, last trial: fault kill, load none, jitter 8000 us
+    fault onset -> safe state 204.79 ms
+  running now: trial 19: fault kill, load p10, jitter 8000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 20/30 trials
+  rules: [        FAIL] stop P0 F20 I0
+         [        PASS] no_false_trip P20 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 218.23 ms, limit 50 ms, margin -168.23 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 20
+  timeline, last trial: fault kill, load p10, jitter 8000 us
+    fault onset -> safe state 218.23 ms
+  running now: trial 20: fault kill, load p49, jitter 8000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 21/30 trials
+  rules: [        FAIL] stop P0 F21 I0
+         [        PASS] no_false_trip P21 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 220.23 ms, limit 50 ms, margin -170.23 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 21
+  timeline, last trial: fault kill, load p49, jitter 8000 us
+    fault onset -> safe state 220.23 ms
+  running now: trial 21: fault freeze, load none, jitter 8000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 22/30 trials
+  rules: [        FAIL] stop P0 F22 I0
+         [        PASS] no_false_trip P22 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 205.03 ms, limit 50 ms, margin -155.03 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 22
+  timeline, last trial: fault freeze, load none, jitter 8000 us
+    fault onset -> safe state 205.03 ms
+  running now: trial 22: fault freeze, load p10, jitter 8000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 23/30 trials
+  rules: [        FAIL] stop P0 F23 I0
+         [        PASS] no_false_trip P23 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 221.25 ms, limit 50 ms, margin -171.25 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 23
+  timeline, last trial: fault freeze, load p10, jitter 8000 us
+    fault onset -> safe state 221.25 ms
+  running now: trial 23: fault freeze, load p49, jitter 8000 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 24/30 trials
+  rules: [        FAIL] stop P0 F24 I0
+         [        PASS] no_false_trip P24 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 219.21 ms, limit 50 ms, margin -169.21 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 24
+  timeline, last trial: fault freeze, load p49, jitter 8000 us
+    fault onset -> safe state 219.21 ms
+  running now: trial 24: fault freeze, load p10, jitter 4185 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 25/30 trials
+  rules: [        FAIL] stop P0 F25 I0
+         [        PASS] no_false_trip P25 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 221.21 ms, limit 50 ms, margin -171.21 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 25
+  timeline, last trial: fault freeze, load p10, jitter 4185 us
+    fault onset -> safe state 221.21 ms
+  running now: trial 25: fault freeze, load p49, jitter 5874 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 26/30 trials
+  rules: [        FAIL] stop P0 F26 I0
+         [        PASS] no_false_trip P26 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 222.57 ms, limit 50 ms, margin -172.57 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 26
+  timeline, last trial: fault freeze, load p49, jitter 5874 us
+    fault onset -> safe state 222.57 ms
+  running now: trial 26: fault freeze, load p49, jitter 8684 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 27/30 trials
+  rules: [        FAIL] stop P0 F27 I0
+         [        PASS] no_false_trip P27 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 218.10 ms, limit 50 ms, margin -168.10 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 27
+  timeline, last trial: fault freeze, load p49, jitter 8684 us
+    fault onset -> safe state 218.10 ms
+  running now: trial 27: fault kill, load none, jitter 7628 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 28/30 trials
+  rules: [        FAIL] stop P0 F28 I0
+         [        PASS] no_false_trip P28 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 205.78 ms, limit 50 ms, margin -155.78 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 28
+  timeline, last trial: fault kill, load none, jitter 7628 us
+    fault onset -> safe state 205.78 ms
+  running now: trial 28: fault kill, load p10, jitter 849 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 29/30 trials
+  rules: [        FAIL] stop P0 F29 I0
+         [        PASS] no_false_trip P29 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 210.79 ms, limit 50 ms, margin -160.79 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 29
+  timeline, last trial: fault kill, load p10, jitter 849 us
+    fault onset -> safe state 210.79 ms
+  running now: trial 29: fault kill, load p10, jitter 1854 us
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 0/30 trials
+  rules: [           -] stop P0 F0 I0
+         [           -] no_false_trip P0 F0 I0
+  stop gauge: (no measured trial yet)
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  running now: trial 0: fault kill, load none, jitter 0 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 1/30 trials
+  rules: [        PASS] stop P1 F0 I0
+         [        PASS] no_false_trip P1 F0 I0
+  stop gauge: 0 [--------------#-----------|-------------] 75 ms
+    last 27.76 ms, limit 50 ms, margin +22.24 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+ ######################## 1
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load none, jitter 0 us
+    fault onset -> safe state 27.76 ms
+  running now: trial 1: fault kill, load p10, jitter 0 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 2/30 trials
+  rules: [        PASS] stop P2 F0 I0
+         [        PASS] no_false_trip P2 F0 I0
+  stop gauge: 0 [-----------#--------------|-------------] 75 ms
+    last 22.35 ms, limit 50 ms, margin +27.65 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 1
+      22.5+ ######################## 1
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load p10, jitter 0 us
+    fault onset -> safe state 22.35 ms
+  running now: trial 2: fault kill, load p49, jitter 0 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 3/30 trials
+  rules: [        PASS] stop P3 F0 I0
+         [        PASS] no_false_trip P3 F0 I0
+  stop gauge: 0 [--------------#-----------|-------------] 75 ms
+    last 27.16 ms, limit 50 ms, margin +22.84 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ############             1
+      22.5+ ######################## 2
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load p49, jitter 0 us
+    fault onset -> safe state 27.16 ms
+  running now: trial 3: fault freeze, load none, jitter 0 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 4/30 trials
+  rules: [        PASS] stop P4 F0 I0
+         [        PASS] no_false_trip P4 F0 I0
+  stop gauge: 0 [--------------#-----------|-------------] 75 ms
+    last 26.91 ms, limit 50 ms, margin +23.09 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ########                 1
+      22.5+ ######################## 3
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load none, jitter 0 us
+    fault onset -> safe state 26.91 ms
+  running now: trial 4: fault freeze, load p10, jitter 0 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 5/30 trials
+  rules: [        PASS] stop P5 F0 I0
+         [        PASS] no_false_trip P5 F0 I0
+  stop gauge: 0 [------------#-------------|-------------] 75 ms
+    last 24.09 ms, limit 50 ms, margin +25.91 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######                   1
+      22.5+ ######################## 4
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load p10, jitter 0 us
+    fault onset -> safe state 24.09 ms
+  running now: trial 5: fault freeze, load p49, jitter 0 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 6/30 trials
+  rules: [        PASS] stop P6 F0 I0
+         [        PASS] no_false_trip P6 F0 I0
+  stop gauge: 0 [----------#---------------|-------------] 75 ms
+    last 19.24 ms, limit 50 ms, margin +30.76 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ############             2
+      22.5+ ######################## 4
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load p49, jitter 0 us
+    fault onset -> safe state 19.24 ms
+  running now: trial 6: fault kill, load none, jitter 1000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 7/30 trials
+  rules: [        PASS] stop P7 F0 I0
+         [        PASS] no_false_trip P7 F0 I0
+  stop gauge: 0 [-------------#------------|-------------] 75 ms
+    last 25.46 ms, limit 50 ms, margin +24.54 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ##########               2
+      22.5+ ######################## 5
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load none, jitter 1000 us
+    fault onset -> safe state 25.46 ms
+  running now: trial 7: fault kill, load p10, jitter 1000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 8/30 trials
+  rules: [        PASS] stop P8 F0 I0
+         [        PASS] no_false_trip P8 F0 I0
+  stop gauge: 0 [-----------#--------------|-------------] 75 ms
+    last 21.14 ms, limit 50 ms, margin +28.86 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ##############           3
+      22.5+ ######################## 5
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load p10, jitter 1000 us
+    fault onset -> safe state 21.14 ms
+  running now: trial 8: fault kill, load p49, jitter 1000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 9/30 trials
+  rules: [        PASS] stop P9 F0 I0
+         [        PASS] no_false_trip P9 F0 I0
+  stop gauge: 0 [-----------#--------------|-------------] 75 ms
+    last 22.28 ms, limit 50 ms, margin +27.72 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ###################      4
+      22.5+ ######################## 5
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load p49, jitter 1000 us
+    fault onset -> safe state 22.28 ms
+  running now: trial 9: fault freeze, load none, jitter 1000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 10/30 trials
+  rules: [        PASS] stop P10 F0 I0
+         [        PASS] no_false_trip P10 F0 I0
+  stop gauge: 0 [-------------#------------|-------------] 75 ms
+    last 25.54 ms, limit 50 ms, margin +24.46 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ################         4
+      22.5+ ######################## 6
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load none, jitter 1000 us
+    fault onset -> safe state 25.54 ms
+  running now: trial 10: fault freeze, load p10, jitter 1000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 11/30 trials
+  rules: [        PASS] stop P11 F0 I0
+         [        PASS] no_false_trip P11 F0 I0
+  stop gauge: 0 [-----------#--------------|-------------] 75 ms
+    last 21.04 ms, limit 50 ms, margin +28.96 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ####################     5
+      22.5+ ######################## 6
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load p10, jitter 1000 us
+    fault onset -> safe state 21.04 ms
+  running now: trial 11: fault freeze, load p49, jitter 1000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 12/30 trials
+  rules: [        PASS] stop P12 F0 I0
+         [        PASS] no_false_trip P12 F0 I0
+  stop gauge: 0 [----------#---------------|-------------] 75 ms
+    last 19.34 ms, limit 50 ms, margin +30.66 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 6
+      22.5+ ######################## 6
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load p49, jitter 1000 us
+    fault onset -> safe state 19.34 ms
+  running now: trial 12: fault kill, load none, jitter 4000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 13/30 trials
+  rules: [        PASS] stop P13 F0 I0
+         [        PASS] no_false_trip P13 F0 I0
+  stop gauge: 0 [-----------#--------------|-------------] 75 ms
+    last 22.41 ms, limit 50 ms, margin +27.59 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 7
+      22.5+ #####################    6
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load none, jitter 4000 us
+    fault onset -> safe state 22.41 ms
+  running now: trial 13: fault kill, load p10, jitter 4000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 14/30 trials
+  rules: [        PASS] stop P14 F0 I0
+         [        PASS] no_false_trip P14 F0 I0
+  stop gauge: 0 [---------#----------------|-------------] 75 ms
+    last 17.15 ms, limit 50 ms, margin +32.85 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 8
+      22.5+ ##################       6
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load p10, jitter 4000 us
+    fault onset -> safe state 17.15 ms
+  running now: trial 14: fault kill, load p49, jitter 4000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 15/30 trials
+  rules: [        PASS] stop P15 F0 I0
+         [        PASS] no_false_trip P15 F0 I0
+  stop gauge: 0 [---------#----------------|-------------] 75 ms
+    last 17.11 ms, limit 50 ms, margin +32.89 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 9
+      22.5+ ################         6
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load p49, jitter 4000 us
+    fault onset -> safe state 17.11 ms
+  running now: trial 15: fault freeze, load none, jitter 4000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 16/30 trials
+  rules: [        PASS] stop P16 F0 I0
+         [        PASS] no_false_trip P16 F0 I0
+  stop gauge: 0 [-----------#--------------|-------------] 75 ms
+    last 22.33 ms, limit 50 ms, margin +27.67 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 10
+      22.5+ ##############           6
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load none, jitter 4000 us
+    fault onset -> safe state 22.33 ms
+  running now: trial 16: fault freeze, load p10, jitter 4000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 17/30 trials
+  rules: [        PASS] stop P17 F0 I0
+         [        PASS] no_false_trip P17 F0 I0
+  stop gauge: 0 [--------------#-----------|-------------] 75 ms
+    last 28.05 ms, limit 50 ms, margin +21.95 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 10
+      22.5+ #################        7
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load p10, jitter 4000 us
+    fault onset -> safe state 28.05 ms
+  running now: trial 17: fault freeze, load p49, jitter 4000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 18/30 trials
+  rules: [        PASS] stop P18 F0 I0
+         [        PASS] no_false_trip P18 F0 I0
+  stop gauge: 0 [-------------#------------|-------------] 75 ms
+    last 26.10 ms, limit 50 ms, margin +23.90 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 10
+      22.5+ ###################      8
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load p49, jitter 4000 us
+    fault onset -> safe state 26.10 ms
+  running now: trial 18: fault kill, load none, jitter 8000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 19/30 trials
+  rules: [        PASS] stop P19 F0 I0
+         [        PASS] no_false_trip P19 F0 I0
+  stop gauge: 0 [---------#----------------|-------------] 75 ms
+    last 18.37 ms, limit 50 ms, margin +31.63 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 11
+      22.5+ #################        8
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load none, jitter 8000 us
+    fault onset -> safe state 18.37 ms
+  running now: trial 19: fault kill, load p10, jitter 8000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 20/30 trials
+  rules: [        PASS] stop P20 F0 I0
+         [        PASS] no_false_trip P20 F0 I0
+  stop gauge: 0 [------------#-------------|-------------] 75 ms
+    last 23.18 ms, limit 50 ms, margin +26.82 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 11
+      22.5+ ####################     9
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load p10, jitter 8000 us
+    fault onset -> safe state 23.18 ms
+  running now: trial 20: fault kill, load p49, jitter 8000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 21/30 trials
+  rules: [        PASS] stop P21 F0 I0
+         [        PASS] no_false_trip P21 F0 I0
+  stop gauge: 0 [------------#-------------|-------------] 75 ms
+    last 23.31 ms, limit 50 ms, margin +26.69 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 11
+      22.5+ ######################   10
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load p49, jitter 8000 us
+    fault onset -> safe state 23.31 ms
+  running now: trial 21: fault freeze, load none, jitter 8000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 22/30 trials
+  rules: [        PASS] stop P22 F0 I0
+         [        PASS] no_false_trip P22 F0 I0
+  stop gauge: 0 [---------#----------------|-------------] 75 ms
+    last 17.49 ms, limit 50 ms, margin +32.51 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 12
+      22.5+ ####################     10
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load none, jitter 8000 us
+    fault onset -> safe state 17.49 ms
+  running now: trial 22: fault freeze, load p10, jitter 8000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 23/30 trials
+  rules: [        PASS] stop P23 F0 I0
+         [        PASS] no_false_trip P23 F0 I0
+  stop gauge: 0 [------------#-------------|-------------] 75 ms
+    last 23.26 ms, limit 50 ms, margin +26.74 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 12
+      22.5+ ######################   11
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load p10, jitter 8000 us
+    fault onset -> safe state 23.26 ms
+  running now: trial 23: fault freeze, load p49, jitter 8000 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 24/30 trials
+  rules: [        PASS] stop P24 F0 I0
+         [        PASS] no_false_trip P24 F0 I0
+  stop gauge: 0 [------------#-------------|-------------] 75 ms
+    last 24.02 ms, limit 50 ms, margin +25.98 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 12
+      22.5+ ######################## 12
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load p49, jitter 8000 us
+    fault onset -> safe state 24.02 ms
+  running now: trial 24: fault freeze, load p10, jitter 4185 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 25/30 trials
+  rules: [        PASS] stop P25 F0 I0
+         [        PASS] no_false_trip P25 F0 I0
+  stop gauge: 0 [---------#----------------|-------------] 75 ms
+    last 18.12 ms, limit 50 ms, margin +31.88 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 13
+      22.5+ ######################   12
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load p10, jitter 4185 us
+    fault onset -> safe state 18.12 ms
+  running now: trial 25: fault freeze, load p49, jitter 5874 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 26/30 trials
+  rules: [        PASS] stop P26 F0 I0
+         [        PASS] no_false_trip P26 F0 I0
+  stop gauge: 0 [-------------#------------|-------------] 75 ms
+    last 25.41 ms, limit 50 ms, margin +24.59 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 13
+      22.5+ ######################## 13
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load p49, jitter 5874 us
+    fault onset -> safe state 25.41 ms
+  running now: trial 26: fault freeze, load p49, jitter 8684 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 27/30 trials
+  rules: [        PASS] stop P27 F0 I0
+         [        PASS] no_false_trip P27 F0 I0
+  stop gauge: 0 [------------#-------------|-------------] 75 ms
+    last 23.16 ms, limit 50 ms, margin +26.84 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################   13
+      22.5+ ######################## 14
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault freeze, load p49, jitter 8684 us
+    fault onset -> safe state 23.16 ms
+  running now: trial 27: fault kill, load none, jitter 7628 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 28/30 trials
+  rules: [        PASS] stop P28 F0 I0
+         [        PASS] no_false_trip P28 F0 I0
+  stop gauge: 0 [----------#---------------|-------------] 75 ms
+    last 19.42 ms, limit 50 ms, margin +30.58 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 14
+      22.5+ ######################## 14
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load none, jitter 7628 us
+    fault onset -> safe state 19.42 ms
+  running now: trial 28: fault kill, load p10, jitter 849 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, running
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 29/30 trials
+  rules: [        PASS] stop P29 F0 I0
+         [        PASS] no_false_trip P29 F0 I0
+  stop gauge: 0 [----------#---------------|-------------] 75 ms
+    last 19.28 ms, limit 50 ms, margin +30.72 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 15
+      22.5+ ######################   14
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load p10, jitter 849 us
+    fault onset -> safe state 19.28 ms
+  running now: trial 29: fault kill, load p10, jitter 1854 us
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+ChaosLab live view: target h1_heater, adapter level 1, COMPLETE
+
+== guard_slow (planted bug): 30/30 trials
+  rules: [        FAIL] stop P0 F30 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [--------------------------|------------#] 75 ms
+    last 225.24 ms, limit 50 ms, margin -175.24 ms  OVER LIMIT
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+                          0
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow ######################## 30
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 225.24 ms
+
+== guard_fast (candidate): 30/30 trials
+  rules: [        PASS] stop P30 F0 I0
+         [        PASS] no_false_trip P30 F0 I0
+  stop gauge: 0 [----------#---------------|-------------] 75 ms
+    last 20.08 ms, limit 50 ms, margin +29.92 ms
+  histogram (latency, 7.5 ms bins):
+       0.0+                          0
+       7.5+                          0
+      15.0+ ######################## 16
+      22.5+ #####################    14
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+  timeline, last trial: fault kill, load p10, jitter 1854 us
+    fault onset -> safe state 20.08 ms
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+guard_slow   FAIL         (expected: bug detected) PASS=0 FAIL=30 INCONCLUSIVE=0
+guard_fast   PASS         PASS=30 FAIL=0 INCONCLUSIVE=0
+headline: planted bug detected in guard_slow: stop FAIL 30/30 decided trials (95% lower bound on detection 90.50%), as expected; guard_fast: stop PASS 30/30 decided trials (95% upper bound on failures 9.50%); build verdict PASS
+exit code 1  (rules file sha256 69673375ecd5…)
+rc=1
+### Step 10 (RUN_DIR guessed as the --out folder, as the README gives no other hint)
+INFRASTRUCTURE ERROR: results/runs/mine is not a campaign directory (no predeclared.json)
+rc=0
+INFRASTRUCTURE ERROR: Unreadable predeclaration or rules file: [Errno 2] No such file or directory: 'results/runs/mine/predeclared.json'
+rc=0
+--- inner dir
+phase_c_d7.lock
+report.json
+report.md
+suite-verdict.json
+supervised_d7_nuy4o_zw

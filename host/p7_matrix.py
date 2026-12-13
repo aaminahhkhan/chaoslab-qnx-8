@@ -15,6 +15,7 @@ import subprocess
 import tempfile
 
 import chaoslab
+import guest_config
 from guest_storage import check_space
 from limits import LIMITS_SHA256, ROOT
 from matrix import run_trial
@@ -166,8 +167,6 @@ def observe(out, guest, mode, label, index, prefix):
     return ("FAIL" if reply.returncode else "PASS"),{"exit":reply.returncode,"output":data.strip()}
 
 def main():
-    if (chaoslab.QIP,os.environ.get("QPORT"))!=("127.0.0.1","2226"):
-        raise ValueError("Dedicated local QNX guest required")
     results=Path(os.environ.get("CHAOSLAB_RESULTS",str(ROOT/"results/runs"))).resolve()
     with (results/"phase_c_d7.lock").open("a") as lock, ExitStack() as cleanup:
         fcntl.flock(lock,fcntl.LOCK_EX)
@@ -175,8 +174,7 @@ def main():
         print(out,flush=True)
         record_environment(out/"environment.json")
         accelerator=json.loads((out/"environment.json").read_text())["accelerator"]
-        if not accelerator["enabled"] or accelerator["vcpus"]!=2:
-            raise ValueError("Requires two-vCPU KVM")
+        guest_config.check_environment(chaoslab._GUEST,{"accelerator":accelerator})
         check_space(checked("df -k /tmp"))
         guest=stage(out, cleanup)
         command=out/"command"

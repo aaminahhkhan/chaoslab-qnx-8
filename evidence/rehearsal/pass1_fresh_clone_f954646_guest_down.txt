@@ -1,0 +1,24 @@
+### Step 1 (literal)
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+ssh: connect to host 127.0.0.1 port 2226: Connection refused
+rc=255
+ls: cannot access '/path/to/the/dedicated/qmp.sock': No such file or directory
+### Step 9 (literal, guest down)
+      22.5+                          0
+      30.0+                          0
+      37.5+                          0
+      45.0+                          0
+      52.5+                          0
+      60.0+                          0
+      67.5+                          0
+    overflow                          0
+
+dropped records: evidence missing: 0 (trials with an error or INCONCLUSIVE)
+  unreadable ledger lines: 0
+  recorder ring: not reported by this target (no /dev/chaoslab in its trials)
+
+INFRASTRUCTURE ERROR: Unreadable ledger: [Errno 2] No such file or directory: 'results/runs/mine/supervised_d7_37ipww7k/results.jsonl'
+exit code 3  (rules file sha256 69673375ecd5…)
+rc=3

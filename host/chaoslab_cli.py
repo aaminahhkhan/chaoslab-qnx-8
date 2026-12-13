@@ -50,7 +50,7 @@ def _follow(proc, out, target, interval):
 
 def _live(args):
     try:
-        run_dir = Path(args.run)
+        run_dir = _find_run(args.run)
         if not (run_dir / "predeclared.json").is_file():
             raise suite_verdict.InfraError(f"{run_dir} is not a campaign directory (no predeclared.json)")
         target = rules_module.for_run(run_dir)[0]
@@ -67,7 +67,14 @@ def _live(args):
 
 
 def _find_run(out):
-    runs = [p for p in out.iterdir() if (p / "predeclared.json").is_file()]
+    """The run folder: `out` itself, or the one campaign run inside a --out folder."""
+    out = Path(out)
+    is_run = lambda p: (p / "predeclared.json").is_file() or (p / "results.jsonl").is_file()   # noqa: E731
+    if is_run(out):
+        return out
+    if not out.is_dir():
+        raise suite_verdict.InfraError(f"{out} is not a campaign run folder")
+    runs = [p for p in out.iterdir() if is_run(p)]
     if len(runs) != 1:
         raise suite_verdict.InfraError(f"Expected exactly one campaign run under {out}, found {len(runs)}")
     return runs[0]
@@ -75,7 +82,7 @@ def _find_run(out):
 
 def _report(args):
     try:
-        report = evidence_report.build_report(args.run, args.cases)
+        report = evidence_report.build_report(_find_run(args.run), args.cases)
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / "report.md").write_text(report["markdown"])
         (args.out / "report.json").write_text(json.dumps(report["data"], indent=2, sort_keys=True) + "\n")
@@ -89,7 +96,7 @@ def _report(args):
 def _s3(args):
     try:
         if args.command == "counterexample":
-            cx = timeline.select_counterexample(args.run)
+            cx = timeline.select_counterexample(_find_run(args.run))
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(json.dumps(cx, indent=2, sort_keys=True) + "\n")
             print("counterexample: scenario", cx["scenario_id"], cx["scenario"])
@@ -110,7 +117,7 @@ def _s3(args):
             run_dir = _find_run(args.out)
             print("replay:", timeline.replay_count(run_dir, cx))
             return 0
-        data = timeline.build_timeline(cx, timeline.replay_count(args.replay_run, cx))
+        data = timeline.build_timeline(cx, timeline.replay_count(_find_run(args.replay_run), cx))
         args.out.mkdir(parents=True, exist_ok=True)
         timeline.render_png(data, args.out / "timeline.png")
         (args.out / "timeline.html").write_text(timeline.render_html(data))
