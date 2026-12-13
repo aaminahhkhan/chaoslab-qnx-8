@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # importable when
 from accuracy_stats import binomial_interval, paired_test, quantile_ci, zero_failure_upper
 from clock_quality import fit
 from d1_calibration import DELAYS, read_reference, summarize
-from judge_report import assess, build_report, lint
+from verdict_report import assess, build_report, lint
 from trace_watchdog import stages
 
 

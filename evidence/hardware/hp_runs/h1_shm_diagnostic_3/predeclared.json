@@ -1,0 +1,178 @@
+{
+  "builds": [
+    "guard_slow",
+    "guard_fast"
+  ],
+  "seed": 5,
+  "cases": [
+    [
+      "kill",
+      "none",
+      0
+    ],
+    [
+      "kill",
+      "p10",
+      0
+    ],
+    [
+      "kill",
+      "p49",
+      0
+    ],
+    [
+      "freeze",
+      "none",
+      0
+    ],
+    [
+      "freeze",
+      "p10",
+      0
+    ],
+    [
+      "freeze",
+      "p49",
+      0
+    ],
+    [
+      "kill",
+      "none",
+      1000
+    ],
+    [
+      "kill",
+      "p10",
+      1000
+    ],
+    [
+      "kill",
+      "p49",
+      1000
+    ],
+    [
+      "freeze",
+      "none",
+      1000
+    ],
+    [
+      "freeze",
+      "p10",
+      1000
+    ],
+    [
+      "freeze",
+      "p49",
+      1000
+    ],
+    [
+      "kill",
+      "none",
+      4000
+    ],
+    [
+      "kill",
+      "p10",
+      4000
+    ],
+    [
+      "kill",
+      "p49",
+      4000
+    ],
+    [
+      "freeze",
+      "none",
+      4000
+    ],
+    [
+      "freeze",
+      "p10",
+      4000
+    ],
+    [
+      "freeze",
+      "p49",
+      4000
+    ],
+    [
+      "kill",
+      "none",
+      8000
+    ],
+    [
+      "kill",
+      "p10",
+      8000
+    ],
+    [
+      "kill",
+      "p49",
+      8000
+    ],
+    [
+      "freeze",
+      "none",
+      8000
+    ],
+    [
+      "freeze",
+      "p10",
+      8000
+    ],
+    [
+      "freeze",
+      "p49",
+      8000
+    ],
+    [
+      "freeze",
+      "p10",
+      4185
+    ],
+    [
+      "freeze",
+      "p49",
+      5874
+    ],
+    [
+      "freeze",
+      "p49",
+      8684
+    ],
+    [
+      "kill",
+      "none",
+      7628
+    ],
+    [
+      "kill",
+      "p10",
+      849
+    ],
+    [
+      "kill",
+      "p10",
+      1854
+    ]
+  ],
+  "attempts_per_case": 1,
+  "target": "h1_heater_shm",
+  "rules_file": "targets/h1_heater/h1_heater_shm.toml",
+  "rules_sha256": "410211ae113743492b30fce742e1bb78d70b35c1729fb62f5b45bec50f6c5b54",
+  "adapter_level": 1,
+  "roles": {
+    "guard_slow": "planted_bug",
+    "guard_fast": "candidate"
+  },
+  "limits_sha256": null,
+  "guest_config": {
+    "address": "192.168.100.240",
+    "port": 22,
+    "ssh_user": "root",
+    "arch": "x86_64",
+    "expected_vcpus": 4,
+    "require_kvm": false,
+    "sdk_env": "~/qnx800/qnxsdp-env.sh"
+  }
+}

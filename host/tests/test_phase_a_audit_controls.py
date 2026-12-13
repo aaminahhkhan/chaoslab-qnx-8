@@ -3,7 +3,7 @@ import unittest
 
 from chaoslab import verdict
 from d1_calibration import DELAYS, read_reference
-from judge_report import assess
+from verdict_report import assess
 from matrix import evaluate
 
 class PhaseAAuditControls(unittest.TestCase):

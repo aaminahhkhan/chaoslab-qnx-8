@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from d1_calibration import DELAYS, main as calibration_main, read_reference
-from judge_report import assess
+from verdict_report import assess
 
 
 class EvidenceIntegrityTests(unittest.TestCase):

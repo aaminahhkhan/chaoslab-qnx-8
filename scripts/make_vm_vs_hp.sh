@@ -43,9 +43,9 @@ echo; sed 's/^/    /' evidence/soak/summary.txt | cut -c1-600
 echo
 echo "# Heater with beat file in memory, diagnostic run (PC only)"
 echo
-echo "Different rules file (\`h1_heater_shm.toml\`, hash 410211ae...) from every run above, so \`compare_targets.py\` correctly refuses to put it next to them and this page does not rank it. It tests whether stalled writes to the PC's USB stick explain the heater false trips; it was declared before the run (\`h1_shm_declaration.txt\`). Counts from its own ledger. The stick theory is consistent with the PC results, not proven, and it does not explain the one false trip on the VM soak run (scenario 21, VM, no load, 8000 us jitter), because the VM has no USB stick:"
+echo "Different rules file (\`h1_heater_shm.toml\`, hash 410211ae...) from every run above, so \`compare_targets.py\` correctly refuses to put it next to them and this page does not rank it. It tests whether stalled writes to the PC's USB stick explain the heater false trips; it was declared before the run (\`h1_shm_declaration.txt\`). Counts from its own ledger. Three runs of this setup were made (the same declared setup, two repeats added by an amendment written before they ran). The stick theory is strongly supported by them, not proven, and it does not explain the one false trip on the VM soak run (scenario 21, VM, no load, 8000 us jitter), because the VM has no USB stick:"
 echo
-python3 - evidence/hardware/hp_runs/h1_shm_diagnostic/results.jsonl <<'PY'
+for d in h1_shm_diagnostic h1_shm_diagnostic_2 h1_shm_diagnostic_3; do echo "Run folder hp_runs/$d:"; python3 - evidence/hardware/hp_runs/$d/results.jsonl <<'PY'
 import json, sys
 rows = [json.loads(l) for l in open(sys.argv[1])]
 for build in ("guard_slow", "guard_fast"):
@@ -53,5 +53,6 @@ for build in ("guard_slow", "guard_fast"):
     stop = [x["stop"] for x in r]
     print(f"- {build}: {len(r)} trials; stop PASS {stop.count('PASS')} FAIL {stop.count('FAIL')} INCONCLUSIVE {stop.count('INCONCLUSIVE')}; false trips {sum(x['no_false_trip'] == 'FAIL' for x in r)}; errored trials {sum(1 for x in r if x.get('error'))}")
 PY
+done
 } > "$out"
 echo "wrote $out"

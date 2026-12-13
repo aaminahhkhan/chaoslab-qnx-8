@@ -40,7 +40,7 @@ QNX 8.0, qcc, QEMU/KVM, Python, C, TOML rules files.
 
 ## Claims table
 
-Every number above and in the README comes from a saved file. The test `host/tests/test_submission.py` checks that each row's file exists and contains the quoted text.
+The numbers in the prose were written from these rows, and each table row's quote is checked against its file. The test `host/tests/test_submission.py` checks that each row's file exists and contains the quoted text.
 
 | Claim | Quoted text | Source file |
 | --- | --- | --- |
@@ -52,10 +52,10 @@ Every number above and in the README comes from a saved file. The test `host/tes
 | Blind target: defective build failed the kill trials | `27 of 60 trials failed, 33 passed` | `evidence/blind/verdict_notes.txt` |
 | Real PC nav/motor: planted bug caught every time | `FAILED 30 of 30 on R1` | `evidence/hardware/HP_REAL_HARDWARE.md` |
 | VM soak: planted bug caught every time | `FAIL=400` | `evidence/soak/chaoslab_output.txt` |
+| VM soak: fixed build failed once (400 trials in total, 399 decided and passed, 1 failed) | `399 of 399 decided trials PASS, 1 trial FAIL` | `evidence/soak/summary.txt` |
 | Blind target: fixed build passed every trial | `PASS, 60 of 60 trials` | `evidence/blind/comparison.md` |
 | Real PC heater repeat: planted bug caught 29 of 30 | `FAIL in 29 of 30` | `evidence/hardware/HP_REAL_HARDWARE.md` |
 | Real PC heater fixed build false trips | `5 false trips in 60` | `evidence/hardware/HP_REAL_HARDWARE.md` |
-| VM soak: fixed build failed once | `399 of 399 decided trials PASS, 1 trial FAIL` | `evidence/soak/summary.txt` |
 | Python checker defects all caught | `"py_killed_after": 42` | `evidence/trust_numbers.json` |
 | C defects caught | `"c_killed": 19` | `evidence/trust_numbers.json` |
 | Existing real ledgers re-derive with no mismatch | `"ledgers_ok": 15` | `evidence/trust_numbers.json` |

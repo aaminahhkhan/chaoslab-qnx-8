@@ -120,7 +120,7 @@ class FirstScreenTests(unittest.TestCase):
         for needle in ("simulated", "not a certified", "QEMU"):
             self.assertIn(needle, head, needle)
 
-    def test_judge_path_commands_exist(self):
+    def test_quick_check_commands_exist(self):
         head = self.head()
         self.assertIn("Quick check", head)
         commands = re.findall(r"^\s*(\./chaoslab view [^\n]+)$", head, re.M)

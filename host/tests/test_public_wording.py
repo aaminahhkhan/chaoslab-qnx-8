@@ -1,0 +1,45 @@
+"""Public documents: plain wording, no internal work-item codes, the caveats stated where a reader first meets the claim."""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PUBLIC = [ROOT / "README.md"] + sorted((ROOT / "docs").glob("*.md")) + sorted((ROOT / "evidence" / "hardware").glob("*.md"))
+CODES = re.compile(r"\b(D7|C-2|C-8|C-9|Q5)\b")
+
+
+class WordingTests(unittest.TestCase):
+    def test_no_internal_item_codes_in_public_documents(self):
+        for doc in PUBLIC:
+            self.assertEqual(CODES.findall(doc.read_text()), [], doc.name)
+
+    def test_the_report_module_has_a_plain_name(self):
+        self.assertTrue((ROOT / "host" / "verdict_report.py").is_file())
+        self.assertFalse((ROOT / "host" / "judge_report.py").exists())
+        self.assertNotIn("judge-facing", (ROOT / "host" / "verdict_report.py").read_text())
+
+    def test_readme_says_where_the_blind_hit_is_soft(self):
+        text = (ROOT / "README.md").read_text()
+        self.assertRegex(text, r"(?i)blind target[^\n]*set to FAIL after")
+
+    def test_tutorial_starts_with_a_path_that_needs_no_qnx(self):
+        text = (ROOT / "README.md").read_text()
+        head = text.split("## Test your own process in ten steps")[1][:700]
+        self.assertIn("No QNX", head)
+        self.assertIn("./chaoslab view", head)
+
+    def test_submission_table_heading_says_what_is_checked(self):
+        text = (ROOT / "docs" / "submission.md").read_text()
+        self.assertIn("each table row's quote is checked against its file", text)
+        self.assertNotIn("Every number above and in the README comes from a saved file", text)
+
+    def test_soak_row_gives_the_total_and_sits_next_to_the_caught_row(self):
+        rows = [l for l in (ROOT / "docs" / "submission.md").read_text().splitlines() if l.startswith("| ")]
+        caught = next(i for i, l in enumerate(rows) if l.startswith("| VM soak: planted bug caught"))
+        fixed = next(i for i, l in enumerate(rows) if l.startswith("| VM soak: fixed build"))
+        self.assertEqual(fixed, caught + 1)
+        self.assertIn("400 trials", rows[fixed])
+
+
+if __name__ == "__main__":
+    unittest.main()

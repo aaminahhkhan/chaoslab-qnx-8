@@ -6,7 +6,7 @@ Image: 513634816 bytes, MBR partitions 177 (boot, IFS), 178 (system), 179 (data,
 
 TESTED in QEMU (a stand-in, not the HP): a QEMU-ONLY variant of the same recipe (HP_IMAGE_VARIANT=qemu-ide-test, disk through devb-eide, e1000e NIC) booted: BIOS boot, em0 up with the em driver, DHCP, sshd accepted the host key (no password), hostname chaoslab-hp, /data mounted (qemu_ide_variant_booted.png).
 NOT VERIFIED: the USB disk path. In QEMU both emulated USB controllers fail with the QNX USB drivers (xHCI: "Enable Slot Command Failed", EHCI: "Timeout waiting for Async advance / Error getting descriptor"; the two screenshots). That points at QEMU's USB emulation, but it is not proven; whether the HP's real USB ports work is only known when the HP boots the stick. The BIOS/legacy boot of the MBR image on the HP is likewise unverified (the HP needs Legacy/CSM boot enabled).
-The Q5/Q4 VM guest (port 2226) was not touched; the QEMU test used port 2230 and was stopped afterwards.
+The project's QEMU virtual-machine guest (port 2226) was not touched; the QEMU test used port 2230 and was stopped afterwards.
 
 USB WRITTEN (Windows, from WSL through an elevated PowerShell; script scripts/write_usb_windows.ps1, refuses unless exactly one USB disk that is not Disk 0 / system / boot, 1 to 256 GB): Disk 1 'VendorCo ProductCode' 29.3 GB (the owner's Kali stick, erase approved by the owner).
  attempt 1 (write_usb_first_attempt_bug.log): PowerShell read 0x80000000 as a negative number; nothing written (the stick was cleared by Clear-Disk first).
@@ -61,3 +61,5 @@ HP RECORDER CHECK: scripts/test_phase_d_resmgr.sh run with CHAOSLAB_GUEST_CONFIG
 HP CAMPAIGN 3 (H1 repeat, seed 5, same rules hash 69673375ecd5..., 30 per build, 19:42 to 19:46 local, evidence/hardware/hp_runs/h1_repeat/): guard_slow FAIL 29/30 (ONE MISS: scenario 5 passed with stop 13.01 ms; kept as a finding), guard_fast 3 false trips in 30 (scenarios 10, 13, 25), 0 errors. Raw logs in results/runs/hp/h1b (not tracked).
 
 HP DIAGNOSTIC RUN (heater with beat file in memory; h1_heater_shm.toml; declared in h1_shm_declaration.txt; seed 5, 30 per build; 20:05 to 20:08 local; hp_runs/h1_shm_diagnostic/): guard_slow FAIL 30/30 (expected), guard_fast PASS 30/30, 0 false trips, 0 errors. Consistent with the stick theory, not proof. PC left as before (/tmp unchanged; the two files in /dev/shmem removed).
+
+HP DIAGNOSTIC REPEATS (amendment in h1_shm_declaration.txt written before them; 20:33 to 20:41 local; hp_runs/h1_shm_diagnostic_2 and _3): both runs identical in result to the first: guard_slow FAIL 30/30, guard_fast PASS 30/30, 0 false trips, 0 errors. Three runs total: planted bug 90/90, fixed build 0 false trips in 90. Strongly supports the stick cause on this setup, not proof. PC left as before.

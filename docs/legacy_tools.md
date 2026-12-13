@@ -97,7 +97,7 @@ Pass `--replay` to `host/matrix.py` with a saved `counterexample_R1.json` or `co
 
 ## Selected QNX results (historical builds)
 
-The supervised D7 runner stages the pulse-driven motor, navigation, armed injector and independent actuator supervisor on the dedicated two-vCPU KVM profile. It records the motor's STOP and the supervisor's SAFE_ESTOP separately, with fault-onset and stop clock brackets. The runner writes a new schedule and ledger under `results/runs/` and archives each guest trial before reclaiming its files.
+The supervised campaign runner stages the pulse-driven motor, navigation, armed injector and independent actuator supervisor on the dedicated two-vCPU KVM profile. It records the motor's STOP and the supervisor's SAFE_ESTOP separately, with fault-onset and stop clock brackets. The runner writes a new schedule and ledger under `results/runs/` and archives each guest trial before reclaiming its files.
 
 ```bash
 export CHAOSLAB_QMP_SOCKET=/path/to/the/dedicated/qmp.sock
@@ -105,9 +105,9 @@ bash scripts/run_supervised_campaign.sh
 bash scripts/run_p7_matrix.sh
 ```
 
-Run `python3 host/campaign_inventory.py RUN_DIR NEW_AUDIT_DIR` to reconcile the completed D7 ledger to the guest archives. The exported `stops.csv` includes both fault-clock brackets, both STOP clocks, latency intervals and the event's ordering relative to the fault. The JSON summary retains inconclusive trials and their reasons.
+Run `python3 host/campaign_inventory.py RUN_DIR NEW_AUDIT_DIR` to reconcile the completed campaign ledger to the guest archives. The exported `stops.csv` includes both fault-clock brackets, both STOP clocks, latency intervals and the event's ordering relative to the fault. The JSON summary retains inconclusive trials and their reasons.
 
-The historical measurements below belong to earlier build profiles and earlier binaries (before the C-2 and C-8 fixes); they are not re-measured with the current binaries. Raw CSVs remain in the local evidence archive.
+The historical measurements below belong to earlier build profiles and earlier binaries (before the C review fixes to the motor, robot and supervisor programs: the ignored `TimerTimeout` result and the 64-bit receive ids, see `evidence/c_audit/review.md`); they are not re-measured with the current binaries. Raw CSVs remain in the local evidence archive.
 
 | Experiment | Observation |
 |---|---|
