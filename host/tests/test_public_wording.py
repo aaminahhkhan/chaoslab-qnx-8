@@ -40,6 +40,14 @@ class WordingTests(unittest.TestCase):
         self.assertEqual(fixed, caught + 1)
         self.assertIn("400 trials", rows[fixed])
 
+    def test_the_withdrawn_slow_clock_finding_is_not_repeated(self):
+        """The PC clock was checked against the PC's own real-time clock chip and agrees to about 0.3 percent; the earlier 5 to 7 percent
+        came from the laptop's own monotonic clock running fast. No public document may repeat the withdrawn figure as a finding."""
+        for doc in [ROOT / "README.md"] + sorted((ROOT / "docs").glob("*.md")):
+            text = doc.read_text()
+            self.assertNotRegex(text, r"5 to 7 percent", doc.name)
+            self.assertNotRegex(text, r"4 to 5 percent", doc.name)
+
 
 if __name__ == "__main__":
     unittest.main()

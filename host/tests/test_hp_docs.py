@@ -22,7 +22,16 @@ class HpDocsTests(unittest.TestCase):
             with self.subTest(page=rel):
                 self.assertRegex(t, r"real (hardware|pc)", rel)
                 self.assertRegex(t, r"vm timing|virtual-machine timing|virtual machine timing", rel)
-                self.assertRegex(t, r"5 to 7 percent slow|5 to 7% slow", rel)
+                self.assertRegex(t, r"real-time clock chip|rtc", rel)           # the PC clock is judged against its own clock chip
+                self.assertRegex(t, r"laptop's monotonic clock.{0,80}(fast|wrong|off)", rel)   # and the old figure is explained as a laptop clock error
+
+    def test_no_page_still_says_the_pc_clock_is_slow_as_a_fact(self):
+        for rel in PAGES:
+            with self.subTest(page=rel):
+                t = self.text(rel).lower()
+                for m in re.finditer(r"5 to 7 percent slow|5 to 7% slow", t):
+                    window = t[max(0, m.start() - 200): m.end() + 200]
+                    self.assertRegex(window, r"wrong|artefact|artifact|error of the laptop|laptop's monotonic|withdrawn|not the pc", rel)
 
     def test_no_page_ranks_the_targets(self):
         for rel in PAGES:

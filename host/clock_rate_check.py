@@ -2,6 +2,7 @@
 
 usage: clock_rate_check.py        runs scripts' probe over ssh on the configured target (CHAOSLAB_GUEST_CONFIG) and prints the rates.
 A rate is target elapsed time divided by host elapsed time over the same span: 1.0 means the clocks agree, below 1.0 the target clock runs slow.
+WARNING: the host reference here is the laptop's monotonic clock, which under WSL2 was measured running about 6 percent fast (evidence/hardware/hp_clock_rtc_check.txt); a rate below 1.0 may be the laptop's error. For the PC use target/tests/rtc_rate_probe.c, which compares with the PC's own clock chip.
 """
 import re
 import sys

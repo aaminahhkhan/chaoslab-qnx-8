@@ -7,7 +7,7 @@ How to read this page
 - Same rules file, same limits file (`spec/limits.toml`, hash unchanged), same seed and same scenarios on both sides; the tool refuses to compare runs where any of these differ.
 - The HP side is ONE run per program (30 trials per build). The VM side is every run of the same program version that exists, each shown separately. One run cannot show whether a difference is luck.
 - A PASS means no violation was seen in the trials run, not proof. ChaosLab is not a certified tool.
-- Times from the PC are real-hardware timing, measured with the PC's own clock, which runs about 5 to 7 percent slow against the laptop's clock (see `hp_clock_check.txt`); times from the VM are VM timing. Neither is corrected here.
+- Times from the PC are real-hardware timing, measured with the PC's own clock, which agrees with the PC's real-time clock chip to within about 0.3 percent (see `hp_clock_rtc_check.txt`); times from the VM are VM timing. The clock-rate bounds printed below come from each run's preflight and use the laptop's monotonic clock, which runs about 6 percent fast, so they are an error of the laptop's monotonic clock and not a property of either target (an earlier claim that the PC runs 5 to 7 percent slow is withdrawn). Neither side is corrected here.
 - Differences are shown with both intervals. This page does not explain them; the causes are not known.
 
 # Nav/motor (seed 11, 30 trials per build): the HP run against each VM run made with the same program version

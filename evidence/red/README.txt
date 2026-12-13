@@ -35,6 +35,7 @@ Files:
   hardware_inherited_socket_red.txt
   hardware_report_line_red.txt
   hardware_target_red.txt
+  hp_clock_correction_red.txt
   hp_docs_red.txt
   hp_image_internal_disk_red.txt
   hp_mount_readonly_red.txt
@@ -76,6 +77,7 @@ Files:
   unfinished_campaign_red.txt
   view_exit_code_red.txt
   viewer_red.txt
+  withdrawn_clock_claim_red.txt
 
 Notes on how some red outputs were made:
   - viewer_red.txt, ci_red.txt, readme_first_screen_red.txt, redteam_check_red.txt: the check was run against a
