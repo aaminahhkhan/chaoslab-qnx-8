@@ -1,0 +1,66 @@
+{
+  "guard_fast": {
+    "drift": "none seen in this run (not proof)",
+    "errors_total": 1,
+    "failure_rate_intervals_overlap": true,
+    "first_quarter": {
+      "errors": 1,
+      "fail_rate_ci95": [
+        0.0005128014162622541,
+        0.04655981145353899
+      ],
+      "fails": 1,
+      "n": 100
+    },
+    "last_quarter": {
+      "errors": 0,
+      "fail_rate_ci95": [
+        0.0,
+        0.029513049607039876
+      ],
+      "fails": 0,
+      "n": 100
+    },
+    "median_latency_shift_ms": {
+      "ci95": [
+        -2.0747300000000024,
+        1.0806939999999976
+      ],
+      "last_minus_first": -0.9512940000000008,
+      "zero_inside": true
+    },
+    "n": 400
+  },
+  "guard_slow": {
+    "drift": "none seen in this run (not proof)",
+    "errors_total": 0,
+    "failure_rate_intervals_overlap": true,
+    "first_quarter": {
+      "errors": 0,
+      "fail_rate_ci95": [
+        0.9704869503929601,
+        1.0
+      ],
+      "fails": 100,
+      "n": 100
+    },
+    "last_quarter": {
+      "errors": 0,
+      "fail_rate_ci95": [
+        0.9704869503929601,
+        1.0
+      ],
+      "fails": 100,
+      "n": 100
+    },
+    "median_latency_shift_ms": {
+      "ci95": [
+        -1.9189849999999922,
+        2.9856550000000084
+      ],
+      "last_minus_first": 0.5221819999999866,
+      "zero_inside": true
+    },
+    "n": 400
+  }
+}

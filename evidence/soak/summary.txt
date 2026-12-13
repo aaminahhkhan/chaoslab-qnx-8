@@ -1,0 +1,9 @@
+Soak run (declared in declaration.json before the run): heater target, 400 trials per build, seed 5, from a clean copy of commit c01ad6f, on the QEMU/KVM guest, 18:45 to 19:16 local (31 minutes, about 2.3 s a trial; the 2 to 4 hours expected beforehand was too high).
+Files: results.jsonl.gz (all 800 rows; SHA-256 of the uncompressed ledger 1e43207080a6d3fa43a2f1649e02537c8b322ef7e205c01de729be6b411ac98f), suite-verdict.json, drift_summary.json (host/soak_summary.py), chaoslab_output.txt, run_without_trials.tgz (the run folder without the per-trial logs and the deployment archive).
+Verdict from the run (suite_verdict, exit code 1):
+  guard_slow (planted bug): detected 400 of 400 trials, 95% lower bound 99.25%.
+  guard_fast (fixed build): 399 of 399 decided trials PASS, 1 trial FAIL, 0 INCONCLUSIVE overall. The build verdict is FAIL because of that one trial.
+The one failure (guard_fast scenario 21, trial row 422 of 800, fault freeze, no load, jitter 8000 us): the guard stopped the heater once BEFORE the fault was injected (a false trip; "1 safe-state record before fault onset"), and the stop after the fault was then not seen ("probe never fired"). It was counted as a false alarm and the trial as errored. It is not removed, retried or explained away.
+Cause not established. The heater program on the real PC showed false trips too (see evidence/hardware); with one false trip in 400 here, whether the two have a common cause is not known. Two other trials with the same fault and jitter passed.
+Drift (first quarter against last quarter, per build): none seen in this run (not proof). guard_fast failure rate first quarter 1 of 100, last quarter 0 of 100, the intervals overlap; median stop-latency shift last minus first: guard_fast -0.95 ms (interval -2.07 to +1.08), guard_slow +0.52 ms (interval -1.92 to +2.99); both intervals contain zero.
+Limit: virtual-machine timing, one run, one target.

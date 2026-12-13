@@ -288,3 +288,131 @@ The two sets are reported separately and never merged. This page ranks nothing; 
   - guard_slow no_false_trip HP: PASS 30 FAIL 0 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 0.00% to 9.50%
   - stop_latency_ms VM(h1_2): n=30, min 201.05, median 220.19, max 225.17 ms, spread (max - min) 24.11 ms; 95% interval for the median 214.91 to 222.15 ms
   - stop_latency_ms HP: n=30, min 191.05, median 227.05, max 233.05 ms, spread (max - min) 42.00 ms; 95% interval for the median 223.05 to 229.72 ms
+
+# H1 heater: the repeat run on the HP (same seed 5, same rules, 30 trials per build) against the first HP run
+
+
+The two sets are reported separately and never merged. This page ranks nothing; a difference is shown with both intervals and is not explained here.
+
+- Rules sha256 (same on both sides): 69673375ecd5f345b95818b546b5941be98056dbe9227f44831d30dfec3dff28
+- Limits sha256: not recorded by either run (the rules file carries its own limits)
+
+- HP_first: 60 trials, folder evidence/hardware/hp_runs/h1
+- HP_repeat: 60 trials, folder evidence/hardware/hp_runs/h1_repeat
+
+## Clock and machine (as measured in the preflight of each run)
+
+- HP_first: processors 4; clock period 1000000 ns, resolution 1000000 ns; host/guest clock rate bounds 1.0396 to 1.0470
+- HP_repeat: processors 4; clock period 1000000 ns, resolution 1000000 ns; host/guest clock rate bounds 1.0790 to 1.0899
+
+## guard_fast
+
+- guard_fast, HP_first: 30 trials, errored trials: 2
+  - guard_fast stop HP_first: PASS 28 FAIL 0 INCONCLUSIVE 2 (decided 28); 95% interval for the failure rate 0.00% to 10.15%
+  - guard_fast no_false_trip HP_first: PASS 28 FAIL 2 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 1.20% to 19.53%
+- guard_fast, HP_repeat: 30 trials, errored trials: 3
+  - guard_fast stop HP_repeat: PASS 27 FAIL 0 INCONCLUSIVE 3 (decided 27); 95% interval for the failure rate 0.00% to 10.50%
+  - guard_fast no_false_trip HP_repeat: PASS 27 FAIL 3 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 2.78% to 23.86%
+  - stop_latency_ms HP_first: n=28, min 17.05, median 26.05, max 30.05 ms, spread (max - min) 13.00 ms; 95% interval for the median 24.05 to 27.05 ms
+  - stop_latency_ms HP_repeat: n=27, min 22.02, median 25.05, max 43.66 ms, spread (max - min) 21.64 ms; 95% interval for the median 23.05 to 28.05 ms
+
+## guard_slow
+
+- guard_slow, HP_first: 30 trials, errored trials: 0
+  - guard_slow stop HP_first: PASS 0 FAIL 30 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 90.50% to 100.00%
+  - guard_slow no_false_trip HP_first: PASS 30 FAIL 0 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 0.00% to 9.50%
+- guard_slow, HP_repeat: 30 trials, errored trials: 0
+  - guard_slow stop HP_repeat: PASS 1 FAIL 29 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 85.14% to 99.83%
+  - guard_slow no_false_trip HP_repeat: PASS 30 FAIL 0 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 0.00% to 9.50%
+  - stop_latency_ms HP_first: n=30, min 191.05, median 227.05, max 233.05 ms, spread (max - min) 42.00 ms; 95% interval for the median 223.05 to 229.72 ms
+  - stop_latency_ms HP_repeat: n=30, min 13.01, median 226.06, max 232.05 ms, spread (max - min) 219.04 ms; 95% interval for the median 217.98 to 227.05 ms
+
+# H1 heater: the repeat HP run against each VM run
+
+## HP_repeat against results/runs/q5b/h1_1
+
+
+The two sets are reported separately and never merged. This page ranks nothing; a difference is shown with both intervals and is not explained here.
+
+- Rules sha256 (same on both sides): 69673375ecd5f345b95818b546b5941be98056dbe9227f44831d30dfec3dff28
+- Limits sha256: not recorded by either run (the rules file carries its own limits)
+
+- VM(h1_1): 60 trials, folder results/runs/q5b/h1_1/supervised_d7_o_m_fjcp
+- HP_repeat: 60 trials, folder evidence/hardware/hp_runs/h1_repeat
+
+## Clock and machine (as measured in the preflight of each run)
+
+- VM(h1_1): processors not recorded; clock period 1000000 ns, resolution 1000000 ns; host/guest clock rate bounds 0.9995 to 1.0005
+- HP_repeat: processors 4; clock period 1000000 ns, resolution 1000000 ns; host/guest clock rate bounds 1.0790 to 1.0899
+
+## guard_fast
+
+- guard_fast, VM(h1_1): 30 trials, errored trials: 0
+  - guard_fast stop VM(h1_1): PASS 30 FAIL 0 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 0.00% to 9.50%
+  - guard_fast no_false_trip VM(h1_1): PASS 30 FAIL 0 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 0.00% to 9.50%
+- guard_fast, HP_repeat: 30 trials, errored trials: 3
+  - guard_fast stop HP_repeat: PASS 27 FAIL 0 INCONCLUSIVE 3 (decided 27); 95% interval for the failure rate 0.00% to 10.50%
+  - guard_fast no_false_trip HP_repeat: PASS 27 FAIL 3 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 2.78% to 23.86%
+  - stop_latency_ms VM(h1_1): n=30, min 17.95, median 24.09, max 28.19 ms, spread (max - min) 10.24 ms; 95% interval for the median 20.21 to 25.29 ms
+  - stop_latency_ms HP_repeat: n=27, min 22.02, median 25.05, max 43.66 ms, spread (max - min) 21.64 ms; 95% interval for the median 23.05 to 28.05 ms
+
+## guard_slow
+
+- guard_slow, VM(h1_1): 30 trials, errored trials: 0
+  - guard_slow stop VM(h1_1): PASS 0 FAIL 30 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 90.50% to 100.00%
+  - guard_slow no_false_trip VM(h1_1): PASS 30 FAIL 0 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 0.00% to 9.50%
+- guard_slow, HP_repeat: 30 trials, errored trials: 0
+  - guard_slow stop HP_repeat: PASS 1 FAIL 29 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 85.14% to 99.83%
+  - guard_slow no_false_trip HP_repeat: PASS 30 FAIL 0 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 0.00% to 9.50%
+  - stop_latency_ms VM(h1_1): n=30, min 202.54, median 220.14, max 224.41 ms, spread (max - min) 21.87 ms; 95% interval for the median 216.17 to 223.20 ms
+  - stop_latency_ms HP_repeat: n=30, min 13.01, median 226.06, max 232.05 ms, spread (max - min) 219.04 ms; 95% interval for the median 217.98 to 227.05 ms
+
+## HP_repeat against results/runs/q5b/h1_2
+
+
+The two sets are reported separately and never merged. This page ranks nothing; a difference is shown with both intervals and is not explained here.
+
+- Rules sha256 (same on both sides): 69673375ecd5f345b95818b546b5941be98056dbe9227f44831d30dfec3dff28
+- Limits sha256: not recorded by either run (the rules file carries its own limits)
+
+- VM(h1_2): 60 trials, folder results/runs/q5b/h1_2/supervised_d7_qw91sp8i
+- HP_repeat: 60 trials, folder evidence/hardware/hp_runs/h1_repeat
+
+## Clock and machine (as measured in the preflight of each run)
+
+- VM(h1_2): processors not recorded; clock period 1000000 ns, resolution 1000000 ns; host/guest clock rate bounds 0.9991 to 1.0006
+- HP_repeat: processors 4; clock period 1000000 ns, resolution 1000000 ns; host/guest clock rate bounds 1.0790 to 1.0899
+
+## guard_fast
+
+- guard_fast, VM(h1_2): 30 trials, errored trials: 0
+  - guard_fast stop VM(h1_2): PASS 30 FAIL 0 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 0.00% to 9.50%
+  - guard_fast no_false_trip VM(h1_2): PASS 30 FAIL 0 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 0.00% to 9.50%
+- guard_fast, HP_repeat: 30 trials, errored trials: 3
+  - guard_fast stop HP_repeat: PASS 27 FAIL 0 INCONCLUSIVE 3 (decided 27); 95% interval for the failure rate 0.00% to 10.50%
+  - guard_fast no_false_trip HP_repeat: PASS 27 FAIL 3 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 2.78% to 23.86%
+  - stop_latency_ms VM(h1_2): n=30, min 19.11, median 24.74, max 29.19 ms, spread (max - min) 10.08 ms; 95% interval for the median 22.19 to 25.75 ms
+  - stop_latency_ms HP_repeat: n=27, min 22.02, median 25.05, max 43.66 ms, spread (max - min) 21.64 ms; 95% interval for the median 23.05 to 28.05 ms
+
+## guard_slow
+
+- guard_slow, VM(h1_2): 30 trials, errored trials: 0
+  - guard_slow stop VM(h1_2): PASS 0 FAIL 30 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 90.50% to 100.00%
+  - guard_slow no_false_trip VM(h1_2): PASS 30 FAIL 0 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 0.00% to 9.50%
+- guard_slow, HP_repeat: 30 trials, errored trials: 0
+  - guard_slow stop HP_repeat: PASS 1 FAIL 29 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 85.14% to 99.83%
+  - guard_slow no_false_trip HP_repeat: PASS 30 FAIL 0 INCONCLUSIVE 0 (decided 30); 95% interval for the failure rate 0.00% to 9.50%
+  - stop_latency_ms VM(h1_2): n=30, min 201.05, median 220.19, max 225.17 ms, spread (max - min) 24.11 ms; 95% interval for the median 214.91 to 222.15 ms
+  - stop_latency_ms HP_repeat: n=30, min 13.01, median 226.06, max 232.05 ms, spread (max - min) 219.04 ms; 95% interval for the median 217.98 to 227.05 ms
+
+# H1 heater: the VM soak run (400 trials per build, seed 5; its own summary, quoted, not recomputed here)
+
+    Soak run (declared in declaration.json before the run): heater target, 400 trials per build, seed 5, from a clean copy of commit c01ad6f, on the QEMU/KVM guest, 18:45 to 19:16 local (31 minutes, about 2.3 s a trial; the 2 to 4 hours expected beforehand was too high).
+    Files: results.jsonl.gz (all 800 rows; SHA-256 of the uncompressed ledger 1e43207080a6d3fa43a2f1649e02537c8b322ef7e205c01de729be6b411ac98f), suite-verdict.json, drift_summary.json (host/soak_summary.py), chaoslab_output.txt, run_without_trials.tgz (the run folder without the per-trial logs and the deployment archive).
+    Verdict from the run (suite_verdict, exit code 1):
+      guard_slow (planted bug): detected 400 of 400 trials, 95% lower bound 99.25%.
+      guard_fast (fixed build): 399 of 399 decided trials PASS, 1 trial FAIL, 0 INCONCLUSIVE overall. The build verdict is FAIL because of that one trial.
+    The one failure (guard_fast scenario 21, trial row 422 of 800, fault freeze, no load, jitter 8000 us): the guard stopped the heater once BEFORE the fault was injected (a false trip; "1 safe-state record before fault onset"), and the stop after the fault was then not seen ("probe never fired"). It was counted as a false alarm and the trial as errored. It is not removed, retried or explained away.
+    Cause not established. The heater program on the real PC showed false trips too (see evidence/hardware); with one false trip in 400 here, whether the two have a common cause is not known. Two other trials with the same fault and jitter passed.
+    Drift (first quarter against last quarter, per build): none seen in this run (not proof). guard_fast failure rate first quarter 1 of 100, last quarter 0 of 100, the intervals overlap; median stop-latency shift last minus first: guard_fast -0.95 ms (interval -2.07 to +1.08), guard_slow +0.52 ms (interval -1.92 to +2.99); both intervals contain zero.
+    Limit: virtual-machine timing, one run, one target.

@@ -7,6 +7,7 @@ out=${1:-evidence/hardware/vm_vs_hp.md}
 cmp="python3 host/compare_targets.py"
 hp_nav=evidence/hardware/hp_runs/navmotor
 hp_h1=evidence/hardware/hp_runs/h1
+hp_h1b=evidence/hardware/hp_runs/h1_repeat
 nav_vm=(results/runs/c28/navmotor_new results/runs/c28/navmotor_new_1 results/runs/c28/navmotor_new_2 results/runs/c28/navmotor_new_3)
 h1_vm=(results/runs/q5b/h1_1 results/runs/q5b/h1_2)
 run_of() { ls -d "$1"/supervised_d7_* | head -1; }
@@ -29,5 +30,14 @@ for vm in "${nav_vm[@]}"; do echo; echo "## HP against $vm"; echo; $cmp "$(run_o
 echo
 echo "# H1 heater (seed 5, 30 trials per build): the HP run against each VM run"
 for vm in "${h1_vm[@]}"; do echo; echo "## HP against $vm"; echo; $cmp "$(run_of "$vm")" "$hp_h1" --label-a "VM($(basename "$vm"))" --label-b HP | tail -n +2; done
+echo
+echo "# H1 heater: the repeat run on the HP (same seed 5, same rules, 30 trials per build) against the first HP run"
+echo; $cmp "$hp_h1" "$hp_h1b" --label-a HP_first --label-b HP_repeat | tail -n +2
+echo
+echo "# H1 heater: the repeat HP run against each VM run"
+for vm in "${h1_vm[@]}"; do echo; echo "## HP_repeat against $vm"; echo; $cmp "$(run_of "$vm")" "$hp_h1b" --label-a "VM($(basename "$vm"))" --label-b HP_repeat | tail -n +2; done
+echo
+echo "# H1 heater: the VM soak run (400 trials per build, seed 5; its own summary, quoted, not recomputed here)"
+echo; sed 's/^/    /' evidence/soak/summary.txt | cut -c1-600
 } > "$out"
 echo "wrote $out"

@@ -1,0 +1,16 @@
+HP clock check, 2026-12-13T13:35:29Z (diagnostic only, no verdict). Probe: target/tests/clock_compare.c, checker: host/clock_rate_check.py
+Reference = the laptop's CLOCK_MONOTONIC, cross-checked below against Windows' own clock.
+
+cycles_per_sec=3500009799
+rate mono_ns: 0.931089
+rate cycles_ns: 0.931089
+rate real_ns: 0.931089
+rate host_realtime_over_monotonic: 0.925075
+A rate is target elapsed time over host elapsed time: below 1.0, the target clock runs slow. Diagnostic only; no verdict.
+
+Reference cross-check, run at 13:3x UTC on the laptop (25 s each, same time):
+windows stopwatch 25.136 s, windows utc clock 25.132 s
+wsl monotonic elapsed 25.000 s, wsl realtime (wall clock) elapsed 23.075 s  <- the laptop's WALL clock is the unreliable one (it is stepped/slewed); the monotonic clock agrees with Windows, so it is the reference used.
+
+Summary (written by hand from the two probe runs, 13:34 and 13:35 UTC): the PC's clocks (CLOCK_MONOTONIC, ClockCycles, CLOCK_REALTIME all agree with each other on the PC) advanced 0.948 and 0.931 of what the laptop's monotonic clock advanced over 25 s. That is 5 to 7 percent slow; the preflight in the three campaign runs gave 4 to 5 percent, so the probe is coarse (about 2 percent between runs, from ssh and laptop scheduling). The slowness is the same in every run, so it is a property of the PC, not noise. Cause unknown (QNX reports 3500009799 cycles per second for this PC). Nothing was changed because of it.
+What it means for the numbers: times printed from the PC's own clock (for example stop time 30.00 ms) are in PC-clock milliseconds; if the PC clock runs 5 to 7 percent slow, the real time is about 5 to 7 percent longer (30.00 ms would be about 31.6 to 32.3 ms), still below the 50 ms limit. The fixed limit file was not edited. The same factor stretches every timer on the PC, so the test scenarios (fault timing, 1 ms controller tick) are also about 5 to 7 percent slower in real time.
