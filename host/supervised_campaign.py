@@ -73,6 +73,7 @@ def trial(target, output, guest, index, build, spec, script, prefix):
     work = output / "trials" / build / f"{index:03d}"
     work.mkdir(parents=True)
     remote = f"/tmp/chaoslab-matrix-{prefix}-{index}"
+    (work / "guest-trial-dir.txt").write_text(remote + "\n")   # written before the guest is touched, so an interrupted trial can be found
     row = dict(scenario_id=index, build=build, fault=fault, load=load, jitter_us=jitter,
                rules_sha256=target.sha256, adapter_level=target.adapter_level, guest_trial_dir=remote,
                **adapters.initial_verdicts(target, fault, copies))
@@ -109,18 +110,39 @@ def unused_name(folder, stem, suffix):
     return f"{stem}-{number}{suffix}"
 
 
-def clear_orphans(out, processes):
+def settle_after_error(out, row, run=None):
+    """After an errored trial its workload may still be running on the guest and would spoil the next trials. Stop this run's own
+    programs, by pid, and record them."""
+    if not row.get("error"):
+        return
+    run = run or checked
+    clear_orphans(out, run("pidin ar"), run)
+
+
+def clear_orphans(out, processes, run=None):
     """The interrupted run's own workload may still be running on the guest (a SIGKILLed campaign cannot clean up). Only programs
     started from this run's deployment folder are stopped, by pid; the list is kept in the run folder. Returns a fresh pidin."""
+    run = run or checked
     orphans = orphan_pids(processes, deployment_path(out))
     if orphans:
         note = "".join(f"{pid} {program}\n" for pid, program in orphans)
         (out / unused_name(out, "orphans-killed", ".txt")).write_text(note)
-        checked("; ".join(f"kill -KILL {pid} 2>/dev/null || :" for pid, _ in orphans) + "; sleep 1")
-        processes = checked("pidin ar")
+        run("; ".join(f"kill -KILL {pid} 2>/dev/null || :" for pid, _ in orphans) + "; sleep 1")
+        processes = run("pidin ar")
         if orphan_pids(processes, deployment_path(out)):
             raise ValueError("The interrupted run's workload is still running on the guest after kill -KILL")
     return processes
+
+
+def archive_interrupted_trial(folder):
+    """The guest folder of the trial that was running when the run stopped is archived into its set-aside host folder and removed
+    from the guest. A trial that never reached the guest has nothing to archive."""
+    note = folder / "guest-trial-dir.txt"
+    if not note.is_file():
+        return
+    remote = note.read_text().strip()
+    if chaoslab.remote("test -d " + remote, capture=True).returncode == 0:
+        archive_trials([remote], folder / "guest.tar")
 
 
 def set_aside_deployment(out):
@@ -187,8 +209,7 @@ def main(argv=None):
         limits = LIMITS_SHA256 if target.frozen_limits else None
         guest_cfg = dataclasses.asdict(chaoslab._GUEST)
         if resuming:
-            plan = ledger_io.resume_plan(out, target.sha256, seed, cases, builds, limits, guest_cfg)
-            kept = ledger_io.set_aside_interrupted(out, plan)
+            plan = ledger_io.resume_plan(out, target.sha256, seed, cases, builds, limits, guest_cfg)   # reads only
             env_path = out / unused_name(out, "environment.resume", ".json")
         else:
             (out / "rules.toml").write_bytes(target.raw)
@@ -204,11 +225,13 @@ def main(argv=None):
         processes = checked("pidin ar")
         if resuming:
             processes = clear_orphans(out, processes)
-        (out / "guest-preflight.log").write_text(processes)
+        (out / (unused_name(out, "guest-preflight.resume", ".log") if resuming else "guest-preflight.log")).write_text(processes)
         names = "|".join(re.escape(n) for n in (*target.executables(), *HELPERS))
         if re.search(rf"^\s*\d+\s+/[^ ]*/(?:{names})(?: |$)", processes, re.M):
             raise ValueError("Guest already has a test workload")
-        if resuming:
+        if resuming:   # every check has passed: only now does the run folder change
+            for folder in ledger_io.apply_resume(out, plan):
+                archive_interrupted_trial(folder)
             set_aside_deployment(out)
         guest = stage(target, out, cleanup)
         script = guest_script.render(target)
@@ -228,10 +251,10 @@ def main(argv=None):
                     row = trial(target, out, guest, index, build, case, script, prefixes[build])
                     ledger.append(row)
                     clean &= qualified(target, row)
+                    settle_after_error(out, row)
         save(out / "completion.json", dict(attempts=len(cases) * len(builds), qualified=clean,
                                            resumed_rows=len(plan.rows) if resuming else 0,
-                                           interrupted_attempts=len(kept) if resuming else 0,
-                                           quarantined_bytes=plan.quarantined_bytes if resuming else 0,
+                                           **ledger_io.disk_counts(out),
                                            rules_sha256=target.sha256,
                                            results_sha256=hashlib.sha256((out / "results.jsonl").read_bytes()).hexdigest(),
                                            limits_sha256=LIMITS_SHA256 if target.frozen_limits else None))

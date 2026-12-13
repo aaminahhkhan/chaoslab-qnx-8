@@ -31,8 +31,9 @@ facts = dict(rows_before_tear=before_rows, rows_after=len(after.splitlines()), w
              tail_in_partial=partial.startswith(before[len(whole):]), quarantined_bytes=done.get("quarantined_bytes"),
              resumed_rows=done.get("resumed_rows"), every_line_valid=all(json.loads(l) for l in after.splitlines()))
 print(json.dumps(facts, sort_keys=True))
+# quarantined_bytes is the size of results.partial: the torn tail plus the newline that ends it
 ok = (facts["whole_prefix_kept"] and facts["tail_in_partial"] and facts["every_line_valid"] and facts["rows_after"] == 60
-      and facts["quarantined_bytes"] == len(before) - len(whole) and facts["resumed_rows"] == before_rows)
+      and facts["quarantined_bytes"] == len(before) - len(whole) + 1 and facts["resumed_rows"] == before_rows)
 print("TORN_RESUME_OK" if ok else "TORN_RESUME_VIOLATION")
 sys.exit(0 if ok else 1)
 PYEOF

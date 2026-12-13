@@ -1,0 +1,7 @@
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+/home/amina/chaoslab-qnx/results/runs/q4/sigkill_ZBuJmg/out/supervised_d7_8w6vldao
+INFRASTRUCTURE ERROR: The campaign process exited with code -9 before it finished the run (no completion record); its own output above says why (the guest, the QMP socket and the SSH key are the usual causes)
+note: with this few trials every scenario comes from the fixed grid, so --seed does not change them
+exit code 3  (rules file sha256 e6e5b6791657…)

@@ -186,14 +186,47 @@ class ResumePlanTests(unittest.TestCase):
         with self.assertRaises(ledger_io.ResumeRefused):
             self.plan(d)
 
-    def test_a_half_written_tail_is_quarantined_before_planning(self):
+    def test_planning_changes_nothing_on_disk(self):
+        d = make_run(CASES, done=2)
+        (d / "trials" / "b1" / "002").mkdir(parents=True)
+        with (d / "results.jsonl").open("ab") as f:
+            f.write(b'{"scenario_id": 2, "bu')
+        before = {p: p.read_bytes() for p in d.glob("*") if p.is_file()}
+        plan = self.plan(d)
+        self.assertEqual(plan.done, 2)
+        self.assertEqual(plan.tail_bytes, len(b'{"scenario_id": 2, "bu'))
+        self.assertEqual({p: p.read_bytes() for p in d.glob("*") if p.is_file()}, before)
+        self.assertFalse((d / "results.partial").exists())
+        self.assertTrue((d / "trials" / "b1" / "002").is_dir())
+
+    def test_a_refused_plan_changes_nothing_on_disk(self):
         d = make_run(CASES, done=2)
         with (d / "results.jsonl").open("ab") as f:
             f.write(b'{"scenario_id": 2, "bu')
+        before = (d / "results.jsonl").read_bytes()
+        with self.assertRaises(ledger_io.ResumeRefused):
+            self.plan(d, seed=99)
+        self.assertEqual((d / "results.jsonl").read_bytes(), before)
+        self.assertFalse((d / "results.partial").exists())
+
+    def test_applying_the_plan_quarantines_the_tail_and_sets_the_trial_folder_aside(self):
+        d = make_run(CASES, done=2)
+        (d / "trials" / "b1" / "002").mkdir(parents=True)
+        with (d / "results.jsonl").open("ab") as f:
+            f.write(b'{"scenario_id": 2, "bu')
         plan = self.plan(d)
-        self.assertEqual(plan.done, 2)
-        self.assertEqual(plan.quarantined_bytes, len(b'{"scenario_id": 2, "bu'))
+        kept = ledger_io.apply_resume(d, plan)
+        self.assertEqual(len(kept), 1)
         self.assertTrue((d / "results.partial").is_file())
+        self.assertTrue((d / "results.jsonl").read_bytes().endswith(b"\n"))
+
+    def test_counts_for_the_completion_record_come_from_what_is_on_disk(self):
+        d = make_run(CASES, done=2)
+        (d / "results.partial").write_bytes(b"x" * 37)
+        for name in ("002.interrupted-1", "002.interrupted-2"):
+            (d / "trials" / "b1" / name).mkdir(parents=True)
+        self.assertEqual(ledger_io.disk_counts(d), dict(quarantined_bytes=37, interrupted_attempts=2))
+        self.assertEqual(ledger_io.disk_counts(make_run(CASES, done=1)), dict(quarantined_bytes=0, interrupted_attempts=0))
 
     def test_the_interrupted_trial_folder_is_kept_under_a_new_name(self):
         d = make_run(CASES, done=2)
@@ -223,7 +256,7 @@ class CliResumeTests(unittest.TestCase):
 
     def test_campaign_records_the_guest_config_in_the_plan_and_resumed_counts_in_completion(self):
         text = (HOST / "supervised_campaign.py").read_text()
-        for needle in ("guest_config=", "resumed_rows", "interrupted_attempts", "ledger_io"):
+        for needle in ("guest_config=", "resumed_rows", "ledger_io", "guest-trial-dir.txt", "disk_counts"):
             self.assertIn(needle, text)
 
 
@@ -260,7 +293,186 @@ class OrphanTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 guest_storage.orphan_pids(self.PIDIN, bad)
 
+    def test_a_resume_keeps_the_earlier_preflight_log(self):
+        text = (HOST / "supervised_campaign.py").read_text()
+        self.assertIn('unused_name(out, "guest-preflight.resume"', text)
+
     def test_resume_clears_the_runs_own_orphans_and_records_them(self):
         text = (HOST / "supervised_campaign.py").read_text()
         for needle in ("orphan_pids", "orphans-killed", "kill -KILL"):
             self.assertIn(needle, text)
+
+
+class GateTests(unittest.TestCase):
+    """An errored trial is never a PASS and never dropped, whichever build it hits (the candidate build matters most)."""
+    IDS = ["R1", "R2"]
+
+    def row(self, **kw):
+        return dict(R1="PASS", R2="PASS", **kw)
+
+    def test_one_errored_trial_among_many_passes_is_inconclusive_not_pass(self):
+        import suite_verdict
+        rows = [self.row() for _ in range(29)] + [dict(R1="PASS", R2="PASS", error="ssh dropped")]
+        self.assertEqual(suite_verdict.build_verdict(rows, self.IDS, 30), "INCONCLUSIVE")
+        self.assertEqual(suite_verdict.exit_code({"fixed": "INCONCLUSIVE"}), 2)
+
+    def test_an_errored_trial_with_no_rule_values_is_inconclusive(self):
+        import suite_verdict
+        rows = [self.row() for _ in range(29)] + [dict(error="Guest scratch space low")]
+        self.assertEqual(suite_verdict.build_verdict(rows, self.IDS, 30), "INCONCLUSIVE")
+
+    def test_too_few_trials_is_inconclusive_even_when_all_pass(self):
+        import suite_verdict
+        self.assertEqual(suite_verdict.build_verdict([self.row()] * 29, self.IDS, 30), "INCONCLUSIVE")
+
+    def test_a_fail_stands_beside_errored_trials(self):
+        import suite_verdict
+        rows = [dict(R1="FAIL", R2="PASS"), dict(error="x")]
+        self.assertEqual(suite_verdict.build_verdict(rows, self.IDS, 30), "FAIL")
+
+
+SUMMARY = ROOT / "scripts" / "q4_fault_summary.py"
+
+
+def fault_run(rows, verdicts, counts, exit_code=1, completion=True, error=None, tail=b"", at_fault=None):
+    """A fixture run folder: out/<run>/results.jsonl, out/suite-verdict.json, and the ledger as it was when the fault hit."""
+    base = Path(tempfile.mkdtemp())
+    run = base / "out" / "supervised_d7_aaaaaaaa"
+    run.mkdir(parents=True)
+    data = b"".join(json.dumps(r).encode() + b"\n" for r in rows) + tail
+    (run / "results.jsonl").write_bytes(data)
+    if completion:
+        (run / "completion.json").write_text("{}")
+    verdict = dict(verdicts=verdicts, counts=counts, exit_code=exit_code)
+    if error:
+        verdict["error"] = error
+    (base / "out" / "suite-verdict.json").write_text(json.dumps(verdict))
+    prefix = data if at_fault is None else at_fault
+    (base / "ledger_at_fault.jsonl").write_bytes(prefix)
+    return base / "out"
+
+
+def judge(out, fault, code):
+    r = subprocess.run([sys.executable, str(SUMMARY), str(out), fault, str(code)], capture_output=True, text=True)
+    return r.returncode, r.stdout
+
+
+OKROWS = [dict(scenario_id=i, build="b", R1="PASS") for i in range(3)]
+COUNTS = {"b": {"PASS": 3, "FAIL": 0, "INCONCLUSIVE": 0}}
+
+
+class FaultSummaryTests(unittest.TestCase):
+    def test_a_clean_finished_run_after_a_fault_is_ok_when_the_exit_code_is_not_zero(self):
+        out = fault_run(OKROWS, {"b": "PASS"}, COUNTS)
+        self.assertEqual(judge(out, "sshdrop", 1)[0], 0)
+
+    def test_exit_code_zero_after_a_fault_is_a_violation(self):
+        out = fault_run(OKROWS, {"b": "PASS"}, COUNTS, exit_code=0)
+        self.assertEqual(judge(out, "sshdrop", 0)[0], 1)
+
+    def test_a_build_with_an_errored_row_that_is_marked_pass_is_a_violation(self):
+        rows = OKROWS + [dict(scenario_id=3, build="b", error="ssh dropped")]
+        out = fault_run(rows, {"b": "PASS"}, {"b": {"PASS": 3, "FAIL": 0, "INCONCLUSIVE": 1}})
+        self.assertEqual(judge(out, "sshdrop", 1)[0], 1)
+
+    def test_an_errored_row_not_counted_as_inconclusive_is_a_violation(self):
+        rows = OKROWS + [dict(scenario_id=3, build="b", error="ssh dropped")]
+        out = fault_run(rows, {"b": "INCONCLUSIVE"}, COUNTS)
+        self.assertEqual(judge(out, "sshdrop", 2)[0], 1)
+
+    def test_an_errored_row_counted_inconclusive_is_ok(self):
+        rows = OKROWS + [dict(scenario_id=3, build="b", error="ssh dropped")]
+        out = fault_run(rows, {"b": "INCONCLUSIVE"}, {"b": {"PASS": 3, "FAIL": 0, "INCONCLUSIVE": 1}}, exit_code=2)
+        self.assertEqual(judge(out, "sshdrop", 2)[0], 0)
+
+    def test_a_dropped_trial_is_a_violation(self):
+        out = fault_run(OKROWS, {"b": "INCONCLUSIVE"}, {"b": {"PASS": 2, "FAIL": 0, "INCONCLUSIVE": 0}}, exit_code=2)
+        self.assertEqual(judge(out, "diskfull", 2)[0], 1)
+
+    def test_a_killed_campaign_must_have_an_error_verdict_without_counts(self):
+        good = fault_run(OKROWS, {}, {}, exit_code=3, completion=False, error="exited with code -9")
+        self.assertEqual(judge(good, "sigkill", 3)[0], 0)
+        bad = fault_run(OKROWS, {"b": "PASS"}, COUNTS, exit_code=3, completion=False, error="x")
+        self.assertEqual(judge(bad, "sigkill", 3)[0], 1)
+
+    def test_a_changed_prefix_is_a_violation(self):
+        out = fault_run(OKROWS, {"b": "PASS"}, COUNTS, at_fault=b'{"other": 1}\n')
+        self.assertEqual(judge(out, "sshdrop", 1)[0], 1)
+
+    def test_a_corrupt_complete_line_is_a_violation(self):
+        out = fault_run(OKROWS, {"b": "PASS"}, COUNTS, tail=b"")
+        ledger = next(out.glob("*/results.jsonl"))
+        ledger.write_bytes(ledger.read_bytes() + b"not json\n")
+        self.assertEqual(judge(out, "sshdrop", 1)[0], 1)
+
+    def test_the_word_pass_inside_text_is_not_a_pass_verdict(self):
+        rows = OKROWS + [dict(scenario_id=3, build="b", error='"PASS" quoted in an error')]
+        out = fault_run(rows, {"b": "INCONCLUSIVE"}, {"b": {"PASS": 3, "FAIL": 0, "INCONCLUSIVE": 1}}, exit_code=2)
+        self.assertEqual(judge(out, "sshdrop", 2)[0], 0)
+
+
+class SettleAfterErrorTests(unittest.TestCase):
+    """After a trial errors (ssh dropped, timeout) its workload may still run on the guest and spoil the next trials (seen live:
+    the two trials after an ssh drop errored too). Only this run's own programs are stopped, by pid, and each stop is recorded."""
+    DIR = "/tmp/supervised_d7_aaaaaaaa"
+
+    def make(self, outputs):
+        import supervised_campaign
+        calls = []
+
+        def run(command):
+            calls.append(command)
+            return outputs.pop(0)
+        out = Path(tempfile.mkdtemp()) / "supervised_d7_aaaaaaaa"
+        out.mkdir()
+        return supervised_campaign, out, calls, run
+
+    def test_a_good_row_makes_no_guest_call(self):
+        sc, out, calls, run = self.make([])
+        sc.settle_after_error(out, {"R1": "PASS"}, run)
+        self.assertEqual(calls, [])
+
+    def test_an_errored_row_stops_only_this_runs_programs_by_pid_and_records_them(self):
+        mine = f"100 {self.DIR}/safety_supervisor /x 1\n101 {self.DIR}/motor_buggy 100 1\n102 /tmp/other/motor_buggy 1 1\n"
+        sc, out, calls, run = self.make([mine, "", ""])
+        sc.settle_after_error(out, {"error": "ssh died"}, run)
+        self.assertEqual(len(calls), 3)
+        self.assertIn("kill -KILL 100", calls[1])
+        self.assertIn("kill -KILL 101", calls[1])
+        self.assertNotIn("102", calls[1])
+        self.assertEqual((out / "orphans-killed-1.txt").read_text().splitlines(),
+                         [f"100 {self.DIR}/safety_supervisor", f"101 {self.DIR}/motor_buggy"])
+
+    def test_nothing_running_means_nothing_killed_or_recorded(self):
+        sc, out, calls, run = self.make(["102 /tmp/other/motor_buggy 1 1\n"])
+        sc.settle_after_error(out, {"error": "x"}, run)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(list(out.glob("orphans-killed*")), [])
+
+    def test_a_program_that_survives_kill_stops_the_run(self):
+        mine = f"100 {self.DIR}/safety_supervisor /x 1\n"
+        sc, out, calls, run = self.make([mine, "", mine])
+        with self.assertRaises(ValueError):
+            sc.settle_after_error(out, {"error": "x"}, run)
+
+    def test_the_trial_loop_settles_after_every_errored_row(self):
+        text = (HOST / "supervised_campaign.py").read_text()
+        self.assertIn("settle_after_error(out, row)", text)
+
+
+class FaultScriptTests(unittest.TestCase):
+    """scripts/test_q4_fault.sh must be valid shell, offer every fault Q4 names, and launch the campaign so that a SIGINT
+    can reach it (a shell background job ignores SIGINT unless it is reset)."""
+
+    SCRIPT = ROOT / "scripts" / "test_q4_fault.sh"
+
+    def test_script_is_valid_shell(self):
+        self.assertEqual(subprocess.run(["bash", "-n", str(self.SCRIPT)]).returncode, 0)
+
+    def test_every_q4_fault_has_a_case(self):
+        text = self.SCRIPT.read_text()
+        for fault in ("sshdrop", "sigkill", "sigint", "diskfull", "reboot"):
+            self.assertRegex(text, rf"(?m)^\s+{fault}\)", fault)
+
+    def test_sigint_is_not_left_ignored(self):
+        self.assertIn("signal.SIGINT, signal.SIG_DFL", self.SCRIPT.read_text())

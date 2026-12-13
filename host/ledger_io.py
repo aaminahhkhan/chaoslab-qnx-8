@@ -87,7 +87,7 @@ class ResumePlan:
     run_dir: Path
     done: int
     todo: list
-    quarantined_bytes: int = 0
+    tail_bytes: int = 0
     rows: list = field(default_factory=list)
 
 
@@ -108,14 +108,22 @@ def resume_plan(run_dir, rules_sha256, seed, cases, builds, limits_sha256, guest
     for name, recorded, now in checks:
         if recorded != now:
             raise ResumeRefused(f"the {name} differs from the recorded run (recorded {recorded!r}, now {now!r}); a changed run is not resumed")
-    quarantined = quarantine_tail(run_dir / "results.jsonl") if (run_dir / "results.jsonl").exists() else 0
-    rows = [json.loads(l) for l in (run_dir / "results.jsonl").read_bytes().splitlines()] if (run_dir / "results.jsonl").exists() else []
+    # Planning only reads: nothing on disk changes until apply_resume, so a refusal leaves the run exactly as it was.
+    path = run_dir / "results.jsonl"
+    data = path.read_bytes() if path.exists() else b""
+    whole, _, tail = data.rpartition(b"\n")
+    complete = whole + b"\n" if whole else b""
+    try:
+        _check_lines(complete)
+    except LedgerCorrupt as error:
+        raise ResumeRefused(str(error)) from None
+    rows = [json.loads(l) for l in complete.splitlines()]
     order = [(b, i) for b in plan["builds"] for i in range(len(plan["cases"]))]
     if len(rows) > len(order):
         raise ResumeRefused(f"the ledger has {len(rows)} rows but the plan has only {len(order)} trials")
     if [(r.get("build"), r.get("scenario_id")) for r in rows] != order[:len(rows)]:
         raise ResumeRefused("the ledger rows are not the planned order, so the run is not resumed")
-    return ResumePlan(run_dir, len(rows), order[len(rows):], quarantined, rows)
+    return ResumePlan(run_dir, len(rows), order[len(rows):], len(tail), rows)
 
 
 def set_aside_interrupted(run_dir, plan):
@@ -133,3 +141,19 @@ def set_aside_interrupted(run_dir, plan):
         folder.rename(target)
         kept.append(target)
     return kept
+
+
+def apply_resume(run_dir, plan):
+    """The changes a resume makes, after every check has passed: the torn tail goes to results.partial and the trial that was
+    running is set aside. Returns the folders set aside."""
+    if (Path(run_dir) / "results.jsonl").exists():
+        quarantine_tail(Path(run_dir) / "results.jsonl")
+    return set_aside_interrupted(run_dir, plan)
+
+
+def disk_counts(run_dir):
+    """What the completion record states about interruptions, read from disk so a refused attempt cannot hide any."""
+    run_dir = Path(run_dir)
+    partial = run_dir / "results.partial"
+    return dict(quarantined_bytes=partial.stat().st_size if partial.exists() else 0,
+                interrupted_attempts=len(list((run_dir / "trials").glob("*/*.interrupted-*"))) if (run_dir / "trials").exists() else 0)

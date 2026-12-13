@@ -1,0 +1,2 @@
+{"chaoslab_exit": 1, "completion_written": true, "error_rows": 3, "fault": "sshdrop", "inconclusive_trials": 3, "ledger_invalid_lines": 0, "ledger_rows": 60, "ledger_unterminated_tail_bytes": 0, "prefix_bytes": 19196, "suite_verdict_present": true, "verdict_error": null, "verdict_trials": 60}
+FAULT_RUN_OK

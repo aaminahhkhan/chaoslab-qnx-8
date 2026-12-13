@@ -1,0 +1,2 @@
+{"chaoslab_exit": 3, "completion_written": false, "error_rows": 0, "fault": "sigkill", "ledger_invalid_lines": 0, "ledger_rows": 3, "ledger_unterminated_tail_bytes": 0, "prefix_bytes": 2486, "suite_verdict_present": true, "verdict_error": "The campaign process exited with code -9 before it finished the run (no completion record); its own output above says why (the guest, the QMP socket and the SSH key are the usual causes)"}
+FAULT_RUN_OK

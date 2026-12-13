@@ -1,0 +1,4 @@
+341938198 /tmp/supervised_d7__rhsc0ut/safety_supervisor
+341958679 /tmp/supervised_d7__rhsc0ut/motor_fixed
+341970968 /tmp/supervised_d7__rhsc0ut/nav
+341970969 /tmp/supervised_d7__rhsc0ut/d7_actuator

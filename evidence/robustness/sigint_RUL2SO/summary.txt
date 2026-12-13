@@ -1,0 +1,2 @@
+{"chaoslab_exit": 130, "completion_written": false, "error_rows": 0, "fault": "sigint", "ledger_invalid_lines": 0, "ledger_rows": 33, "ledger_unterminated_tail_bytes": 0, "prefix_bytes": 27545, "suite_verdict_present": false}
+FAULT_RUN_OK
