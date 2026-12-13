@@ -29,6 +29,19 @@ def validate_trial_path(path):
     return path
 
 
+def orphan_pids(pidin_output, deployment_dir):
+    """Processes whose program is a file directly inside this run's deployment folder, as (pid, program) pairs. The program
+    is the first word after the pid, matched as an exact path; arguments and other folders never match."""
+    if not re.fullmatch(r"/tmp/(?:supervised_(?:smoke|d7)|p7_supervised)_[a-z0-9_]{8}", deployment_dir):
+        raise ValueError(f"Unrecognized deployment directory: {deployment_dir}")
+    found = []
+    for line in pidin_output.splitlines():
+        match = re.match(r"^\s*(\d+)\s+(\S+)", line)
+        if match and PurePosixPath(match[2]).parent == PurePosixPath(deployment_dir) and match[2].startswith(deployment_dir + "/"):
+            found.append((int(match[1]), match[2]))
+    return found
+
+
 def archive_trials(paths, destination):
     names = {PurePosixPath(validate_trial_path(path)).name for path in paths}
     _archive(names, destination, {})

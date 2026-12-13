@@ -1,0 +1,83 @@
+{
+  "adapter_level": 1,
+  "builds": [
+    "motor_buggy",
+    "motor_fixed"
+  ],
+  "cases": 30,
+  "counts": {
+    "motor_buggy": {
+      "FAIL": 29,
+      "INCONCLUSIVE": 1,
+      "PASS": 0
+    },
+    "motor_fixed": {
+      "FAIL": 0,
+      "INCONCLUSIVE": 0,
+      "PASS": 30
+    }
+  },
+  "exit_code": 1,
+  "expectation": {
+    "motor_buggy": "expected: bug detected"
+  },
+  "headline": "planted bug detected in motor_buggy: R1 FAIL 29/29 decided trials (95% lower bound on detection 90.19%), as expected; motor_fixed: R1 PASS 30/30 decided trials (95% upper bound on failures 9.50%); R2 PASS 22/22 loaded trials (95% upper bound on failures 12.73%); build verdict PASS",
+  "ledger": {
+    "hash": "verified",
+    "rederived_rows": 59,
+    "results_sha256": "c2b3308de73c2672c694f94e1776eae81953d7c3a992bdd7ce688c38a02bb23d",
+    "skipped_error_rows": 1
+  },
+  "ledger_path": "results/runs/q4/sshdrop_Ktqs2l/out/supervised_d7_nish38cl/results.jsonl",
+  "limits_sha256": "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec",
+  "measures": {
+    "motor_buggy": {
+      "R1": {
+        "FAIL": 29,
+        "INCONCLUSIVE": 1,
+        "PASS": 0
+      },
+      "R2": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 1,
+        "PASS": 21
+      },
+      "actuator_R1": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 1,
+        "PASS": 29
+      }
+    },
+    "motor_fixed": {
+      "R1": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      },
+      "R2": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 22
+      },
+      "actuator_R1": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      }
+    }
+  },
+  "roles": {
+    "motor_buggy": "planted-bug",
+    "motor_fixed": "candidate"
+  },
+  "rules_provenance": "recorded",
+  "rules_sha256": "e6e5b6791657d5c823b0fd5c3420186a9e9148510dc4109fd099ca14cfb8cadd",
+  "seed": 11,
+  "seed_changes_scenarios": false,
+  "suite": "safety",
+  "target": "navmotor",
+  "verdicts": {
+    "motor_buggy": "FAIL",
+    "motor_fixed": "PASS"
+  }
+}

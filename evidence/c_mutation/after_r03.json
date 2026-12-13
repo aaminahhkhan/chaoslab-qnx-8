@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "killed": 1,
+  "results": [
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_rm.c",
+      "id": "R03",
+      "verdict": "KILLED"
+    }
+  ],
+  "total": 1
+}

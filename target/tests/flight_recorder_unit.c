@@ -2,6 +2,10 @@
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
+/* Test seam: observe the ring while a slot is half written. */
+struct fr_ring;
+static void (*g_mid_write)(void *ring, void *slot);
+#define FR_TEST_AFTER_GEN_STORE(ring, slot) do { if (g_mid_write) g_mid_write((ring), (slot)); } while (0)
 #include "flight_recorder.h"
 
 static int checks, failed;
@@ -155,6 +159,29 @@ static void test_concurrent_reader_never_accepts_torn_events(void)
     free(events); free(shared);
 }
 
+static fr_snapshot_t g_mid_snapshot;
+static void snapshot_mid_write(void *ring, void *slot)
+{
+    (void)slot;
+    fr_slot_t events[4];
+    fr_snapshot((const fr_ring_t *)ring, events, &g_mid_snapshot);
+}
+
+/* A slot that is being overwritten by a new lap is half written: the reader must count it as torn, not as overwritten. */
+static void test_a_slot_being_rewritten_is_torn_not_overwritten(void)
+{
+    fr_ring_t *ring = make(4);
+    for (int i = 0; i < 4; ++i)
+        fr_record(ring, 1, 0, i, ~(uint64_t)i);
+    g_mid_write = snapshot_mid_write;
+    fr_record(ring, 1, 0, 4, ~(uint64_t)4);          /* the snapshot runs inside this call, after the first store to the slot */
+    g_mid_write = NULL;
+    CHECK(g_mid_snapshot.torn == 1);
+    CHECK(g_mid_snapshot.overwritten == 0);
+    CHECK(g_mid_snapshot.count == 3);                 /* the other three slots are intact */
+    free(ring);
+}
+
 int main(void)
 {
     test_capacity_is_derived_from_time();
@@ -164,6 +191,7 @@ int main(void)
     test_torn_and_stale_slots_are_reported();
     test_trigger_keeps_the_callers_clock_stamp();
     test_concurrent_reader_never_accepts_torn_events();
+    test_a_slot_being_rewritten_is_torn_not_overwritten();
     printf("FLIGHT_UNIT checks=%d failed=%d\n", checks, failed);
     return failed ? 1 : 0;
 }

@@ -1,0 +1,97 @@
+{
+  "exit_code": 3,
+  "killed": 10,
+  "results": [
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_cmd.h",
+      "id": "C01",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_cmd.h",
+      "id": "C02",
+      "verdict": "SURVIVED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_cmd.h",
+      "id": "C03",
+      "verdict": "SURVIVED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_cmd.h",
+      "id": "C04",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/flight_recorder.h",
+      "id": "F01",
+      "verdict": "SURVIVED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/flight_recorder.h",
+      "id": "F02",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/flight_recorder.h",
+      "id": "F03",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/flight_recorder.h",
+      "id": "F04",
+      "verdict": "INVALID"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/trial_deadline.h",
+      "id": "T01",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/trial_deadline.h",
+      "id": "T02",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/trial_deadline.h",
+      "id": "T03",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/trial_deadline.h",
+      "id": "T04",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_rm.c",
+      "id": "R01",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_rm.c",
+      "id": "R02",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_rm.c",
+      "id": "R03",
+      "verdict": "SURVIVED"
+    }
+  ],
+  "total": 15
+}

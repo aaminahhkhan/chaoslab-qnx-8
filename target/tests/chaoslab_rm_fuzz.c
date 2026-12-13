@@ -95,6 +95,8 @@ int main(int argc, char **argv)
     malformed("exactly_max_invalid", "dumpdumpdumpdumpdumpdumpdumpdumpdumpdumpdumpdumpdumpdumpdumpdump", 64);
     char big[65536];
     memset(big, 'a', sizeof big);
+    malformed("mid_size_1000", big, 1000);               /* fits the receive buffer, so the manager must refuse it by length */
+    malformed("mid_size_2000", big, 2000);
     malformed("oversize", big, sizeof big);
     malformed("embedded_nul", "dump\0x", 6);
     malformed("high_bit", "\xff\xfe\xfd\xfc", 4);

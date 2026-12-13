@@ -64,6 +64,8 @@ int main(void)
     rejects("inject cpu_spike 50 1");                   /* priority above the hog range */
     rejects("inject cpu_spike 60 1");                   /* never at or above the supervisor */
     rejects("inject cpu_spike 99999999999 1");
+    rejects("inject cpu_spike 4294967297 1");           /* ten digits: wraps to 1 in 32 bits, so the digit cap must refuse it */
+    rejects("inject cpu_spike 10 4294967297");
     rejects("inject cpu_spike -5 1");
     rejects("inject cpu_spike +5 1");
     rejects("inject cpu_spike 05 1");                   /* no leading zeros */

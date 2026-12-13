@@ -1,0 +1,7 @@
+{
+  "attempts": 60,
+  "qualified": false,
+  "rules_sha256": "e6e5b6791657d5c823b0fd5c3420186a9e9148510dc4109fd099ca14cfb8cadd",
+  "results_sha256": "c2b3308de73c2672c694f94e1776eae81953d7c3a992bdd7ce688c38a02bb23d",
+  "limits_sha256": "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec"
+}

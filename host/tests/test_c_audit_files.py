@@ -90,7 +90,7 @@ class FuzzTests(unittest.TestCase):
             self.assertIn(needle, text)
 
     def test_guest_script_checks_counters_and_liveness(self):
-        text = (ROOT / "scripts" / "test_q2_resmgr_fuzz.sh").read_text()
+        text = (ROOT / "scripts" / "test_q2_resmgr_fuzz.sh").read_text() + (ROOT / "scripts" / "q2_fuzz_verdict.py").read_text()
         for needle in ("chaoslab_rm_fuzz", "rejected_malformed", "FUZZ_SUMMARY", "state"):
             self.assertIn(needle, text)
 

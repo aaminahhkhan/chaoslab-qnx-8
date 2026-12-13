@@ -61,6 +61,7 @@ overflow, malformed resource-manager messages. Method and honest limits:
 | `target/tests/flight_recorder_unit.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/tests/independent_actuator.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/tests/p7_commands.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
+| `target/tests/trial_deadline_unit.c` | call-site scan | new in Q3: guest unit test for `trial_deadline.h` (parsing, overflow guards, the wait itself). |
 | `target/tests/rcvid_probe.c` | call-site scan | new in Q2: prints rcvid values and tests a narrowed reply. |
 | `target/tests/p7_native.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/tests/p7_update_lock.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |

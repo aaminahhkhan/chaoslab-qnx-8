@@ -1,0 +1,6 @@
+157556761 /tmp/supervised_d7__d4u6umh/motor_buggy 157519896 1 
+/tmp/chaoslab-matrix-03320aea7994-3
+/tmp/chaoslab-matrix-7b1161c99aa9-5
+/tmp/supervised_d7_15nvakbn
+/tmp/supervised_d7__d4u6umh
+/dev/hd0t179              125576     18640    106936      15%  /data/          

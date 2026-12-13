@@ -1,0 +1,103 @@
+{
+  "exit_code": 3,
+  "killed": 13,
+  "results": [
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_cmd.h",
+      "id": "C01",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": "The NUL check is redundant: the printable-character loop that follows rejects every byte below 0x20, NUL included, over exactly the bytes copied, so the parser's answer cannot change.",
+      "file": "target/chaoslab_cmd.h",
+      "id": "C02",
+      "verdict": "EQUIVALENT"
+    },
+    {
+      "equivalent_reason": "A fourth digit makes the value at least 1000, and the range checks (priority 49, count 4) reject it anyway; four digits cannot overflow an int, so no input changes the result.",
+      "file": "target/chaoslab_cmd.h",
+      "id": "C03",
+      "verdict": "EQUIVALENT"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_cmd.h",
+      "id": "C05",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_cmd.h",
+      "id": "C04",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/flight_recorder.h",
+      "id": "F01",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/flight_recorder.h",
+      "id": "F02",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/flight_recorder.h",
+      "id": "F03",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/flight_recorder.h",
+      "id": "F04",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/trial_deadline.h",
+      "id": "T01",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/trial_deadline.h",
+      "id": "T02",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/trial_deadline.h",
+      "id": "T03",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/trial_deadline.h",
+      "id": "T04",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_rm.c",
+      "id": "R01",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_rm.c",
+      "id": "R02",
+      "verdict": "KILLED"
+    },
+    {
+      "equivalent_reason": null,
+      "file": "target/chaoslab_rm.c",
+      "id": "R03",
+      "verdict": "INFRASTRUCTURE"
+    }
+  ],
+  "total": 16
+}

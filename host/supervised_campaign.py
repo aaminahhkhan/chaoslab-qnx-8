@@ -15,10 +15,12 @@ import tempfile
 
 import adapters
 import chaoslab
+import dataclasses
 import guest_config
 import guest_script
+import ledger_io
 import rules as rules_module
-from guest_storage import archive_deployment, archive_trials, check_space, deployment_path
+from guest_storage import archive_deployment, archive_trials, check_space, deployment_path, orphan_pids
 from limits import LIMITS_SHA256, ROOT
 from run_fingerprint import record_environment
 from timeline import repeat_cases
@@ -100,6 +102,37 @@ def trial(target, output, guest, index, build, spec, script, prefix):
     return row
 
 
+def unused_name(folder, stem, suffix):
+    number = 1
+    while (folder / f"{stem}-{number}{suffix}").exists():
+        number += 1
+    return f"{stem}-{number}{suffix}"
+
+
+def clear_orphans(out, processes):
+    """The interrupted run's own workload may still be running on the guest (a SIGKILLed campaign cannot clean up). Only programs
+    started from this run's deployment folder are stopped, by pid; the list is kept in the run folder. Returns a fresh pidin."""
+    orphans = orphan_pids(processes, deployment_path(out))
+    if orphans:
+        note = "".join(f"{pid} {program}\n" for pid, program in orphans)
+        (out / unused_name(out, "orphans-killed", ".txt")).write_text(note)
+        checked("; ".join(f"kill -KILL {pid} 2>/dev/null || :" for pid, _ in orphans) + "; sleep 1")
+        processes = checked("pidin ar")
+        if orphan_pids(processes, deployment_path(out)):
+            raise ValueError("The interrupted run's workload is still running on the guest after kill -KILL")
+    return processes
+
+
+def set_aside_deployment(out):
+    """A resumed run stages afresh: what the interrupted run left (guest copy and manifest) is archived and renamed, never deleted."""
+    gone = chaoslab.remote("test -d " + deployment_path(out), capture=True).returncode != 0
+    if not gone and not (out / "deployment.tar").exists():
+        archive_deployment(out)
+    for name, stem, suffix in (("deployed.json", "deployed.before-resume", ".json"), ("deployment.tar", "deployment.before-resume", ".tar")):
+        if (out / name).exists():
+            (out / name).rename(out / unused_name(out, stem, suffix))
+
+
 def parse_repeat(target, text):
     fault, load, jitter = text.split(":")
     if (fault not in [f["id"] for f in target.faults] or load not in [l["id"] for l in target.loads]
@@ -129,6 +162,7 @@ def main(argv=None):
     parser.add_argument("--cases", type=int, default=200, help="trials per build")
     parser.add_argument("--repeat", help="replay one scenario FAULT:LOAD:JITTER_US --cases times")
     parser.add_argument("--builds", choices=sorted(SELECTION), default="both")
+    parser.add_argument("--resume-run", type=Path, help="continue an interrupted run folder (refused unless it matches exactly)")
     args = parser.parse_args(argv)
     target = rules_module.load(args.target)
     seed = target.campaign["seed"] if args.seed is None else args.seed
@@ -139,7 +173,9 @@ def main(argv=None):
     root = Path(os.environ.get("CHAOSLAB_RESULTS", str(ROOT / "results/runs"))).resolve()
     with (root / "phase_c_d7.lock").open("a") as lock, ExitStack() as cleanup:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        out = Path(tempfile.mkdtemp(prefix="supervised_smoke_" if args.smoke else "supervised_d7_", dir=root))
+        resuming = args.resume_run is not None
+        out = args.resume_run.resolve() if resuming else Path(
+            tempfile.mkdtemp(prefix="supervised_smoke_" if args.smoke else "supervised_d7_", dir=root))
         print(out, flush=True)
         if args.repeat:
             cases = repeat_cases(parse_repeat(target, args.repeat), args.cases)
@@ -148,32 +184,54 @@ def main(argv=None):
             cases = [(first, target.loads[0]["id"], 0), (last, target.loads[-1]["id"], target.campaign["jitter_max_us"])]
         else:
             cases = target.scenarios(args.cases, seed)
-        (out / "rules.toml").write_bytes(target.raw)
-        save(out / "predeclared.json", dict(
-            builds=list(builds), seed=seed, cases=cases, attempts_per_case=1, target=target.name,
-            rules_file=str(args.target), rules_sha256=target.sha256, adapter_level=target.adapter_level,
-            roles=target.roles, limits_sha256=LIMITS_SHA256 if target.frozen_limits else None))
-        record_environment(out / "environment.json")
-        env = json.loads((out / "environment.json").read_text())
+        limits = LIMITS_SHA256 if target.frozen_limits else None
+        guest_cfg = dataclasses.asdict(chaoslab._GUEST)
+        if resuming:
+            plan = ledger_io.resume_plan(out, target.sha256, seed, cases, builds, limits, guest_cfg)
+            kept = ledger_io.set_aside_interrupted(out, plan)
+            env_path = out / unused_name(out, "environment.resume", ".json")
+        else:
+            (out / "rules.toml").write_bytes(target.raw)
+            save(out / "predeclared.json", dict(
+                builds=list(builds), seed=seed, cases=cases, attempts_per_case=1, target=target.name,
+                rules_file=str(args.target), rules_sha256=target.sha256, adapter_level=target.adapter_level,
+                roles=target.roles, limits_sha256=limits, guest_config=guest_cfg))
+            env_path = out / "environment.json"
+        record_environment(env_path)
+        env = json.loads(env_path.read_text())
         guest_config.check_environment(chaoslab._GUEST, env)
         check_space(checked("df -k /tmp"))
         processes = checked("pidin ar")
+        if resuming:
+            processes = clear_orphans(out, processes)
         (out / "guest-preflight.log").write_text(processes)
         names = "|".join(re.escape(n) for n in (*target.executables(), *HELPERS))
         if re.search(rf"^\s*\d+\s+/[^ ]*/(?:{names})(?: |$)", processes, re.M):
             raise ValueError("Guest already has a test workload")
+        if resuming:
+            set_aside_deployment(out)
         guest = stage(target, out, cleanup)
         script = guest_script.render(target)
         (out / "guest-runner.sh").write_text(script)
         clean = True
-        with (out / "results.jsonl").open("x", buffering=1) as ledger:
+        done = set()
+        if resuming:
+            for row in plan.rows:
+                clean &= qualified(target, row)
+            done = {(r["build"], r["scenario_id"]) for r in plan.rows}
+        prefixes = {build: secrets.token_hex(6) for build in builds}
+        with ledger_io.LedgerWriter(out / "results.jsonl", append=resuming) as ledger:
             for build in builds:
-                prefix = secrets.token_hex(6)
                 for index, case in enumerate(cases):
-                    row = trial(target, out, guest, index, build, case, script, prefix)
-                    print(json.dumps(row), file=ledger, flush=True)
+                    if (build, index) in done:
+                        continue
+                    row = trial(target, out, guest, index, build, case, script, prefixes[build])
+                    ledger.append(row)
                     clean &= qualified(target, row)
         save(out / "completion.json", dict(attempts=len(cases) * len(builds), qualified=clean,
+                                           resumed_rows=len(plan.rows) if resuming else 0,
+                                           interrupted_attempts=len(kept) if resuming else 0,
+                                           quarantined_bytes=plan.quarantined_bytes if resuming else 0,
                                            rules_sha256=target.sha256,
                                            results_sha256=hashlib.sha256((out / "results.jsonl").read_bytes()).hexdigest(),
                                            limits_sha256=LIMITS_SHA256 if target.frozen_limits else None))

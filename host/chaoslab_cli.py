@@ -167,6 +167,8 @@ def main(argv=None):
     report.add_argument("--run", type=Path, required=True)
     report.add_argument("--cases", type=int, required=True)
     report.add_argument("--out", type=Path, required=True)
+    run.add_argument("--resume", action="store_true",
+                     help="continue the interrupted run inside --out (same rules file, seed, cases and guest, or it is refused)")
     run.add_argument("--live", action="store_true", help="show the live view while the guest trials run")
     run.add_argument("--evaluate-only", type=Path, help="evaluate an existing campaign directory")
     try:
@@ -189,7 +191,7 @@ def main(argv=None):
     if args.cases is None:
         args.cases = target.campaign["min_trials"]
     builds = tuple(b["name"] for b in target.builds if b["role"] in ROLE_CHOICES[args.build])
-    if not args.evaluate_only and args.out.exists() and (not args.out.is_dir() or any(args.out.iterdir())):
+    if not args.evaluate_only and not args.resume and args.out.exists() and (not args.out.is_dir() or any(args.out.iterdir())):
         # Refused before anything is written, so an earlier or duplicate launch is never mixed with this one.
         print(f"INFRASTRUCTURE ERROR: --out {args.out} is not empty; use a new directory (nothing was changed)")
         return 3
@@ -201,9 +203,18 @@ def main(argv=None):
             run_dir = args.evaluate_only
         else:
             env = dict(os.environ, CHAOSLAB_RESULTS=str(args.out.resolve()))
-            proc = subprocess.Popen(["bash", str(ROOT / "scripts/run_supervised_campaign.sh"), "--target",
-                                     str(args.target), "--seed", str(args.seed), "--cases", str(args.cases),
-                                     "--builds", args.build], env=env, cwd=ROOT)
+            command = ["bash", str(ROOT / "scripts/run_supervised_campaign.sh"), "--target",
+                       str(args.target), "--seed", str(args.seed), "--cases", str(args.cases), "--builds", args.build]
+            if args.resume:
+                command += ["--resume-run", str(_find_run(args.out).resolve())]
+                for name in ("suite-verdict.json", "report.md", "report.json"):   # the earlier answer is kept, not overwritten
+                    old = args.out / name
+                    if old.exists():
+                        n = 1
+                        while (args.out / f"{old.stem}.before-resume-{n}{old.suffix}").exists():
+                            n += 1
+                        old.rename(args.out / f"{old.stem}.before-resume-{n}{old.suffix}")
+            proc = subprocess.Popen(command, env=env, cwd=ROOT)
             if args.live:
                 _follow(proc, args.out, target, 1.0)
             code = proc.wait()

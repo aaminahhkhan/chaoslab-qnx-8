@@ -15,10 +15,11 @@ free_kb=$(qrun "df -k /tmp | tail -1" | awk '{print $4}')
 (( free_kb > 40000 )) || { echo "guest /tmp has only ${free_kb} KiB free"; exit 1; }
 qrun "mkdir '$guest'"
 trap 'qrun "rm -rf $guest" >/dev/null 2>&1 || :' EXIT
-sdk=("$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -Werror -O2 -Itarget)
+tdir=${CHAOSLAB_TARGET_DIR:-target}    # the C mutation check points this at a mutated copy
+sdk=("$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -Werror -O2 -I"$tdir")
 programs=(safety_supervisor robot_sim flight_drain chaoslab_rm chaos_inject hog chaoslab_rm_fuzz)
 for program in "${programs[@]}"; do
-    src="target/$program.c"; [ "$program" = chaoslab_rm_fuzz ] && src="target/tests/$program.c"
+    src="$tdir/$program.c"; [ "$program" = chaoslab_rm_fuzz ] && src="$tdir/tests/$program.c"
     qcc "${sdk[@]}" -o "$out/$program" "$src"
 done
 for program in "${programs[@]}"; do
@@ -81,35 +82,6 @@ EOF
 printf 'ssh_rc=%s\n' "$rc"
 for f in fuzz status-start status-after metrics-before metrics-after; do qpull "$guest/$f.txt" "$out/$f.txt" 2>/dev/null || :; done
 for f in rm.log sup.log drain.log; do qpull "$guest/$f" "$out/$f" 2>/dev/null || :; done
-# Verdict: exact key=value checks, fail closed.
-python3 - "$out" <<'PY'
-import re, sys
-from pathlib import Path
-out = Path(sys.argv[1])
-def kv(name):
-    d = {}
-    for line in (out / name).read_text().splitlines():
-        if "=" in line and not line.startswith("run "):
-            k, v = line.split("=", 1)
-            if k in d:
-                sys.exit(f"INFRASTRUCTURE ERROR: duplicate key {k} in {name}")
-            d[k] = v
-    return d
-try:
-    fuzz = (out / "fuzz.txt").read_text()
-    after, before, status = kv("metrics-after.txt"), kv("metrics-before.txt"), kv("status-after.txt")
-except (OSError, SystemExit) as error:
-    print("INCONCLUSIVE:", error); sys.exit(2)
-summary = re.findall(r"^FUZZ_SUMMARY cases=(\d+) failures=(\d+)$", fuzz, re.M)
-exit_line = re.findall(r"^FUZZ_EXIT rc=(\d+)$", fuzz, re.M)
-if len(summary) != 1 or len(exit_line) != 1:
-    print("INCONCLUSIVE: fuzz client did not finish"); sys.exit(2)
-cases, failures = map(int, summary[0])
-rejected = int(after["rejected_malformed"]) - int(before["rejected_malformed"])
-bad = [l for l in fuzz.splitlines() if l.startswith("FUZZ case=") and l.endswith(" BAD")]
-print(f"cases={cases} failures={failures} rejected_malformed_delta={rejected} state={status.get('state')}")
-if failures or bad or exit_line[0] != "0" or status.get("state") != "RUNNING" or rejected < 1:
-    print("FAIL"); sys.exit(1)
-print("PASS (no violation seen in these cases; not proof)")
-PY
+# Verdict: exact key=value checks, fail closed (scripts/q2_fuzz_verdict.py, covered by host tests).
+python3 "$(dirname "${BASH_SOURCE[0]}")/q2_fuzz_verdict.py" "$out"
 exit $?

@@ -94,6 +94,9 @@ static inline uint64_t fr_record_at(fr_ring_t *ring, uint32_t type, int32_t peer
     fr_slot_t *slot = &ring->slots[head & (ring->capacity - 1)];
     atomic_store_explicit(&slot->gen, 2 * seq - 1, memory_order_relaxed);
     atomic_thread_fence(memory_order_release);
+#ifdef FR_TEST_AFTER_GEN_STORE
+    FR_TEST_AFTER_GEN_STORE(ring, slot);   /* test seam: runs while the slot is half written; not defined in production builds */
+#endif
     slot->seq = seq;
     slot->cycles = cycles;
     slot->mono_ns = mono_ns;

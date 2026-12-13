@@ -1,0 +1,34 @@
+C01 target/chaoslab_cmd.h: KILLED
+C02 target/chaoslab_cmd.h: SURVIVED
+C03 target/chaoslab_cmd.h: SURVIVED
+C04 target/chaoslab_cmd.h: KILLED
+F01 target/flight_recorder.h: SURVIVED
+F02 target/flight_recorder.h: KILLED
+F03 target/flight_recorder.h: KILLED
+F04 target/flight_recorder.h: INVALID
+T01 target/trial_deadline.h: KILLED
+T02 target/trial_deadline.h: KILLED
+T03 target/trial_deadline.h: KILLED
+T04 target/trial_deadline.h: KILLED
+R01 target/chaoslab_rm.c: KILLED
+R02 target/chaoslab_rm.c: KILLED
+R03 target/chaoslab_rm.c: SURVIVED
+| id | file | verdict |
+| --- | --- | --- |
+| C01 | `target/chaoslab_cmd.h` | KILLED |
+| C02 | `target/chaoslab_cmd.h` | SURVIVED |
+| C03 | `target/chaoslab_cmd.h` | SURVIVED |
+| C04 | `target/chaoslab_cmd.h` | KILLED |
+| F01 | `target/flight_recorder.h` | SURVIVED |
+| F02 | `target/flight_recorder.h` | KILLED |
+| F03 | `target/flight_recorder.h` | KILLED |
+| F04 | `target/flight_recorder.h` | INVALID |
+| T01 | `target/trial_deadline.h` | KILLED |
+| T02 | `target/trial_deadline.h` | KILLED |
+| T03 | `target/trial_deadline.h` | KILLED |
+| T04 | `target/trial_deadline.h` | KILLED |
+| R01 | `target/chaoslab_rm.c` | KILLED |
+| R02 | `target/chaoslab_rm.c` | KILLED |
+| R03 | `target/chaoslab_rm.c` | SURVIVED |
+
+killed 10 of 15; exit code 3
