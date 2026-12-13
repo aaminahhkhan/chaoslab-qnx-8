@@ -1,0 +1,12 @@
+Soak repeat A (declared in declaration_repeat.json before the run): heater target, 400 trials per build, seed 5 (the same seed as the first soak), from a clean copy of commit f7efa0d, on the QEMU/KVM guest, started 2026-12-13 about 19:26 local. Repeat B (seed 6) was stopped by a guest kernel panic and has no verdict (repeat_b_guest_crash.txt). Repeat A is never merged with the first soak.
+
+Verdict from the run (exit code 1):
+  guard_slow (planted bug): detected 400 of 400 trials.
+  guard_fast (fixed build): 395 PASS, 5 FAIL, 0 INCONCLUSIVE-only trials. The build verdict is FAIL. Of the 5 failing trials:
+    - 2 are late stops (the guard did trip after the kill, but at 1428.18 ms (scenario 38) and 344.25 ms (scenario 46) against the 50 ms limit; both kill faults under the priority-10 load);
+    - 3 are false trips (safe-state record before the fault; scenarios 65, 69, 223). In each of these the stop rule reads INCONCLUSIVE because no safe-state record followed the fault (the guard had already tripped), and no_false_trip is FAIL.
+  The headline line "2/397 decided trials" counts only the stop rule's decided trials; the 5 trial FAILs above come from both rules.
+Compared with the first soak (seed 5, 1 false trip in 400): the same seed gave a different outcome, so these failures are not tied to the scenario list; the cause of the late stops and false trips is NOT established. Times of 344 ms and 1428 ms are far larger than anything the guard code should produce, which fits a stall of the virtual machine or its host, but no stall record was taken, so this is a guess.
+Drift (repeat_a_drift_summary.json): 4 of the 5 failing trials are in the first quarter of the fixed build's trials (4 of 100) and none in the last quarter (0 of 100); the intervals overlap; no drift is claimed either way. Errors are counted, none dropped.
+Files: repeat_a_results.jsonl.gz (all 800 rows; SHA-256 of the uncompressed ledger 910c6eb8fad745021181df67cd6089ff07fd187788d9603ebccbdcb733620e38), repeat_a_suite-verdict.json, repeat_a_drift_summary.json, repeat_a_chaoslab_output.txt.
+Limits: virtual-machine timing, one run. This does not show the fixed build is faulty on real hardware; the HP results are separate.

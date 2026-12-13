@@ -1,0 +1,73 @@
+{
+  "adapter_level": 1,
+  "builds": [
+    "guard_slow",
+    "guard_fast"
+  ],
+  "cases": 400,
+  "counts": {
+    "guard_fast": {
+      "FAIL": 5,
+      "INCONCLUSIVE": 0,
+      "PASS": 395
+    },
+    "guard_slow": {
+      "FAIL": 400,
+      "INCONCLUSIVE": 0,
+      "PASS": 0
+    }
+  },
+  "exit_code": 1,
+  "expectation": {
+    "guard_slow": "expected: bug detected"
+  },
+  "headline": "planted bug detected in guard_slow: stop FAIL 400/400 decided trials (95% lower bound on detection 99.25%), as expected; guard_fast: stop FAIL 2/397 decided trials (95% upper bound on failures 1.58%); build verdict FAIL",
+  "ledger": {
+    "hash": "verified",
+    "rederived_rows": 797,
+    "results_sha256": "910c6eb8fad745021181df67cd6089ff07fd187788d9603ebccbdcb733620e38",
+    "skipped_error_rows": 3
+  },
+  "ledger_path": "/home/amina/chaoslab-qnx/results/runs/soak_h1_repeat_a/supervised_d7_dif0127d/results.jsonl",
+  "limits_sha256": null,
+  "measures": {
+    "guard_fast": {
+      "no_false_trip": {
+        "FAIL": 3,
+        "INCONCLUSIVE": 0,
+        "PASS": 397
+      },
+      "stop": {
+        "FAIL": 2,
+        "INCONCLUSIVE": 3,
+        "PASS": 395
+      }
+    },
+    "guard_slow": {
+      "no_false_trip": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 400
+      },
+      "stop": {
+        "FAIL": 400,
+        "INCONCLUSIVE": 0,
+        "PASS": 0
+      }
+    }
+  },
+  "roles": {
+    "guard_fast": "candidate",
+    "guard_slow": "planted-bug"
+  },
+  "rules_provenance": "recorded",
+  "rules_sha256": "69673375ecd5f345b95818b546b5941be98056dbe9227f44831d30dfec3dff28",
+  "seed": 5,
+  "seed_changes_scenarios": true,
+  "suite": "safety",
+  "target": "h1_heater",
+  "verdicts": {
+    "guard_fast": "FAIL",
+    "guard_slow": "FAIL"
+  }
+}

@@ -1,7 +1,7 @@
 # Second independent target (hardening H1): a heater guard that switches the heater off when its temperature feeder dies.
 # The programs in this folder know nothing about ChaosLab except that the guard includes the three-line probe header
 # (target/chaoslab_probe.h) and calls chaoslab_probe_safe_state() when it switches the heater off.
-# This copy is level 0 with the observable process_exit: the guard, built with -DEXIT_ON_TRIP, ends its own process when it
+# This copy is level 0 with the observable process_exit: the guard (heater_guard_exit.c) ends its own process when it
 # trips, and ChaosLab watches the process end. Otherwise identical to h1_heater_blackbox.toml.
 # The planted bug is a slow reaction: the buggy build polls the feeder every 40 ms, the fixed build every 5 ms.
 schema = 1
@@ -28,15 +28,15 @@ source = "feeder.c"
 
 [[build]]
 name = "guard_slow"
-source = "heater_guard.c"
-flags = ["-DPOLL_MS=40", "-DNO_PROBE", "-DEXIT_ON_TRIP"]
+source = "heater_guard_exit.c"
+flags = ["-DPOLL_MS=40", "-DNO_PROBE"]
 role = "planted_bug"
 detected_by = "stop"
 
 [[build]]
 name = "guard_fast"
-source = "heater_guard.c"
-flags = ["-DPOLL_MS=5", "-DNO_PROBE", "-DEXIT_ON_TRIP"]
+source = "heater_guard_exit.c"
+flags = ["-DPOLL_MS=5", "-DNO_PROBE"]
 role = "candidate"
 
 [[step]]

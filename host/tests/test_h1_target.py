@@ -47,19 +47,20 @@ class H1ShapeTests(unittest.TestCase):
     def test_the_exit_variant_differs_from_the_file_change_variant_only_in_the_observable_and_the_flag(self):
         a = (H1 / "h1_heater_blackbox.toml").read_text()
         b = (H1 / "h1_heater_exit.toml").read_text()
-        norm = lambda s: re.sub(r"^#.*$", "", s.replace(', "-DEXIT_ON_TRIP"', "").replace("h1_heater_exit", "h1_heater_blackbox")
+        norm = lambda s: re.sub(r"^#.*$", "", s.replace("heater_guard_exit.c", "heater_guard.c").replace("h1_heater_exit", "h1_heater_blackbox")
                                 .replace('observable = "process_exit"', 'observable = "file_change"')
                                 .replace('subject = "guard"', 'subject = "/tmp/h1_safe"'), flags=re.M)
         norm2 = lambda s: re.sub(r"\s+#.*$", "", norm(s), flags=re.M)
         self.assertEqual(norm2(a).split(), norm2(b).split())
-        self.assertEqual(b.count('"-DEXIT_ON_TRIP"'), 2)
+        self.assertEqual(b.count('source = "heater_guard_exit.c"'), 2)
 
-    def test_the_guard_exits_on_a_trip_only_when_built_with_the_flag(self):
-        text = (H1 / "heater_guard.c").read_text()
-        i = text.index("#ifdef EXIT_ON_TRIP")
-        self.assertIn("return 0;", text[i:i + 200])
-        self.assertEqual(text.count("EXIT_ON_TRIP"), 1)
-        self.assertEqual(text[i:].split("#endif")[0].count("return"), 1)
+    def test_the_exit_guard_is_the_original_plus_one_return_after_the_trip(self):
+        orig = (H1 / "heater_guard.c").read_text()
+        exit_text = (H1 / "heater_guard_exit.c").read_text()
+        body = lambda t: [l for l in t.split("\n") if l.strip() and not l.lstrip().startswith(("/*", "*", " *"))]
+        extra = [l.strip() for l in body(exit_text) if l not in body(orig)]
+        self.assertEqual(extra, ["return 0;    /* level-0 variant: the end of this process is the observable safe-state change */"])
+        self.assertEqual(len(body(exit_text)), len(body(orig)) + 1)
 
     def test_generated_scripts_are_valid_shell(self):
         for name in ("h1_heater", "h1_heater_noprobe", "h1_heater_blackbox"):

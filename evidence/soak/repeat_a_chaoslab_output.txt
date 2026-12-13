@@ -1,0 +1,9 @@
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+/home/amina/chaoslab-qnx/results/runs/soak_h1_repeat_a/supervised_d7_dif0127d
+guard_slow   FAIL         (expected: bug detected) PASS=0 FAIL=400 INCONCLUSIVE=0
+guard_fast   FAIL         PASS=395 FAIL=5 INCONCLUSIVE=0
+headline: planted bug detected in guard_slow: stop FAIL 400/400 decided trials (95% lower bound on detection 99.25%), as expected; guard_fast: stop FAIL 2/397 decided trials (95% upper bound on failures 1.58%); build verdict FAIL
+exit code 1  (rules file sha256 69673375ecd5…)
+rc=1
