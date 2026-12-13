@@ -1,0 +1,56 @@
+{
+  "comparisons": {
+    "on": [
+      -0.24907400000000024,
+      0.20681350000000265
+    ],
+    "ring": [
+      -0.12747999999999848,
+      0.2027847499999993
+    ]
+  },
+  "inconclusive_overhead": false,
+  "median_diff_ci_ms": [
+    -0.24907400000000024,
+    0.20681350000000265
+  ],
+  "notes": [],
+  "threshold_ms": 1.0,
+  "trial_errors": 4,
+  "variants": {
+    "off": {
+      "max_ms": 29.772331,
+      "median_ms": 26.7857415,
+      "min_ms": 17.925356,
+      "n": 398,
+      "p95_ms": 28.8937445,
+      "p99_ms": 28.966442,
+      "r1_fail": 0,
+      "r1_straddle": 0,
+      "unexpected_cause": 0
+    },
+    "on": {
+      "max_ms": 29.8728455,
+      "median_ms": 26.797872,
+      "min_ms": 23.8482925,
+      "n": 399,
+      "p95_ms": 28.854219,
+      "p99_ms": 29.209278,
+      "r1_fail": 0,
+      "r1_straddle": 0,
+      "unexpected_cause": 0
+    },
+    "ring": {
+      "max_ms": 29.1576595,
+      "median_ms": 26.7870705,
+      "min_ms": 14.8253485,
+      "n": 399,
+      "p95_ms": 28.9021685,
+      "p99_ms": 28.9976855,
+      "r1_fail": 0,
+      "r1_straddle": 0,
+      "unexpected_cause": 0
+    }
+  },
+  "verdict": "INCONCLUSIVE"
+}

@@ -1,0 +1,49 @@
+{
+  "errors": [
+    {
+      "cause": 1,
+      "cause_name": "heartbeat lost",
+      "index": 163,
+      "mode": 2,
+      "stop_before_check_ms": 2367.626774,
+      "variant": "off"
+    },
+    {
+      "cause": 1,
+      "cause_name": "heartbeat lost",
+      "index": 193,
+      "mode": 2,
+      "stop_before_check_ms": 1883.958272,
+      "variant": "on"
+    },
+    {
+      "cause": 1,
+      "cause_name": "heartbeat lost",
+      "index": 378,
+      "mode": 2,
+      "stop_before_check_ms": 882.136963,
+      "variant": "ring"
+    },
+    {
+      "cause": 2,
+      "cause_name": "command lost",
+      "index": 382,
+      "mode": 2,
+      "stop_before_check_ms": 1891.975571,
+      "variant": "off"
+    }
+  ],
+  "stop_below_22_ms": [
+    {
+      "index": 194,
+      "stop_ms": 14.83,
+      "variant": "ring"
+    },
+    {
+      "index": 352,
+      "stop_ms": 17.93,
+      "variant": "off"
+    }
+  ],
+  "trials_scored": 1196
+}

@@ -12,13 +12,27 @@ from dual_clock import ClockStamp, latency_bounds
 from limits import R1_MS
 
 
+# The supervisor's own stop causes (target/supervision.h, enum stop_cause).
+CAUSE_NAMES = {0: "none", 1: "heartbeat lost", 2: "command lost", 3: "supervisor", 4: "injector lease lost"}
+
+
+def _error(line):
+    head = re.match(r"TRIAL_ERROR variant=(\w+) index=(\d+)", line)
+    fields = dict(re.findall(r"\b(mode|cause|stop_mono_ns|now_mono_ns)=(\d+)", line))
+    gap = None
+    if "stop_mono_ns" in fields and "now_mono_ns" in fields:
+        gap = round((int(fields["now_mono_ns"]) - int(fields["stop_mono_ns"])) / 1e6, 6)
+    return {"variant": head.group(1), "index": int(head.group(2)),
+            "mode": int(fields["mode"]) if "mode" in fields else None,
+            "cause": int(fields["cause"]) if "cause" in fields else None, "stop_before_check_ms": gap}
+
+
 def split_raw(text):
     trials = ro.parse_trials("\n".join(l for l in text.splitlines() if l.startswith("TRIAL variant")))
     errors = []
     for line in text.splitlines():
-        match = re.match(r"TRIAL_ERROR variant=(\w+) index=(\d+)", line)
-        if match:
-            errors.append({"variant": match.group(1), "index": int(match.group(2))})
+        if re.match(r"TRIAL_ERROR variant=(\w+) index=(\d+)", line):
+            errors.append(_error(line))
     return trials, errors
 
 
@@ -52,6 +66,7 @@ def analyses(original, rerun, first_block):
         "C_before_window_plus_rerun": _one("B plus the rerun", keep + rerun_trials, keep_errors + rerun_errors),
         "original_window_alone": _one("original blocks from the window", window, [e for e in orig_errors if e["index"] >= first_block]),
         "rerun_alone": _one("rerun alone", rerun_trials, rerun_errors),
+        "error_details": [dict(e, cause_name=CAUSE_NAMES.get(e["cause"])) for e in orig_errors + rerun_errors],
         "stop_below_22_ms": {"original_before_window": low_latency(keep), "original_window": low_latency(window),
                              "rerun": low_latency(rerun_trials)},
     }

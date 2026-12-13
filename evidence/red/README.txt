@@ -32,6 +32,7 @@ Files:
   fuzz_verdict_red.txt
   guest_config_red.txt
   h1_shm_target_red.txt
+  h1_stall_analysis_red.txt
   hardware_inherited_socket_red.txt
   hardware_report_line_red.txt
   hardware_target_red.txt
@@ -46,6 +47,7 @@ Files:
   inject_args_red.txt
   ledger_hash_required_red.txt
   mutation_copy_red.txt
+  overhead_error_detail_red.txt
   overhead_slice_red.txt
   priority_claims_red.txt
   public_wording_red.txt

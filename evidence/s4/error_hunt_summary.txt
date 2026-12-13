@@ -1,0 +1,23 @@
+R6 error hunt: the overhead run again, 400 trials per variant (1200), declared before the run in declaration_error_hunt.json.
+Run: 20:36 to about 23:17 local on 2026-12-13, clean copy of commit 3341998, same script, schedule (seed 20261212) and margin (1.0 ms) as the earlier R6 runs. The fixture now reports the actuator's mode, stop cause and clocks when a trial errors.
+Files: error_hunt_trials.raw.gz (SHA-256 of the uncompressed ledger c44f5c81c1bb545a06a9805189793c26033b4e80a1dbaac3e950cb5d90321422), error_hunt_overhead.json (the script's own result), error_hunt_analysis.json (host/overhead_window.py), error_hunt_trial_errors.txt, error_hunt_schedule.txt, error_hunt_deployed.sha256.
+
+Verdict (the script's own rule: any errored trial keeps it INCONCLUSIVE): INCONCLUSIVE.
+Scored trials: 1196 (off 398, ring 399, on 399). Errored: 4 of 1200 (about 0.33%). No stop was scored FAIL (r1_fail 0 in every variant).
+Overhead, difference of the median stop latency, 95% bootstrap interval, margin 1.0 ms:
+  recorder on minus off:    [-0.249, +0.207] ms
+  ring only minus off:      [-0.127, +0.203] ms
+  Both lie well inside the 1.0 ms margin: no overhead above 1.0 ms was seen in the 1196 scored trials. Because of the 4 errors this is not a PASS.
+Medians: off 26.786 ms, ring 26.787 ms, on 26.798 ms.
+
+The four errors, all FIXTURE_ERROR not_running_at_fault: the actuator was already in the safe stop state when the fault was about to be injected.
+  off  trial 163: stop cause heartbeat lost, the stop 2.37 s before the check
+  on   trial 193: stop cause heartbeat lost, 1.88 s before
+  ring trial 378: stop cause heartbeat lost, 0.88 s before
+  off  trial 382: stop cause command lost, 1.89 s before
+What this shows: the supervisor itself latched the stop, from a late heartbeat or command, during the trial's own start-up and before any fault was injected. It is not a broken fixture. It happens in the variant with the recorder off (2 of 4), so the recorder is not the cause. With the 3 errors of the first run (all of the same kind, no cause was recorded then) it is 7 errors in 2400 trials, about 0.3%.
+What is not shown: why the heartbeat or command was late. Candidates, none proven: a stall of the VM or of the laptop (earlier tests showed host load alone makes this VM's ticks late; trials 378 and 382 are only 104 s apart, which looks like one disturbance), or a start-up race between the supervisor and the robot program. A control (the same start-up with no fault, many times) was not run here. Cause not established.
+Also: 2 scored trials stopped faster than 22 ms (ring trial 194 at 14.83 ms, off trial 352 at 17.93 ms); cause not established, as in the earlier runs.
+
+Disclosure: during this run the host was not idle. About ten small test files and doc edits ran under nice -n 19 taskset -c 11 (20:3x to 22:3x), and one stub-script test ran without low priority for about 5 minutes around 22:38 before I stopped it (the load average rose from about 0.5 to 1.1). The errors are at blocks 163, 193, 378 and 382 of 400 (3 trials per block, so about the 489th, 579th, 1134th and 1146th trial of 1200). The 22:38 test came around the 900th trial, so errors 163 and 193 happened before it and errors 378 and 382 after it, with the host otherwise quiet; the first two of the earlier run's errors (blocks 152 and 355) came with no such test. So the stub-script test is not the explanation for any error, but the host was not idle for the whole run.
+Nothing was deleted, rerun, tuned or dropped.

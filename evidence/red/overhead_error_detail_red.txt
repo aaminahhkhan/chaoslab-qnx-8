@@ -1,0 +1,6 @@
+# Red: error lines kept only variant and index; the stop cause and timing the fixture now reports were dropped (tests first):
+ERROR: test_an_error_line_keeps_mode_cause_and_how_long_before_the_check_the_stop_happened (test_overhead_window.ErrorDetailTests.
+ERROR: test_the_cause_names_are_the_programs_own (test_overhead_window.ErrorDetailTests.test_the_cause_names_are_the_programs_own)
+FAIL: test_an_error_without_the_new_fields_is_kept_with_none (test_overhead_window.ErrorDetailTests.test_an_error_without_the_new_
+Ran 7 tests in 0.749s
+FAILED (failures=1, errors=2)
