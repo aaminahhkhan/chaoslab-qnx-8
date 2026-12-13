@@ -14,3 +14,4 @@ mount_partitions() {
 }
 mount_partitions
 on -d -t /dev/con1 /proc/boot/hp-netcheck.sh
+on -d -t /dev/con1 /proc/boot/hp-net-fixup.sh

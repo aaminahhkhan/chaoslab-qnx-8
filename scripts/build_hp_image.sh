@@ -18,7 +18,8 @@ if [ "${HP_IMAGE_VARIANT:-usb}" = qemu-ide-test ]; then   # QEMU-only check of e
 else
     cp "$repo/hardware/hp800g1/misc/devb-usb-hp.sh" "$out/img/local/misc_files/"
 fi
-cp "$repo/hardware/hp800g1/misc/hp-netcheck.sh" "$out/img/local/misc_files/"
+cp "$repo/hardware/hp800g1/misc/hp-netcheck.sh" "$repo/hardware/hp800g1/misc/hp-net-fixup.sh" "$out/img/local/misc_files/"
+cp "${HP_NETWORK_CONF:-$repo/hardware/hp800g1/network.conf}" "$out/img/local/misc_files/hp-network.conf"
 cd "$out/img"
 mkqnximage --build --noprompt --type=hp800g1 --extra-dirs="$repo/hardware/hp800g1" --arch=x86_64 \
     --cpu=4 --ram=8G --usb=no --data-size=400 --hostname=chaoslab-hp --ssh-ident="$key" --force > "$out/build.log" 2>&1 || {

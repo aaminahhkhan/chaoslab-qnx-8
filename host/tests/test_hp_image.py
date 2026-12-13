@@ -152,3 +152,38 @@ class HpNetcheckTests(unittest.TestCase):
 
     def test_the_script_is_in_the_boot_image_list(self):
         self.assertIn("hp-netcheck.sh=local/misc_files/hp-netcheck.sh", (RECIPE / "snippets" / "ifs_files.type_hp800g1").read_text())
+
+
+class HpStaticFallbackTests(unittest.TestCase):
+    """Fifth HP boot: the router never answered DHCP on the wired socket, so the HP kept a link-local 169.254 address and could not be reached.
+    The image must wait for a lease and, if none comes, use the fixed address from hardware/hp800g1/network.conf (not hard-coded in the script)."""
+    def _conf(self):
+        out = {}
+        for line in (RECIPE / "network.conf").read_text().splitlines():
+            line = line.split("#", 1)[0].strip()
+            if line:
+                k, _, v = line.partition("=")
+                out[k] = v
+        return out
+
+    def test_conf_has_exactly_the_needed_keys(self):
+        self.assertEqual(sorted(self._conf()), ["HP_DHCP_WAIT", "HP_GATEWAY", "HP_IP", "HP_NETMASK"])
+
+    def test_conf_values_are_well_formed(self):
+        c = self._conf()
+        for k in ("HP_IP", "HP_NETMASK", "HP_GATEWAY"):
+            self.assertRegex(c[k], r"^\d{1,3}(\.\d{1,3}){3}$", k)
+        self.assertTrue(c["HP_DHCP_WAIT"].isdigit())
+
+    def test_script_reads_the_conf_and_applies_it(self):
+        text = "\n".join(l.split("#", 1)[0] for l in (RECIPE / "misc" / "hp-net-fixup.sh").read_text().splitlines())
+        for need in (". /proc/boot/hp-network.conf", "$HP_IP", "$HP_GATEWAY", "$HP_DHCP_WAIT", "slay dhcpcd", "route add default"):
+            self.assertIn(need, text)
+        self.assertNotRegex(text, r"\b192\.168\.\d+\.\d+\b")          # no address typed into the script itself
+
+    def test_wrapper_starts_it_and_the_image_carries_it(self):
+        self.assertIn("/proc/boot/hp-net-fixup.sh", (RECIPE / "misc" / "devb-usb-hp.sh").read_text())
+        self.assertIn("/proc/boot/hp-net-fixup.sh", (RECIPE / "misc" / "devb-ide-test.sh").read_text())
+        ifs = (RECIPE / "snippets" / "ifs_files.type_hp800g1").read_text()
+        self.assertIn("hp-net-fixup.sh=local/misc_files/hp-net-fixup.sh", ifs)
+        self.assertIn("hp-network.conf=local/misc_files/hp-network.conf", ifs)

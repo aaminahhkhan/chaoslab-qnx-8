@@ -14,6 +14,8 @@ while [ $n -lt 180 ]; do
     pidin ar 2>&1 | grep -E "io-sock|dhcpcd|sshd" | grep -v grep | cut -c1-60
     echo "--- last network log lines:"
     slog2info 2>&1 | grep -iE "em0|dhcp|io-sock|link|if_up" | tail -5 | sed -e "s/^.*slog *[0-9]* *//" | cut -c1-78
+    echo "--- fixed-address helper log:"
+    tail -3 /dev/shmem/hp-net-fixup.log 2>&1 | cut -c1-78
     n=$((n+1))
     sleep 10
 done

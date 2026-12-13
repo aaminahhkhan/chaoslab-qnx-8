@@ -1,0 +1,64 @@
+EEEF
+======================================================================
+ERROR: test_conf_has_exactly_the_needed_keys (tests.test_hp_image.HpStaticFallbackTests.test_conf_has_exactly_the_needed_keys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_hp_image.py", line 170, in test_conf_has_exactly_the_needed_keys
+    self.assertEqual(sorted(self._conf()), ["HP_DHCP_WAIT", "HP_GATEWAY", "HP_IP", "HP_NETMASK"])
+                            ^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/tests/test_hp_image.py", line 162, in _conf
+    for line in (RECIPE / "network.conf").read_text().splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/hardware/hp800g1/network.conf'
+
+======================================================================
+ERROR: test_conf_values_are_well_formed (tests.test_hp_image.HpStaticFallbackTests.test_conf_values_are_well_formed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_hp_image.py", line 173, in test_conf_values_are_well_formed
+    c = self._conf()
+        ^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/tests/test_hp_image.py", line 162, in _conf
+    for line in (RECIPE / "network.conf").read_text().splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/hardware/hp800g1/network.conf'
+
+======================================================================
+ERROR: test_script_reads_the_conf_and_applies_it (tests.test_hp_image.HpStaticFallbackTests.test_script_reads_the_conf_and_applies_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_hp_image.py", line 179, in test_script_reads_the_conf_and_applies_it
+    text = "\n".join(l.split("#", 1)[0] for l in (RECIPE / "misc" / "hp-net-fixup.sh").read_text().splitlines())
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/hardware/hp800g1/misc/hp-net-fixup.sh'
+
+======================================================================
+FAIL: test_wrapper_starts_it_and_the_image_carries_it (tests.test_hp_image.HpStaticFallbackTests.test_wrapper_starts_it_and_the_image_carries_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_hp_image.py", line 185, in test_wrapper_starts_it_and_the_image_carries_it
+    self.assertIn("/proc/boot/hp-net-fixup.sh", (RECIPE / "misc" / "devb-usb-hp.sh").read_text())
+AssertionError: '/proc/boot/hp-net-fixup.sh' not found in '#!/bin/sh\n# Stands in for devb-eide on the HP. Starts the USB stack, then the USB mass-storage block driver in plug-and-play mode (`cam pnp`: it does NOT\n# exit when no stick is enumerated yet, which is what the first HP try did) and waits for the disk. devb-umass names its disk /dev/hd0 and the\n# partitions /dev/hd0t177, t178, t179, which is what the rest of the start-up scripts expect.\n# If the stick does not show up it retries with other USB controller settings (both, EHCI only, xHCI only) before giving up.\n# NO SATA or IDE driver is started anywhere in this image, so the PC\'s own hard disk (Windows) is never opened.\n# (No shell pipes here: the pipe service starts later in the boot.)\nBLK="cache=64M,auto=partition,vnode=2000,ncache=2000,commit=low"\n\n# Mount the three partitions HERE, with sync=optional. A USB stick cannot flush its cache, and fs-qnx6 then refuses read/write ("Read-only file system")\n# unless told sync=optional (QNX documentation, fs-qnx6.so). The image\'s own mount_fs.sh exits at once when /data and /system already exist.\n# Risk, stated plainly: without cache flushing a power cut can damage the stick; this is a test target and the image can be rewritten.\nmount_partitions() {\n    mount -t qnx6 -o sync=optional /dev/hd0t177 /boot\n    mount -t qnx6 -o noatime,sync=optional /dev/hd0t178 /system\n    mount -t qnx6 -o sync=optional /dev/hd0t179 /data\n    echo "devb-usb-hp: partitions mounted"\n}\n\ntry_usb() {   # $1 = label, rest = io-usb-otg arguments\n    label=$1; shift\n    echo "devb-usb-hp: attempt \'$label\': io-usb-otg $*"\n    io-usb-otg "$@"\n    waitfor /dev/usb 20 || { echo "devb-usb-hp: USB stack did not start"; return 1; }\n    sleep 6                                   # ports need a few seconds to enumerate\n    devb-umass cam pnp blk $BLK\n    if waitfor /dev/hd0 45; then\n        sleep 2\n        echo "devb-usb-hp: USB disk ready (attempt \'$label\')"\n        mount_partitions\n        on -d -t /dev/con1 /proc/boot/hp-netcheck.sh   # on-screen network status for a photo\n        return 0\n    fi\n    echo "devb-usb-hp: no USB disk with \'$label\'"\n    slay devb-umass\n    slay io-usb-otg\n    sleep 3\n    return 1\n}\n\ntry_usb both -d hcd-ehci -d hcd-xhci && exit 0\ntry_usb ehci -d hcd-ehci && exit 0\ntry_usb xhci -d hcd-xhci && exit 0\n\n# Failure: show what the USB stack saw, so a photo of the screen says why. A shell is still open on this console.\necho "devb-usb-hp: NO USB DISK after three attempts. /dev:"\nls /dev\nio-usb-otg -d hcd-ehci -d hcd-xhci\nsleep 8\necho "devb-usb-hp: usb -v:"\nusb -v > /dev/shmem/usb-v.txt 2>&1\ncat /dev/shmem/usb-v.txt\nslog2info > /dev/shmem/slog.txt 2>&1\necho "devb-usb-hp: USB lines of the system log:"\ngrep -iE "xhci|ehci|usb|umass|hcd" /dev/shmem/slog.txt\nexit 1\n'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+FAILED (failures=1, errors=3)
