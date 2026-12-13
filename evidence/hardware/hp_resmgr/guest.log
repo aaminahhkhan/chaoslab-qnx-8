@@ -1,0 +1,20 @@
+WRITE name=valid1 rc=0
+WRITE name=valid2 rc=0
+WRITE name=valid3 rc=0
+WRITE name=malformed0 rc=1
+WRITE name=malformed1 rc=1
+WRITE name=malformed2 rc=1
+WRITE name=malformed3 rc=1
+WRITE name=malformed4 rc=1
+CLIENT_RESULT op=write uid=-1 bytes=-1 errno=22
+CLIENT_RESULT op=write uid=1000 bytes=-1 errno=1
+CLIENT_RESULT op=write uid=1000 bytes=-1 errno=1
+WRITE name=spike rc=0
+HOGS_RUNNING count=2
+WRITE name=stop rc=0
+HOGS_AFTER_STOP count=0
+CLIENT_RESULT op=read uid=-1 bytes=124 calls=1 errno=0
+CLIENT_RESULT op=read uid=-1 bytes=508 calls=2 errno=0
+CLIENT_RESULT op=read uid=1000 bytes=124 calls=1 errno=0
+WRITE name=kill rc=0
+GUEST_DONE

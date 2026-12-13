@@ -1,0 +1,10 @@
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+/home/amina/chaoslab-qnx/results/runs/hp/navmotor/supervised_d7_i6t5widy
+motor_buggy  FAIL         (expected: bug detected) PASS=0 FAIL=30 INCONCLUSIVE=0
+motor_fixed  PASS         PASS=30 FAIL=0 INCONCLUSIVE=0
+headline: planted bug detected in motor_buggy: R1 FAIL 30/30 decided trials (95% lower bound on detection 90.50%), as expected; motor_fixed: R1 PASS 30/30 decided trials (95% upper bound on failures 9.50%); R2 PASS 22/22 loaded trials (95% upper bound on failures 12.73%); build verdict PASS
+note: with this few trials every scenario comes from the fixed grid, so --seed does not change them
+exit code 1  (limits sha256 8d45ec702e3c…)
+exit 1

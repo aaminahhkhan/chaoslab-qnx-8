@@ -1,0 +1,23 @@
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+results/runs/phase_d_resmgr_amY7Uy
+ssh_rc=0
+PASS guest_completed 
+PASS sent_counts_parsed 
+PASS counters_balance 
+PASS no_failed_runs []
+PASS handler_priority_under_priority_60_client 10
+PASS running_before_commands 
+PASS inject_kill_latched_heartbeat_loss {'state': 'SAFE_ESTOP', 'cause': '1', 'stop_count': '1', 'ring_head': '5329', 'ring_frozen': '1', 'ring_lost_after_freeze': '826', 'last_run_id': '11', 'handler_priority': '10'}
+PASS cpu_spike_started_two_hogs 
+PASS load_stop_removed_hogs 
+PASS unauthorized_writes_get_eperm [{'bytes': '-1', 'errno': '1'}, {'bytes': '-1', 'errno': '1'}]
+PASS embedded_nul_rejected [{'bytes': '-1', 'errno': '22'}]
+PASS reads_terminate_with_data [{'bytes': '124', 'calls': '1', 'errno': '0'}, {'bytes': '508', 'calls': '2', 'errno': '0'}, {'bytes': '124', 'calls': '1', 'errno': '0'}]
+PASS eight_concurrent_writers_all_answered 5 accepted
+PASS every_dump_run_produced_a_verified_file 8 files, 8 runs
+PASS trigger_dump_verified []
+PASS recorder_file_equals_last_dump 
+VERDICT PASS 
+exit 0

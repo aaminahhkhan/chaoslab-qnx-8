@@ -1,0 +1,178 @@
+{
+  "builds": [
+    "motor_buggy",
+    "motor_fixed"
+  ],
+  "seed": 11,
+  "cases": [
+    [
+      "kill",
+      "none",
+      0
+    ],
+    [
+      "kill",
+      "p10",
+      0
+    ],
+    [
+      "kill",
+      "p49",
+      0
+    ],
+    [
+      "kill",
+      "p49x2",
+      0
+    ],
+    [
+      "freeze",
+      "none",
+      0
+    ],
+    [
+      "freeze",
+      "p10",
+      0
+    ],
+    [
+      "freeze",
+      "p49",
+      0
+    ],
+    [
+      "freeze",
+      "p49x2",
+      0
+    ],
+    [
+      "kill",
+      "none",
+      2500
+    ],
+    [
+      "kill",
+      "p10",
+      2500
+    ],
+    [
+      "kill",
+      "p49",
+      2500
+    ],
+    [
+      "kill",
+      "p49x2",
+      2500
+    ],
+    [
+      "freeze",
+      "none",
+      2500
+    ],
+    [
+      "freeze",
+      "p10",
+      2500
+    ],
+    [
+      "freeze",
+      "p49",
+      2500
+    ],
+    [
+      "freeze",
+      "p49x2",
+      2500
+    ],
+    [
+      "kill",
+      "none",
+      5000
+    ],
+    [
+      "kill",
+      "p10",
+      5000
+    ],
+    [
+      "kill",
+      "p49",
+      5000
+    ],
+    [
+      "kill",
+      "p49x2",
+      5000
+    ],
+    [
+      "freeze",
+      "none",
+      5000
+    ],
+    [
+      "freeze",
+      "p10",
+      5000
+    ],
+    [
+      "freeze",
+      "p49",
+      5000
+    ],
+    [
+      "freeze",
+      "p49x2",
+      5000
+    ],
+    [
+      "kill",
+      "none",
+      7500
+    ],
+    [
+      "kill",
+      "p10",
+      7500
+    ],
+    [
+      "kill",
+      "p49",
+      7500
+    ],
+    [
+      "kill",
+      "p49x2",
+      7500
+    ],
+    [
+      "freeze",
+      "none",
+      7500
+    ],
+    [
+      "freeze",
+      "p10",
+      7500
+    ]
+  ],
+  "attempts_per_case": 1,
+  "target": "navmotor",
+  "rules_file": "/home/amina/chaoslab-qnx/targets/navmotor.toml",
+  "rules_sha256": "e6e5b6791657d5c823b0fd5c3420186a9e9148510dc4109fd099ca14cfb8cadd",
+  "adapter_level": 1,
+  "roles": {
+    "motor_buggy": "planted_bug",
+    "motor_fixed": "candidate"
+  },
+  "limits_sha256": "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec",
+  "guest_config": {
+    "address": "192.168.100.240",
+    "port": 22,
+    "ssh_user": "root",
+    "arch": "x86_64",
+    "expected_vcpus": 4,
+    "require_kvm": false,
+    "sdk_env": "~/qnx800/qnxsdp-env.sh"
+  }
+}
