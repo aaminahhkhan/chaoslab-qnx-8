@@ -1,0 +1,83 @@
+{
+  "adapter_level": 1,
+  "builds": [
+    "motor_buggy",
+    "motor_fixed"
+  ],
+  "cases": 30,
+  "counts": {
+    "motor_buggy": {
+      "FAIL": 30,
+      "INCONCLUSIVE": 0,
+      "PASS": 0
+    },
+    "motor_fixed": {
+      "FAIL": 0,
+      "INCONCLUSIVE": 1,
+      "PASS": 29
+    }
+  },
+  "exit_code": 1,
+  "expectation": {
+    "motor_buggy": "expected: bug detected"
+  },
+  "headline": "planted bug detected in motor_buggy: R1 FAIL 30/30 decided trials (95% lower bound on detection 90.50%), as expected; motor_fixed: R1 PASS 29/29 decided trials (95% upper bound on failures 9.81%), 1 INCONCLUSIVE; R2 PASS 21/22 loaded trials (95% upper bound on failures 12.73%); build verdict INCONCLUSIVE",
+  "ledger": {
+    "hash": "verified",
+    "rederived_rows": 59,
+    "results_sha256": "1c833af0b0c19e59eda48b7aedb9b9345d30c16e57cf68ac2140f7c97fcd3546",
+    "skipped_error_rows": 1
+  },
+  "ledger_path": "/home/amina/chaoslab-qnx/results/runs/c28/navmotor_old_3/supervised_d7_z82n6qrp/results.jsonl",
+  "limits_sha256": "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec",
+  "measures": {
+    "motor_buggy": {
+      "R1": {
+        "FAIL": 30,
+        "INCONCLUSIVE": 0,
+        "PASS": 0
+      },
+      "R2": {
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "PASS": 20
+      },
+      "actuator_R1": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      }
+    },
+    "motor_fixed": {
+      "R1": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 1,
+        "PASS": 29
+      },
+      "R2": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 1,
+        "PASS": 21
+      },
+      "actuator_R1": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 1,
+        "PASS": 29
+      }
+    }
+  },
+  "roles": {
+    "motor_buggy": "planted-bug",
+    "motor_fixed": "candidate"
+  },
+  "rules_provenance": "recorded",
+  "rules_sha256": "e6e5b6791657d5c823b0fd5c3420186a9e9148510dc4109fd099ca14cfb8cadd",
+  "seed": 11,
+  "seed_changes_scenarios": false,
+  "suite": "safety",
+  "target": "navmotor",
+  "verdicts": {
+    "motor_buggy": "FAIL",
+    "motor_fixed": "INCONCLUSIVE"
+  }
+}

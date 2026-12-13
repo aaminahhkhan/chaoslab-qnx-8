@@ -71,7 +71,7 @@ static void check_deadlines(supervisor_t *state, uint64_t now)
 }
 
 static void receive_heartbeat(supervisor_t *state, const supervision_frame_t *frame,
-                              const struct _msg_info *info, int rcvid, uint64_t now)
+                              const struct _msg_info *info, rcvid_t rcvid, uint64_t now)
 {
     if (info->msglen != sizeof *frame || info->srcmsglen != sizeof *frame ||
         frame->kind != SUPERVISION_HEARTBEAT ||
@@ -116,7 +116,7 @@ static void clear_lease(supervisor_t *state)
 }
 
 static void receive_control(supervisor_t *state, const supervision_frame_t *frame,
-                            const struct _msg_info *info, int rcvid, uint64_t now)
+                            const struct _msg_info *info, rcvid_t rcvid, uint64_t now)
 {
     if (!state->capability || frame->command_ns != state->capability) {
         FR_NOTE(state, FR_REJECT, info->pid, frame->kind, EPERM);
@@ -235,7 +235,7 @@ int main(int argc, char **argv)
         if (TimerTimeout(CLOCK_MONOTONIC, TIMER_ABSTIME | _NTO_TIMEOUT_RECEIVE,
                          NULL, &deadline, NULL) == -1)
             break;
-        int rcvid = MsgReceive(channel, &input, sizeof input, &info);
+        rcvid_t rcvid = MsgReceive(channel, &input, sizeof input, &info);
         int error = errno;
         const uint64_t now = now_ns();
         check_deadlines(&state, now);

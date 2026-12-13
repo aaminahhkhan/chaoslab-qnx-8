@@ -1,0 +1,33 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261213122357
+Username: WIN-PGTA5700QCH\Amina
+RunAs User: WIN-PGTA5700QCH\Amina
+Configuration Name: 
+Machine: WIN-PGTA5700QCH (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\Amina\Downloads\chaoslab-hp\write_usb.ps1 -Image C:\Users\Amina\Downloads\chaoslab-hp\chaoslab-hp.img -Log C:\Users\Amina\Downloads\chaoslab-hp\write.log
+Process ID: 7728
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+Number FriendlyName          BusType SizeGB PartitionStyle IsSystem IsBoot
+------ ------------          ------- ------ -------------- -------- ------
+     0 MasonSemi RC600 256GB SATA     238.5 GPT                True   True
+     1 VendorCo ProductCode  USB       29.3 MBR               False  False
+TARGET: Disk 1 'VendorCo ProductCode' 29.3 GB, partition style MBR
+ALL DATA ON THIS USB WILL BE ERASED in 20 seconds. Close this window now to cancel.
+written 50 MB
+written 100 MB
+ERROR: Exception calling "Write" with "3" argument(s): "The device is not ready.
+"
+**********************
+Windows PowerShell transcript end
+End time: 20261213122455
+**********************

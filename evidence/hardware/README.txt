@@ -1,0 +1,15 @@
+HP EliteDesk 800 G1 SFF (Intel I217-LM) real-hardware target: bootable USB image. Recipe: hardware/hp800g1/, build: scripts/build_hp_image.sh, guard test: host/tests/test_hp_image.py (red: evidence/red/hp_image_internal_disk_red.txt).
+
+What the image is: the SDP 8.0 mkqnximage "vbox" (BIOS, MBR + IPL + QNX IFS) layout with three changes (custom type hp800g1): the network driver is devs-em.so (it names "Intel(R) I217-LM LPT"), the NIC is em0 with DHCP, and the block driver is a wrapper (devb-usb-hp.sh) that starts the USB stack (EHCI + xHCI) and devb-umass. The generic x86_64 BSP package is NOT installed on this machine, so the image is built from installed SDP parts, not from that BSP.
+The PC's own disk is never opened: boot_image_drivers.txt lists the only block-driver programs in the boot image (devb-umass, no SATA/IDE/NVMe driver); the system partition holds only devb-umass and devb-loopback.
+Image: 513634816 bytes, MBR partitions 177 (boot, IFS), 178 (system), 179 (data, qnx6, 400 MB). SHA-256 of the built image: 6b577e5d60b6890074747a5430ea4221eeea079c9b8a0d03091490a99a04fbc9 (results/runs/hp_image_usb, not tracked: 500 MB).
+
+TESTED in QEMU (a stand-in, not the HP): a QEMU-ONLY variant of the same recipe (HP_IMAGE_VARIANT=qemu-ide-test, disk through devb-eide, e1000e NIC) booted: BIOS boot, em0 up with the em driver, DHCP, sshd accepted the host key (no password), hostname chaoslab-hp, /data mounted (qemu_ide_variant_booted.png).
+NOT VERIFIED: the USB disk path. In QEMU both emulated USB controllers fail with the QNX USB drivers (xHCI: "Enable Slot Command Failed", EHCI: "Timeout waiting for Async advance / Error getting descriptor"; the two screenshots). That points at QEMU's USB emulation, but it is not proven; whether the HP's real USB ports work is only known when the HP boots the stick. The BIOS/legacy boot of the MBR image on the HP is likewise unverified (the HP needs Legacy/CSM boot enabled).
+The Q5/Q4 VM guest (port 2226) was not touched; the QEMU test used port 2230 and was stopped afterwards.
+
+USB WRITTEN (Windows, from WSL through an elevated PowerShell; script scripts/write_usb_windows.ps1, refuses unless exactly one USB disk that is not Disk 0 / system / boot, 1 to 256 GB): Disk 1 'VendorCo ProductCode' 29.3 GB (the owner's Kali stick, erase approved by the owner).
+ attempt 1 (write_usb_first_attempt_bug.log): PowerShell read 0x80000000 as a negative number; nothing written (the stick was cleared by Clear-Disk first).
+ attempt 2 (write_usb_second_attempt_device_not_ready.log): "The device is not ready" after about 100 MB (Windows reacted to the half-written disk or to the E: pop-ups); not verified, discarded.
+ attempt 3 (write_usb_third_attempt_verified.log): automount off during the write, partition table written last, retries: WRITE_OK_VERIFIED, read-back sha256 = image sha256 = 6b577e5d60b6890074747a5430ea4221eeea079c9b8a0d03091490a99a04fbc9.
+ Windows disk 0 (MasonSemi 256 GB) was never a candidate. Verified means the bytes on the USB match the image; it does NOT mean the HP boots it.

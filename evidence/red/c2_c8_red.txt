@@ -1,0 +1,33 @@
+FF..
+======================================================================
+FAIL: test_c2_no_timer_timeout_result_is_ignored (tests.test_c_safety_fixes.CSafetyFixTests.test_c2_no_timer_timeout_result_is_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_c_safety_fixes.py", line 47, in test_c2_no_timer_timeout_result_is_ignored
+    self.assertEqual(bad, {}, "check the TimerTimeout return value before MsgReceive")
+AssertionError: {'target/motor.c': [186], 'target/motor_r2[46 chars]266]} != {}
++ {}
+- {'target/motor.c': [186],
+-  'target/motor_r2_v2.c': [208],
+-  'target/motor_watchdog_v1.c': [266]} : check the TimerTimeout return value before MsgReceive
+======================================================================
+FAIL: test_c8_no_receive_id_is_stored_in_an_int (tests.test_c_safety_fixes.CSafetyFixTests.test_c8_no_receive_id_is_stored_in_an_int)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_c_safety_fixes.py", line 42, in test_c8_no_receive_id_is_stored_in_an_int
+    self.assertEqual(bad, {}, "rcvid must be rcvid_t (64-bit in QNX 8.0)")
+AssertionError: {'target/d1_reference.c': [(185, 'int', 'r[419 chars]d')]} != {}
++ {}
+- {'target/d1_reference.c': [(185, 'int', 'rcvid')],
+-  'target/motor.c': [(189, 'int', 'rcvid')],
+-  'target/motor_r2_v2.c': [(211, 'int', 'rcvid')],
+-  'target/motor_watchdog_v1.c': [(276, 'int', 'rcvid')],
+-  'target/motor_watchdog_v2.c': [(462, 'int', 'rcvid')],
+-  'target/robot_sim.c': [(48, 'const int', 'rcvid')],
+-  'target/safety_supervisor.c': [(74, 'int', 'rcvid'),
+-                                 (119, 'int', 'rcvid'),
+-                                 (238, 'int', 'rcvid')],
+-  'target/tests/phase_b_stall_proxy.c': [(40, 'int', 'rcvid')]} : rcvid must be rcvid_t (64-bit in QNX 8.0)
+----------------------------------------------------------------------
+Ran 4 tests in 0.040s
+FAILED (failures=2)

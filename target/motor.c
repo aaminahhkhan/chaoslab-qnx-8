@@ -172,6 +172,7 @@ int main(void)
 
     g_tick_started = 1;
 
+    int failed = 0;   /* set when the receive timeout cannot be armed (audit C-2): exit status 1 */
     while (running) {
         uint64_t now = now_ns();
 
@@ -183,10 +184,14 @@ int main(void)
 
         uint64_t wait = (state == RUNNING) ? (last_cmd + T - now) : T;
         if (wait < 1000) wait = 1000;
-        TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_RECEIVE, NULL, &wait, NULL);
+        if (TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_RECEIVE, NULL, &wait, NULL) == -1) {
+            perror("motor: TimerTimeout");   /* without the timeout the receive could block and the stale stop would never fire */
+            failed = 1;
+            break;
+        }
 
         recv_msg_t m;
-        int rcvid = MsgReceive(att->chid, &m, sizeof m, NULL);
+        rcvid_t rcvid = MsgReceive(att->chid, &m, sizeof m, NULL);
         uint64_t t = now_ns();
 
         if (rcvid == -1) {
@@ -238,5 +243,5 @@ int main(void)
     stop_tick();
     (void)speed;   /* the "motor speed" is simulated; STOPPED/RUNNING in the log is what we test */
     name_detach(att, 0);
-    return 0;
+    return failed;
 }

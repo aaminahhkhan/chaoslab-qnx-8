@@ -1,0 +1,5 @@
+#if defined(OPT_IO_SOCK_DIAG_yes)
+lib/dll/devs-em-diag.so=lib/dll/devs-em-diag.so
+#else
+lib/dll/devs-em.so=lib/dll/devs-em.so
+#endif

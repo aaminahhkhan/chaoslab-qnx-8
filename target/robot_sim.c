@@ -45,7 +45,7 @@ static int robot_sim(int connection)
         if (TimerTimeout(CLOCK_MONOTONIC, TIMER_ABSTIME | _NTO_TIMEOUT_RECEIVE,
                          NULL, &deadline, NULL) == -1)
             return 1;
-        const int rcvid = MsgReceive(channel, &input, sizeof input, &info);
+        const rcvid_t rcvid = MsgReceive(channel, &input, sizeof input, &info);
         if (rcvid == -1) {
             if (errno == EINTR)
                 continue;

@@ -1,0 +1,25 @@
+# HP EliteDesk 800 G1 (Intel I217-LM, USB boot). Copy of the SDK's vbox definitions with three changes: block driver wrapper, NIC driver, NIC name.
+#define __DEVB_NAME__ devb-usb-hp.sh
+#define __DEVC_NAME__ devc-con
+#define __DEVC_PATH__ /dev/con1
+#define __DEVC_PATH2__ /dev/con2
+#define __DEVC_PATH3__ /dev/con3
+#define __DEVC_PATH4__ /dev/con4
+
+#if defined(IMAGE_TYPE_uefi)
+#define __VIRTUAL__ x86_64,uefi
+#else
+#define __VIRTUAL__ x86_64,bios
+#endif
+#define __LD_QNX__ ldqnx-64.so.2
+#define __STARTUP__ startup-x86
+
+#define __IOPKT_OPTS__
+#define __BOOT_ADDR__ 20m
+#define __DEVB_OPTS__
+#define __DEVC_OPTS__
+#define __HAS_PCI__
+#define __PCI_HW_MODULE__ pci_hw-Intel_x86.so
+
+#define __NETDRIVER__ -d em
+#define __NETDEVICE__ em0

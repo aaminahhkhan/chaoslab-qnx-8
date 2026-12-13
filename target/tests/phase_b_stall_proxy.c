@@ -37,7 +37,7 @@ int main(int argc, char **argv)
         if (TimerTimeout(CLOCK_MONOTONIC, TIMER_ABSTIME | _NTO_TIMEOUT_RECEIVE,
                          NULL, &deadline, NULL) == -1)
             return 1;
-        int rcvid = MsgReceive(front->chid, &cmd, sizeof cmd, NULL);
+        rcvid_t rcvid = MsgReceive(front->chid, &cmd, sizeof cmd, NULL);
         if (rcvid == -1)
             return 1;
         if (rcvid == 0)

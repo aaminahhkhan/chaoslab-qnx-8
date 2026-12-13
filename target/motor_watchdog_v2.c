@@ -459,7 +459,7 @@ int main(int argc, char **argv)
 
         recv_msg_t m;
 
-        int rcvid = MsgReceive(
+        rcvid_t rcvid = MsgReceive(
             att->chid, &m, sizeof m, NULL
         );
 

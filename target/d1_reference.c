@@ -182,7 +182,7 @@ static int server(unsigned delay_ms, enum reference_mode mode)
             ctl_msg_t control;
         } msg;
 
-        int rcvid = MsgReceive(att->chid, &msg, sizeof(msg), NULL);
+        rcvid_t rcvid = MsgReceive(att->chid, &msg, sizeof(msg), NULL);
 
         if (rcvid == -1) {
             if (errno == EINTR) continue;

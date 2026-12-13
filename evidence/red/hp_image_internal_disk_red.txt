@@ -1,0 +1,2 @@
+RED (negative control): recipe copy with devb-eide planted ->
+snippets/ifs_files.type_hp800g1:8 starts or ships an internal-disk driver: sbin/devb-eide

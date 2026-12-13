@@ -1,0 +1,7 @@
+# The system partition is ON the USB pen drive, so everything needed to reach it must be in the boot image.
+sbin/io-usb-otg
+sbin/devb-umass
+lib/dll/devu-hcd-xhci.so
+lib/dll/devu-hcd-ehci.so
+lib/libusbdi.so.2
+[perms=0755] devb-usb-hp.sh=local/misc_files/devb-usb-hp.sh

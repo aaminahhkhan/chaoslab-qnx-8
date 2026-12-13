@@ -1,0 +1,9 @@
+{
+  "declared_before_the_runs": true,
+  "date": "2026-12-13",
+  "context": "After the C-2/C-8 fixes, the first nav/motor run with the NEW binaries (results/runs/c28/navmotor_new, seed 11, 30 cases) gave motor_buggy FAIL 30/30 (expected) and motor_fixed R2 FAIL 1/22 (row 53), so the build verdict was FAIL. Two earlier Q4 runs with the OLD binaries also showed one fixed-build FAIL each. Cause unknown.",
+  "question": "Is the rate of a fixed-build FAIL different between the old and the new binaries on this VM?",
+  "design": "3 more runs with the new binaries and 3 runs with the old binaries (source = git archive of HEAD d41d824, before the fixes), alternating old, new, old, new, old, new; each seed 11, 30 cases, fresh output folders, guest idle before each, one at a time.",
+  "reported": "every row of every run, including the first new run; count of fixed-build trials with any rule FAIL per binary version; no run is dropped, repeated until green, or used to tune a limit.",
+  "not_claimed": "a count of 6 runs per side cannot prove a rate is the same or different; it is reported as measured with its intervals."
+}
