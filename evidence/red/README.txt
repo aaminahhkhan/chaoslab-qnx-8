@@ -22,6 +22,7 @@ Files:
   c_fuzz_mutant_red.txt
   c_mutation_check_red.txt
   ci_red.txt
+  clock_rate_check_literal_red.txt
   clock_rate_check_red.txt
   compare_targets_nolimits_red.txt
   compare_targets_red.txt
@@ -69,6 +70,7 @@ Files:
   sigint_red.txt
   soak_summary_red.txt
   stale_claims_red.txt
+  supervisor_mutants_red.txt
   test_import_path_red.txt
   unfinished_campaign_red.txt
   view_exit_code_red.txt

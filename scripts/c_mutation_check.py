@@ -22,7 +22,7 @@ class Mutant:
     file: str
     old: str
     new: str
-    runner: str                    # "unit" (C unit tests) or "rmfuzz" (resource-manager fuzz client)
+    runner: str                    # "unit" (C unit tests), "rmfuzz" (resource-manager fuzz client) or "supervisor" (phase B independent services)
     equivalent_reason: str = None  # set only after a survivor was shown not to change behaviour
 
 
@@ -55,6 +55,12 @@ MUTANTS = [
     Mutant("R01", "target/chaoslab_rm.c", "    if (kind == FILE_CONTROL)\n        return EBADF;\n", "", "rmfuzz"),
     Mutant("R02", "target/chaoslab_rm.c", "    if (((chaos_attr_t *)ocb->attr)->kind != FILE_CONTROL)\n        return EBADF;\n", "", "rmfuzz"),
     Mutant("R03", "target/chaoslab_rm.c", "} else if (bytes == 0 || bytes > CMD_MAX_BYTES) {", "} else if (bytes == 0) {", "rmfuzz"),
+    # Supervisor and its freshness helper, judged by scripts/test_phase_b_independent.sh (freeze, kill, starve and command faults).
+    Mutant("S01", "target/supervision.h", "return stamp && stamp <= now && now - stamp < budget;", "return stamp && stamp <= now && now - stamp < budget * 1000;", "supervisor"),
+    Mutant("S02", "target/safety_supervisor.c", "        else if (!heartbeat || !command)\n            latch(", "        else if (!heartbeat && !command)\n            latch(", "supervisor"),
+    Mutant("S03", "target/safety_supervisor.c", "!heartbeat ? CAUSE_HEARTBEAT : CAUSE_COMMAND);", "!heartbeat ? CAUSE_COMMAND : CAUSE_HEARTBEAT);", "supervisor"),
+    Mutant("S04", "target/safety_supervisor.c", "    atomic_store_explicit(&state->actuator->mode, SAFE_ESTOP, memory_order_release);\n}", "}", "supervisor"),
+    Mutant("S05", "target/safety_supervisor.c", "    if (count < ACTUATOR_MAX_STOPS) {", "    if (0) {", "supervisor"),
 ]
 
 
@@ -121,6 +127,17 @@ def guest_runner(mutant, work):
             return Outcome("built", tests_passed=False)
         return Outcome("build_failed" if proc.returncode == 3 and "BUILD_FAILED" in proc.stdout else "infrastructure")
     env["CHAOSLAB_TARGET_DIR"] = str(Path(work) / "target")
+    if mutant.runner == "supervisor":
+        proc = subprocess.run(["bash", str(ROOT / "scripts/test_phase_b_independent.sh")], cwd=ROOT, env=env, capture_output=True,
+                              text=True, timeout=900)
+        verdict_lines = [l for l in proc.stdout.splitlines() if l.startswith("INDEPENDENT_VERDICT ")]
+        if proc.returncode == 3 and "BUILD_FAILED" in proc.stdout:
+            return Outcome("build_failed")
+        if len(verdict_lines) == 1 and verdict_lines[0] == "INDEPENDENT_VERDICT PASS" and proc.returncode == 0:
+            return Outcome("built", tests_passed=True)
+        if len(verdict_lines) == 1 and verdict_lines[0] == "INDEPENDENT_VERDICT FAIL" and proc.returncode == 1:
+            return Outcome("built", tests_passed=False)
+        return Outcome("infrastructure")
     proc = subprocess.run(["bash", str(ROOT / "scripts/test_q2_resmgr_fuzz.sh")], cwd=ROOT, env=env, capture_output=True, text=True, timeout=900)
     if proc.returncode == 0 and "PASS" in proc.stdout:
         return Outcome("built", tests_passed=True)

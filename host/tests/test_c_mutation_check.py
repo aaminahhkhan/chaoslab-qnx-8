@@ -1,8 +1,10 @@
 """Q3: the C mutation check. Host tests cover the script's own logic with a stub runner; the real run is on the QNX guest."""
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -106,6 +108,34 @@ class PatchTests(unittest.TestCase):
         cmc.apply_to_tree(m, work)
         self.assertNotEqual((work / m.file).read_bytes(), before)
         self.assertEqual((ROOT / m.file).read_bytes(), before)
+
+
+class SupervisorMutantTests(unittest.TestCase):
+    """The supervisor and its timing helper have mutants, run through the phase B independent-service test on the guest."""
+    def test_supervisor_files_are_covered_by_the_supervisor_runner(self):
+        mine = [m for m in cmc.MUTANTS if m.runner == "supervisor"]
+        self.assertGreaterEqual(len(mine), 4)
+        self.assertTrue({"target/safety_supervisor.c", "target/supervision.h"} <= {m.file for m in mine})
+
+    def test_the_guest_script_builds_from_the_folder_it_is_given_and_reports_its_outcome_in_words(self):
+        text = (ROOT / "scripts" / "test_phase_b_independent.sh").read_text()
+        self.assertIn("CHAOSLAB_TARGET_DIR", text)
+        self.assertNotIn("-Itarget", text)
+        self.assertNotIn(" target/safety_supervisor.c", text)
+        self.assertIn("BUILD_FAILED", text)
+        self.assertIn("INDEPENDENT_VERDICT", text)
+
+    def _run(self, returncode, stdout):
+        done = subprocess.CompletedProcess([], returncode, stdout=stdout, stderr="")
+        with mock.patch.object(cmc.subprocess, "run", return_value=done):
+            return cmc.guest_runner(cmc.Mutant("S", "target/safety_supervisor.c", "", "", "supervisor"), tempfile.mkdtemp())
+
+    def test_runner_reads_the_script_words_exactly(self):
+        self.assertEqual(self._run(0, "INDEPENDENT_VERDICT PASS\n").tests_passed, True)
+        self.assertEqual(self._run(1, "INDEPENDENT_VERDICT FAIL\n").tests_passed, False)
+        self.assertEqual(self._run(3, "BUILD_FAILED safety_supervisor\n").kind, "build_failed")
+        self.assertEqual(self._run(1, "no marker, ssh died\n").kind, "infrastructure")
+        self.assertEqual(self._run(0, "INDEPENDENT_VERDICT FAIL INDEPENDENT_VERDICT PASS").kind, "infrastructure")
 
 
 if __name__ == "__main__":
