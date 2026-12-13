@@ -1,5 +1,2 @@
 devb-umass
 devb-usb-hp.sh
-devu-hcd-ehci.so
-devu-hcd-xhci.so
-io-usb-otg

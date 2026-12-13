@@ -1,0 +1,39 @@
+.FF
+======================================================================
+FAIL: test_the_ide_test_variant_does_the_same_mounts (tests.test_hp_image.HpMountTests.test_the_ide_test_variant_does_the_same_mounts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_hp_image.py", line 120, in test_the_ide_test_variant_does_the_same_mounts
+    self.assertEqual(mount_problems((RECIPE / "misc" / "devb-ide-test.sh").read_text()), [])
+AssertionError: Lists differ: ['/boot is not mounted with sync=optional'[84 chars]nal'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'/boot is not mounted with sync=optional'
+
++ []
+- ['/boot is not mounted with sync=optional',
+-  '/system is not mounted with sync=optional',
+-  '/data is not mounted with sync=optional']
+
+======================================================================
+FAIL: test_the_wrapper_mounts_with_sync_optional (tests.test_hp_image.HpMountTests.test_the_wrapper_mounts_with_sync_optional)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_hp_image.py", line 117, in test_the_wrapper_mounts_with_sync_optional
+    self.assertEqual(mount_problems((RECIPE / "misc" / "devb-usb-hp.sh").read_text()), [])
+AssertionError: Lists differ: ['/boot is not mounted with sync=optional'[84 chars]nal'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'/boot is not mounted with sync=optional'
+
++ []
+- ['/boot is not mounted with sync=optional',
+-  '/system is not mounted with sync=optional',
+-  '/data is not mounted with sync=optional']
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=2)

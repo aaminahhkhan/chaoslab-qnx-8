@@ -64,3 +64,60 @@ class HpImageRecipeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def wrapper_problems(text):
+    """The two mistakes of the first HP try: devb-umass without plug-and-play (it exits when the stick is not enumerated yet), and waiting for
+    a disk name (/dev/umass0) that devb-umass never creates (its disks are /dev/hd0 ...)."""
+    found = []
+    code = "\n".join(l.split("#", 1)[0] for l in text.splitlines())
+    if not re.search(r"devb-umass\s+cam\s+pnp\b", code):
+        found.append("devb-umass is not started with `cam pnp`")
+    if re.search(r"/dev/umass", code):
+        found.append("waits for /dev/umass..., which devb-umass does not create")
+    if not re.search(r"waitfor\s+/dev/hd0\b", code):
+        found.append("does not wait for /dev/hd0")
+    for tool in ("slay", "sleep"):
+        if not re.search(rf"\b{tool}\b", code):
+            found.append(f"no {tool} (needed for the retry with other USB controller settings)")
+    return found
+
+
+class HpWrapperTests(unittest.TestCase):
+    def test_the_wrapper_uses_pnp_and_the_hd0_name(self):
+        self.assertEqual(wrapper_problems((RECIPE / "misc" / "devb-usb-hp.sh").read_text()), [])
+
+    def test_the_first_try_wrapper_is_caught(self):          # negative control, the script the HP actually ran
+        first_try = "io-usb-otg -d hcd-ehci -d hcd-xhci\nwaitfor /dev/usb 20\ndevb-umass \"$@\"\nwaitfor /dev/umass0 60\nln -sP /dev/umass0 /dev/hd0\n"
+        found = wrapper_problems(first_try)
+        self.assertTrue(any("cam pnp" in p for p in found))
+        self.assertTrue(any("/dev/umass" in p for p in found))
+
+    def test_the_wrapper_tries_each_usb_controller_setting(self):
+        text = (RECIPE / "misc" / "devb-usb-hp.sh").read_text()
+        for setting in ("-d hcd-ehci -d hcd-xhci", "-d hcd-ehci", "-d hcd-xhci"):
+            self.assertRegex(text, rf"(?m)^try_usb \w+ {re.escape(setting)} && exit 0$", setting)
+        self.assertRegex(text, r'(?m)^\s+io-usb-otg "\$@"$')   # the attempts really start the stack with their arguments
+
+
+def mount_problems(text):
+    """Second HP try: the disk was found, but every qnx6 mount failed with 'Read-only file system', because a USB stick cannot flush its cache and
+    fs-qnx6 refuses read/write then (sync=mandatory is its default). The wrapper must mount the three partitions itself with sync=optional."""
+    code = "\n".join(l.split("#", 1)[0] for l in text.splitlines())
+    found = []
+    for part, point in (("hd0t177", "/boot"), ("hd0t178", "/system"), ("hd0t179", "/data")):
+        pat = rf"(?m)^\s*mount -t qnx6 -o [\w,=]*sync=optional[\w,=]* /dev/{part} {point}\b"
+        if not re.search(pat, code):
+            found.append(f"{point} is not mounted with sync=optional")
+    return found
+
+
+class HpMountTests(unittest.TestCase):
+    def test_the_wrapper_mounts_with_sync_optional(self):
+        self.assertEqual(mount_problems((RECIPE / "misc" / "devb-usb-hp.sh").read_text()), [])
+
+    def test_the_ide_test_variant_does_the_same_mounts(self):   # so the QEMU run exercises the same lines
+        self.assertEqual(mount_problems((RECIPE / "misc" / "devb-ide-test.sh").read_text()), [])
+
+    def test_negative_control(self):
+        self.assertEqual(len(mount_problems("mount -t qnx6 /dev/hd0t178 /system\n")), 3)

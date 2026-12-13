@@ -1,0 +1,5 @@
+RED: the wrapper that was written to the USB and run on the HP (git HEAD) ->
+devb-umass is not started with `cam pnp`
+waits for /dev/umass..., which devb-umass does not create
+does not wait for /dev/hd0
+no slay (needed for the retry with other USB controller settings)
