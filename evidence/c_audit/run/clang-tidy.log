@@ -1256,6 +1256,47 @@ Error while processing /home/amina/chaoslab-qnx/target/tests/phase_b_heartbeat.c
       |     ^~~~~~~~~~~~~~
 /home/amina/chaoslab-qnx/target/tests/phase_b_stall_proxy.c:67:5: note: cast the expression to void to silence this warning
 7749 warnings generated.
+8062 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:48:70: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   48 |         if (errno != 0 || *end != '\0' || want < 30 || want > 600) { fprintf(stderr, "bad seconds\n"); return 2; }
+      |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:48:70: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:48:70: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   48 |         if (errno != 0 || *end != '\0' || want < 30 || want > 600) { fprintf(stderr, "bad seconds\n"); return 2; }
+      |                                                                      ^~~~~~~
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:48:70: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   48 |         if (errno != 0 || *end != '\0' || want < 30 || want > 600) { fprintf(stderr, "bad seconds\n"); return 2; }
+      |                                                                      ^~~~~~~
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:49:29: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   49 |     } else if (argc != 1) { fprintf(stderr, "usage: rtc_rate_probe [seconds]\n"); return 2; }
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:49:29: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:49:29: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   49 |     } else if (argc != 1) { fprintf(stderr, "usage: rtc_rate_probe [seconds]\n"); return 2; }
+      |                             ^~~~~~~
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:49:29: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   49 |     } else if (argc != 1) { fprintf(stderr, "usage: rtc_rate_probe [seconds]\n"); return 2; }
+      |                             ^~~~~~~
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:56:21: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   56 |     if (last < 0) { fprintf(stderr, "rtc_rate_probe: the clock chip never settled\n"); return 1; }
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:56:21: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:56:21: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   56 |     if (last < 0) { fprintf(stderr, "rtc_rate_probe: the clock chip never settled\n"); return 1; }
+      |                     ^~~~~~~
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:56:21: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   56 |     if (last < 0) { fprintf(stderr, "rtc_rate_probe: the clock chip never settled\n"); return 1; }
+      |                     ^~~~~~~
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:64:22: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   64 |         if (s < 0) { fprintf(stderr, "rtc_rate_probe: the clock chip stopped answering\n"); return 1; }
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:64:22: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:64:22: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   64 |         if (s < 0) { fprintf(stderr, "rtc_rate_probe: the clock chip stopped answering\n"); return 1; }
+      |                      ^~~~~~~
+/home/amina/chaoslab-qnx/target/tests/rtc_rate_probe.c:64:22: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   64 |         if (s < 0) { fprintf(stderr, "rtc_rate_probe: the clock chip stopped answering\n"); return 1; }
+      |                      ^~~~~~~
 8174 warnings generated.
 /home/amina/chaoslab-qnx/target/tests/trial_deadline_unit.c:57:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
    57 |     snprintf(text, sizeof text, "%llu", (unsigned long long)(start + 20000000ull));

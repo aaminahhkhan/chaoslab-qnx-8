@@ -1,0 +1,14 @@
+{
+  "declared_before_the_run": true,
+  "declared_at_utc": "2026-12-13T18:26:07Z",
+  "question": "Does the fixed heater build false-trip again on the VM at about the rate seen in the first soak (1 in 400, scenario 21), and in which scenarios?",
+  "target": "targets/h1_heater/h1_heater.toml (same rules file, hash 69673375ecd5f345b95818b546b5941be98056dbe9227f44831d30dfec3dff28)",
+  "runs": [
+    {"name": "repeat A", "command": "./chaoslab run --suite safety --target targets/h1_heater/h1_heater.toml --seed 5 --cases 400 --out results/runs/soak_h1_repeat_a", "note": "same seed as the first soak"},
+    {"name": "repeat B", "command": "./chaoslab run --suite safety --target targets/h1_heater/h1_heater.toml --seed 6 --cases 400 --out results/runs/soak_h1_repeat_b", "note": "another seed, so scenarios beyond the fixed grid differ"}
+  ],
+  "trials_per_build_per_run": 400,
+  "reading": "Counts only: false trips (a safe-state record before the fault) and stop FAILs per build, with 95% intervals; each run is shown separately and never merged with the first soak or with each other. A repeat with 0 false trips does not show the first one was a fluke; a repeat with false trips shows it is not rare. No limits or rules change; errored trials stay counted; nothing is rerun to get a different result.",
+  "host_conditions": "run from a clean copy of the committed tree; other work on the laptop limited to small tests under nice -n 19 taskset -c 11, which will be listed in the summary; the HP session works only on the PC.",
+  "limits": "Virtual-machine timing."
+}

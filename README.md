@@ -48,6 +48,8 @@ Pick one observable moment: the heater is switched off, the motor is stopped, th
 
 ### Step 3: Start a rules file
 
+For a program with a planner and a guarded program, `./chaoslab init --help` writes a first draft from your answers (the deadline has no default, and the file is written only if the strict loader accepts it). Read and edit it before use.
+
 Copy `targets/h1_heater/h1_heater.toml` next to your sources and rename it. The file is strict TOML: an unknown key, a duplicate key or a missing source file stops the run with exit code 3 before the guest is touched. Start with the target block:
 
 ```toml

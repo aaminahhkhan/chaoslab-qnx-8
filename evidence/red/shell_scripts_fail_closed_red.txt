@@ -1,0 +1,3 @@
+# Red: the fail-closed test run against a deliberately broken copy of the scripts (test_phase_b_stall.sh made to print a pass and exit 0 with no guest):
+failures: 1 errors: 0
+AssertionError: 0 == 0 : test_phase_b_stall.sh exited 0 with no guest

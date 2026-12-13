@@ -64,12 +64,14 @@ Files:
   robustness_red.txt
   robustness_settle_red.txt
   robustness_sigint_launch_red.txt
+  rules_init_red.txt
   run_folder_argument_red.txt
   s1_red_rerun_from_ff697bd.txt
   s4_liveview_red.txt
   s6_blackbox_red.txt
   s6_loader_red.txt
   scratch_leak_red.txt
+  shell_scripts_fail_closed_red.txt
   sigint_outer_red.txt
   sigint_red.txt
   soak_summary_red.txt

@@ -159,6 +159,18 @@ def main(argv=None):
     rp.add_argument("--counterexample", type=Path, required=True)
     rp.add_argument("--repeats", type=int, default=10)
     rp.add_argument("--out", type=Path, required=True)
+    init = sub.add_parser("init", help="write a starter rules file from explicit answers (the limit has no default)")
+    init.add_argument("--name", required=True)
+    init.add_argument("--planner-source", required=True, help="the program that is killed or frozen (a .c file next to --out)")
+    init.add_argument("--build-source", required=True, help="the program whose safe-state reaction is tested")
+    init.add_argument("--build-name", required=True)
+    init.add_argument("--safe-file", required=True, help="status file the program changes when it reaches its safe state")
+    init.add_argument("--planner-ready", required=True, help="regular expression for the planner's ready line")
+    init.add_argument("--build-ready", required=True, help="regular expression for the program's ready line")
+    init.add_argument("--limit-ms", type=int, required=True, help="the deadline in milliseconds, chosen by you")
+    init.add_argument("--planted-source", help="optional known-bad build, to show the tester can fail")
+    init.add_argument("--planted-name")
+    init.add_argument("--out", type=Path, required=True)
     live = sub.add_parser("live", help="live view of a campaign directory (follows until it completes)")
     live.add_argument("--run", type=Path, required=True)
     live.add_argument("--interval", type=float, default=1.0)
@@ -191,6 +203,18 @@ def main(argv=None):
             print(f"INFRASTRUCTURE ERROR: {error}")
             return 3
         print(f"bundle {args.out}: {len(manifest['files'])} files, sha256 {viewer._sha(args.out)}")
+        return 0
+    if args.command == "init":
+        import rules_init
+        try:
+            rules_init.write(args.out, name=args.name, planner_source=args.planner_source, build_source=args.build_source,
+                             build_name=args.build_name, safe_file=args.safe_file, planner_ready=args.planner_ready,
+                             build_ready=args.build_ready, limit_ms=args.limit_ms, planted_source=args.planted_source,
+                             planted_name=args.planted_name)
+        except rules_init.InitError as error:
+            print("INFRASTRUCTURE ERROR:", error)
+            return 3
+        print(f"wrote {args.out}; read it, edit it, then: ./chaoslab run --suite safety --target {args.out} --seed 1")
         return 0
     if args.command == "view":
         import viewer
