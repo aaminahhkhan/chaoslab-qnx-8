@@ -31,6 +31,7 @@ Files:
   full_suite_name_clash_red.txt
   fuzz_verdict_red.txt
   guest_config_red.txt
+  h1_exit_variant_red.txt
   h1_shm_target_red.txt
   h1_stall_analysis_red.txt
   hardware_inherited_socket_red.txt
@@ -46,6 +47,7 @@ Files:
   hp_wrapper_first_try_red.txt
   inject_args_red.txt
   ledger_hash_required_red.txt
+  liveweb_red.txt
   mutation_copy_red.txt
   overhead_error_detail_red.txt
   overhead_slice_red.txt

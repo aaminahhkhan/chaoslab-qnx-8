@@ -1,0 +1,10 @@
+{
+  "declared_before_the_run": true,
+  "declared_at_utc": "2026-12-13T18:29:18Z",
+  "question": "Does the level-0 process_exit observable work on the real guest: is the planted slow build FAILed, the fast build not FAILed, and is a missing watcher output never a PASS?",
+  "target": "targets/h1_heater/h1_heater_exit.toml (guard built with -DEXIT_ON_TRIP; ChaosLab watches the guard process end; no probe call, no status file)",
+  "command": "./chaoslab run --suite safety --target targets/h1_heater/h1_heater_exit.toml --seed 5 --cases 30 --out results/runs/level0_exit",
+  "trials_per_build": 30,
+  "reading": "The verdict is whatever the tool prints. The fixed build can pass only if 30 trials are all scored; any error stays counted. A planted-bug miss is reported as a finding. No limit or rule is changed after the run.",
+  "limits": "Virtual-machine timing; the process end is seen by a polling watcher, so its time has the watcher's resolution; this shows the observable works, not that every program can be wrapped this way."
+}

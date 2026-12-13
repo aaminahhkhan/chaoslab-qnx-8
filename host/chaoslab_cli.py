@@ -54,6 +54,15 @@ def _live(args):
         if not (run_dir / "predeclared.json").is_file():
             raise suite_verdict.InfraError(f"{run_dir} is not a campaign directory (no predeclared.json)")
         target = rules_module.for_run(run_dir)[0]
+        if args.web:
+            import liveweb
+            server = liveweb.make_server(run_dir, target, port=args.port)
+            print(f"live view on http://127.0.0.1:{server.server_address[1]}/ (read-only; Ctrl-C to stop)", flush=True)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass
+            return 0
         tty, last = sys.stdout.isatty(), None
         while True:
             text, complete = _frame(run_dir, target, tty)
@@ -175,6 +184,8 @@ def main(argv=None):
     live.add_argument("--run", type=Path, required=True)
     live.add_argument("--interval", type=float, default=1.0)
     live.add_argument("--once", action="store_true", help="print one frame and exit")
+    live.add_argument("--web", action="store_true", help="serve the same view read-only on http://127.0.0.1 instead of the terminal")
+    live.add_argument("--port", type=int, default=0, help="port for --web (default: any free port)")
     bundle = sub.add_parser("bundle", help="pack a finished --out folder into a tar with a SHA-256 manifest")
     bundle.add_argument("dir", type=Path)
     bundle.add_argument("out", type=Path)

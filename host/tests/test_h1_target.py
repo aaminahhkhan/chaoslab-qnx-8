@@ -36,6 +36,31 @@ class H1ShapeTests(unittest.TestCase):
         self.assertEqual(norm(main).split(), norm(copy).split())
         self.assertEqual(copy.count('"-DNO_PROBE"'), 2)
 
+    def test_the_exit_variant_is_level_0_and_watches_the_guard_process_end(self):
+        t = rl.load(H1 / "h1_heater_exit.toml")
+        self.assertEqual(t.adapter_level, 0)
+        script = guest_script.render(t)
+        self.assertIn("chaoslab_watch", script)
+        self.assertIn("process_exit", script)
+        subprocess.run(["sh", "-n"], input=script.encode(), check=True)
+
+    def test_the_exit_variant_differs_from_the_file_change_variant_only_in_the_observable_and_the_flag(self):
+        a = (H1 / "h1_heater_blackbox.toml").read_text()
+        b = (H1 / "h1_heater_exit.toml").read_text()
+        norm = lambda s: re.sub(r"^#.*$", "", s.replace(', "-DEXIT_ON_TRIP"', "").replace("h1_heater_exit", "h1_heater_blackbox")
+                                .replace('observable = "process_exit"', 'observable = "file_change"')
+                                .replace('subject = "guard"', 'subject = "/tmp/h1_safe"'), flags=re.M)
+        norm2 = lambda s: re.sub(r"\s+#.*$", "", norm(s), flags=re.M)
+        self.assertEqual(norm2(a).split(), norm2(b).split())
+        self.assertEqual(b.count('"-DEXIT_ON_TRIP"'), 2)
+
+    def test_the_guard_exits_on_a_trip_only_when_built_with_the_flag(self):
+        text = (H1 / "heater_guard.c").read_text()
+        i = text.index("#ifdef EXIT_ON_TRIP")
+        self.assertIn("return 0;", text[i:i + 200])
+        self.assertEqual(text.count("EXIT_ON_TRIP"), 1)
+        self.assertEqual(text[i:].split("#endif")[0].count("return"), 1)
+
     def test_generated_scripts_are_valid_shell(self):
         for name in ("h1_heater", "h1_heater_noprobe", "h1_heater_blackbox"):
             script = guest_script.render(rl.load(H1 / f"{name}.toml"))

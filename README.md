@@ -163,7 +163,7 @@ Use at least 30 trials per build, the declared `min_trials`; with fewer, the can
 
 The `--out` folder holds one `supervised_d7_*` run folder plus `report.md`, `report.json` and `suite-verdict.json`. The commands below take either the `--out` folder or the run folder inside it.
 
-`--live` shows rule lights, the latest safe-state time against the limit with its margin, a histogram, and a count of trials with missing evidence while the guest runs.
+`--live` shows rule lights, the latest safe-state time against the limit with its margin, a histogram, and a count of trials with missing evidence while the guest runs. `./chaoslab live --run results/runs/mine --web` shows the same view as a read-only page on `http://127.0.0.1` only (it reloads itself and cannot change anything).
 
 ### Step 10: Read the result
 

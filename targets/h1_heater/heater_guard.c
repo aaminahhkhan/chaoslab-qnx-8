@@ -67,6 +67,9 @@ int main(void)
 #endif
             printf("HEATER_OFF\n");
             fflush(stdout);
+#ifdef EXIT_ON_TRIP
+            return 0;    /* level-0 variant: the end of this process is the observable safe-state change */
+#endif
         }
     }
 }

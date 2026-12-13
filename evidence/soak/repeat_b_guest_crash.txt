@@ -1,0 +1,6 @@
+Soak repeat B (heater, seed 6, 400 trials per build) did not finish. Found 2026-12-13T19:00:26Z.
+
+What happened: repeat B started at 2026-12-13T18:57:21Z. After 40 recorded trials (scenario 39 was the last row written) the guest stopped answering (ssh: connection timed out during banner exchange) and the campaign ended with INFRASTRUCTURE ERROR, exit code 3. No verdict exists for repeat B. The 40 rows are kept in results/runs/soak_h1_repeat_b (not committed; scratch) and are not used for any count.
+Guest serial log (tail kept in repeat_b_guest_panic_serial_tail.txt.gz): a kernel register dump inside the QNX process manager (nto_process), with the crashing thread being the just-spawned feeder (address space still the shell's). This is the same shape as the earlier kernel panic described in evidence/determinism/README.txt (Q5). It is the second such panic seen on this VM; the cause is not known.
+Not done: the guest was NOT restarted (the QEMU process belongs to the owner and no tool here resets it). Repeat A finished before the crash and stands alone (see evidence/soak/repeat_a_summary.txt once written). Nothing was rerun or retried.
+Consequence for later guest items (level-0 exit check, nav/motor seed-21 run, timing probes): not run, they need the guest restarted by the owner.

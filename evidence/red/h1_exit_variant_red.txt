@@ -1,0 +1,6 @@
+# Red: no level-0 process_exit variant of the heater target existed (tests written before the files):
+ERROR: test_the_exit_variant_differs_from_the_file_change_variant_only_in_the_observable_and_the_flag (test_h1_target.H1ShapeTests.test_the_
+ERROR: test_the_exit_variant_is_level_0_and_watches_the_guard_process_end (test_h1_target.H1ShapeTests.test_the_exit_variant_is_level_0_and_
+ERROR: test_the_guard_exits_on_a_trip_only_when_built_with_the_flag (test_h1_target.H1ShapeTests.test_the_guard_exits_on_a_trip_only_when_bu
+Ran 10 tests in 0.016s
+FAILED (errors=3)
