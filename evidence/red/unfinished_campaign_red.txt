@@ -1,0 +1,4 @@
+Red run before the implementation (tests written first), 2026-12-13
+FAIL: test_a_campaign_that_died_is_named_with_its_exit_code (CampaignDiedTests)
+FAIL: test_partial_run_without_completion_record (UnfinishedCampaignTests)
+(test_a_finished_campaign_with_a_failing_build_is_not_called_unfinished passes before and after: it guards against over-reporting)

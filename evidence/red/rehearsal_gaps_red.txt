@@ -1,0 +1,7 @@
+FAIL: test_a_campaign_that_died_is_named_with_its_exit_code (test_suite_cli.CampaignDiedTests.test_a_campaign_that_died_is_named_with_its_exit_code)
+Ran 25 tests in 0.186s
+FAILED (failures=1)
+FAIL: test_step_one_says_how_to_check_the_guest_is_up (test_readme.GuestSetupTests.test_step_one_says_how_to_check_the_guest_is_up)
+FAIL: test_step_one_says_where_the_qmp_socket_comes_from (test_readme.GuestSetupTests.test_step_one_says_where_the_qmp_socket_comes_from)
+Ran 10 tests in 0.477s
+FAILED (failures=2)

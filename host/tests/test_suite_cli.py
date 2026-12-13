@@ -185,6 +185,122 @@ class OutputDirectoryTests(unittest.TestCase):
         self.assertIn("not empty", buffer.getvalue())
 
 
+class DefaultCasesTests(unittest.TestCase):
+    """The default trial count is the rules file's min_trials, so a default run can reach PASS."""
+
+    def command_for(self, *extra, target=None):
+        from unittest import mock
+        out = Path(tempfile.mkdtemp()) / "out"
+        seen = {}
+
+        def fake_popen(command, **kw):
+            seen["command"] = command
+            raise OSError("stop here: no guest in unit tests")
+        with mock.patch.object(chaoslab_cli.subprocess, "Popen", side_effect=fake_popen):
+            args = ["run", "--suite", "safety", "--seed", "1", "--out", str(out), *extra]
+            if target:
+                args += ["--target", str(target)]
+            chaoslab_cli.main(args)
+        command = seen["command"]
+        return command[command.index("--cases") + 1]
+
+    def test_default_is_the_declared_minimum(self):
+        self.assertEqual(self.command_for(), "30")
+
+    def test_another_rules_file_gives_its_own_minimum(self):
+        import test_rules_loader as trl
+        path = trl.mutate("min_trials = 30", "min_trials = 45")
+        self.assertEqual(self.command_for(target=path), "45")
+
+    def test_an_explicit_value_is_kept(self):
+        self.assertEqual(self.command_for("--cases", "7"), "7")
+
+
+class CampaignDiedTests(unittest.TestCase):
+    """When the guest campaign process dies before writing a ledger, the error says so and gives its exit code."""
+
+    def run_with_exit_code(self, code):
+        import contextlib
+        import io
+        from unittest import mock
+        out = Path(tempfile.mkdtemp()) / "out"
+
+        class Dead:
+            returncode = code
+
+            def poll(self):
+                return code
+
+            def wait(self):
+                return code
+        buffer = io.StringIO()
+        with mock.patch.object(chaoslab_cli.subprocess, "Popen", return_value=Dead()), contextlib.redirect_stdout(buffer):
+            result = chaoslab_cli.main(["run", "--suite", "safety", "--seed", "1", "--cases", "3", "--out", str(out)])
+        return result, buffer.getvalue()
+
+    def test_a_campaign_that_died_is_named_with_its_exit_code(self):
+        result, text = self.run_with_exit_code(2)
+        self.assertEqual(result, 3)
+        self.assertIn("campaign process exited with code 2", text)
+        self.assertIn("before writing a ledger", text)
+        self.assertNotIn("Unreadable ledger", text)
+
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+
+
+class UnfinishedCampaignTests(unittest.TestCase):
+    """A campaign that dies before it finishes is named as such, not reported as a missing ledger file."""
+
+    def run_main(self, populate=None, returncode=1):
+        import contextlib
+        import io
+        from unittest import mock
+        out = Path(tempfile.mkdtemp()) / "out"
+
+        class FakeProc:
+            def __init__(self, *a, **k):
+                if populate:
+                    populate(out)
+                self.returncode = returncode
+
+            def poll(self):
+                return self.returncode
+
+            def wait(self):
+                return self.returncode
+        buffer = io.StringIO()
+        with mock.patch.object(chaoslab_cli.subprocess, "Popen", FakeProc), contextlib.redirect_stdout(buffer):
+            code = chaoslab_cli.main(["run", "--suite", "safety", "--target", str(ROOT_DIR / "targets/h1_heater/h1_heater.toml"),
+                                      "--seed", "1", "--out", str(out)])
+        return code, buffer.getvalue(), out
+
+
+    def test_partial_run_without_completion_record(self):
+        def partial(out):
+            run = out / "supervised_d7_x"
+            run.mkdir(parents=True)
+            (run / "predeclared.json").write_text("{}")
+            (run / "results.jsonl").write_text('{"scenario_id": 0}\n')
+        code, text, _ = self.run_main(partial, returncode=1)
+        self.assertEqual(code, 3)
+        self.assertIn("campaign process exited with code 1 before it finished", text)
+        self.assertNotIn("Unreadable ledger", text)
+
+    def test_a_finished_campaign_with_a_failing_build_is_not_called_unfinished(self):
+        import shutil
+        import test_ledger_trust as tlt
+
+        def finished(out):
+            out.mkdir(parents=True, exist_ok=True)
+            run, _ = tlt.h1_run()
+            shutil.copytree(run, out / "supervised_d7_x")
+        code, text, _ = self.run_main(finished, returncode=1)
+        self.assertEqual(code, 1)
+        self.assertNotIn("before it finished", text)
+        self.assertNotIn("before writing a ledger", text)
+
+
 class CommandTests(unittest.TestCase):
     def test_evaluate_only_writes_a_verdict_file_and_returns_the_exit_code(self):
         run = write_run(good(3))

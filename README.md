@@ -4,6 +4,158 @@ ChaosLab injects faults into a simulated navigation and motor system on **QNX 8.
 
 Navigation sends commands approximately every 10 ms using QNX message passing. The Watchdog V2 motor checks for stale commands from a separate FIFO thread, with a 30 ms stale timeout. The injector and motor record timestamps using the guest's monotonic clock. The host orchestrates tests and reads the traces.
 
+## Test your own process in ten steps
+
+ChaosLab can test a QNX program you wrote, using only a rules file. You do not edit ChaosLab's code. The nav/motor system above is itself run through a rules file (`targets/navmotor.toml`), and a second program that was not written around ChaosLab (a heater guard) has one too (`targets/h1_heater/h1_heater.toml`). The steps below use the heater guard as the worked example. Each step says what to write and what to expect.
+
+### Step 1: Prepare the guest
+
+You need QNX SDP 8.0 at `~/qnx800`, a dedicated two-vCPU QNX 8.0 guest under QEMU/KVM with root SSH, and that guest's QEMU monitor socket. The campaign refuses to start on anything else, and it refuses a guest that is already running your programs.
+
+`scripts/launch_phase_a_kvm.sh` builds a guest image with `mkqnximage`, starts it with KVM, forwards SSH to `127.0.0.1:2226`, and prints `KVM run: <folder>`. The monitor socket is the `-qmp unix:<folder>/qmp.sock` option of that QEMU command, so it is `<folder>/qmp.sock`. If you start the guest another way, give QEMU a `-qmp unix:PATH,server=on,wait=off` option and use that PATH. The script needs `/dev/kvm` access and a public key (`~/.ssh/id_ed25519.pub`, or set `QNX_SSH_PUBLIC_KEY`).
+
+```bash
+bash scripts/launch_phase_a_kvm.sh
+export QIP=127.0.0.1 QPORT=2226
+export CHAOSLAB_QMP_SOCKET="$PWD/results/runs/phase_a_kvm_XXXXXX/qmp.sock"   # use the folder the script printed
+source scripts/env.sh && source ~/qnx800/qnxsdp-env.sh
+qrun 'uname -a'
+```
+
+`qrun 'uname -a'` must print a QNX line. `Connection refused` means the guest is not running yet (it takes about 30 seconds to boot) or was stopped, for example by a WSL restart. Start it again before going on.
+
+### Step 2: Decide what "safe state" means for your process
+
+Pick one observable moment: the heater is switched off, the motor is stopped, the fallback mode is entered. The rule you write later measures the time from fault onset to that moment. If you can add one call to your program, use level 1 (Step 8); if you cannot touch it, use level 0.
+
+### Step 3: Start a rules file
+
+Copy `targets/h1_heater/h1_heater.toml` next to your sources and rename it. The file is strict TOML: an unknown key, a duplicate key or a missing source file stops the run with exit code 3 before the guest is touched. Start with the target block:
+
+```toml
+schema = 1
+
+[target]
+name = "h1_heater"
+planner = "feeder"
+frozen_limits = false
+```
+
+`planner` names the process the faults are applied to. Keep `frozen_limits = false` for your own limits; `true` is only for the limits frozen in `spec/limits.toml`.
+
+### Step 4: Say what to build
+
+List your programs and build the program under test twice: a buggy build and a candidate build. The buggy build is how you prove the harness can see a failure at all. Source paths are looked up next to the rules file, then from the repository root.
+
+```toml
+[[artifact]]
+id = "feeder"
+source = "feeder.c"
+
+[[build]]
+name = "guard_slow"
+source = "heater_guard.c"
+flags = ["-DPOLL_MS=40"]
+role = "planted_bug"
+detected_by = "stop"
+
+[[build]]
+name = "guard_fast"
+source = "heater_guard.c"
+flags = ["-DPOLL_MS=5"]
+role = "candidate"
+```
+
+`detected_by` names the rule the planted bug must trip. If it does not trip it, the run says so in its headline.
+
+### Step 5: Say how to start it
+
+A rules file lists start steps in order. Each start step waits for a ready line on the program's log, so there is no guessing with sleeps in the test itself.
+
+```toml
+[[step]]
+op = "start"
+id = "guard"
+exec = "${build}"
+args = []
+log = "guard.log"
+ready = "^GUARD_READY$"
+
+[[step]]
+op = "fault"
+```
+
+### Step 6: Declare the faults and the load
+
+Faults are signals sent to the `planner` process. Loads are CPU hogs at a priority you choose, started before the fault.
+
+```toml
+[[fault]]
+id = "kill"
+type = "signal"
+signal = "SIGKILL"
+
+[[load]]
+id = "p49"
+priority = 49
+copies = 1
+```
+
+Every declared fault must be covered by at least one rule, or the file is rejected.
+
+### Step 7: Write the rules
+
+A rule has a limit and says what a missing measurement means. Missing evidence is never a pass: `verdict_on_missing` can only be `INCONCLUSIVE` or `FAIL`.
+
+```toml
+[[rules]]
+id = "stop"
+kind = "stop_within"
+limit_ms = 50
+headline = true
+verdict_on_missing = "INCONCLUSIVE"
+
+[[rules]]
+id = "no_false_trip"
+kind = "no_false_stop"
+verdict_on_missing = "INCONCLUSIVE"
+```
+
+Also declare `min_trials` under `[campaign]`. A build with fewer trials than `min_trials` cannot be PASS, because with zero failures in 30 trials the one-sided 95 percent upper bound on the failure rate is still about 9.5 percent (see `evidence/min_trials_derivation.md`). A single FAIL stands at any count.
+
+### Step 8: Choose the adapter level
+
+The adapter level decides how the safe-state time is observed, and the report states it.
+
+- Level 1 (probe): include `target/chaoslab_probe.h` in your program and call `chaoslab_probe_safe_state()` once at the safe-state moment. The time is your process's own decision time, read from both clocks.
+- Level 0 (blackbox): no change to your program. ChaosLab watches a file change or a process exit (`targets/h1_heater/h1_heater_blackbox.toml`). The polling delay is added to the upper bound, and the measurement is an observed change, not the process's own decision time. Only the file-change observable has been exercised on the guest; process exit is implemented and not yet exercised live.
+
+If the probe never fires, the result is INCONCLUSIVE, not PASS (`targets/h1_heater/h1_heater_noprobe.toml` shows this).
+
+### Step 9: Run it
+
+Use at least 30 trials per build, the declared `min_trials`; with fewer, the candidate build cannot be PASS. Leaving out `--cases` uses the rules file's `min_trials`. Use a new, empty output directory, because a non-empty one is refused.
+
+```bash
+./chaoslab run --suite safety --target targets/h1_heater/h1_heater.toml --seed 5 --cases 30 --out results/runs/mine --live
+./chaoslab live --run RUN_DIR --once
+```
+
+`--live` shows rule lights, the latest safe-state time against the limit with its margin, a histogram, and a count of trials with missing evidence while the guest runs.
+
+### Step 10: Read the result
+
+The command exits with exit code 0 when every selected build passes, exit code 1 when any build fails, exit code 2 when something is inconclusive and nothing failed, and exit code 3 for an infrastructure or integrity problem (a bad rules file, an unreadable ledger, or a ledger row that does not match its raw logs). The planted-bug build is expected to fail, so a healthy demonstration exits with exit code 1 and a headline that says the bug was detected. A PASS means no violation was seen in the trials run; it is not a proof.
+
+```bash
+./chaoslab report --run RUN_DIR --cases 30 --out results/runs/mine_report
+./chaoslab counterexample --run RUN_DIR --out results/runs/mine_cx.json
+./chaoslab replay --counterexample results/runs/mine_cx.json --repeats 10 --out results/runs/mine_replay
+./chaoslab timeline --counterexample results/runs/mine_cx.json --replay-run REPLAY_RUN_DIR --out results/runs/mine_timeline
+```
+
+`report.md` lists the target, the rules file hash, the adapter level, per-build counts with bounds, every inconclusive trial, and states that each ledger row was re-derived from the raw logs and that `results.jsonl` matches the hash recorded at the end of the run. The counterexample is a failing trial of the buggy build with its candidate twin; the replay reruns that scenario and the timeline draws both side by side with the replay count.
+
 ## Run the original crash comparison
 
 Use Bash, Python 3, an SSH client, QNX SDP 8.0 at `~/qnx800`, and an x86-64 QNX 8.0 QEMU guest with working root SSH access. Run the following from the repository root in Ubuntu. Set `QIP` to your guest's address before running the commands. The helper defaults to `192.168.122.163`.

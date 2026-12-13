@@ -1,0 +1,4 @@
+FAIL: test_another_rules_file_gives_its_own_minimum (test_suite_cli.DefaultCasesTests.test_another_rules_file_gives_its_own_minimum)
+FAIL: test_default_is_the_declared_minimum (test_suite_cli.DefaultCasesTests.test_default_is_the_declared_minimum)
+Ran 24 tests in 0.109s
+FAILED (failures=2)

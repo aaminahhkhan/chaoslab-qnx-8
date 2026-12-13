@@ -130,7 +130,8 @@ def main(argv=None):
     run.add_argument("--suite", required=True)
     run.add_argument("--seed", type=int, required=True)
     run.add_argument("--out", type=Path, required=True)
-    run.add_argument("--cases", type=int, default=20, help="trials per build (default 20)")
+    run.add_argument("--cases", type=int, default=None,
+                     help="trials per build (default: the rules file's min_trials)")
     run.add_argument("--build", choices=sorted(ROLE_CHOICES), default="both",
                      help="buggy = the planted-bug build(s) only, fixed = the candidate build(s) only")
     run.add_argument("--target", type=Path, default=rules_module.DEFAULT_TARGET,
@@ -173,6 +174,8 @@ def main(argv=None):
     except rules_module.RulesError as error:
         print("INFRASTRUCTURE ERROR:", error)
         return 3
+    if args.cases is None:
+        args.cases = target.campaign["min_trials"]
     builds = tuple(b["name"] for b in target.builds if b["role"] in ROLE_CHOICES[args.build])
     if not args.evaluate_only and args.out.exists() and (not args.out.is_dir() or any(args.out.iterdir())):
         # Refused before anything is written, so an earlier or duplicate launch is never mixed with this one.
@@ -191,8 +194,17 @@ def main(argv=None):
                                      "--builds", args.build], env=env, cwd=ROOT)
             if args.live:
                 _follow(proc, args.out, target, 1.0)
-            proc.wait()
-            run_dir = _find_run(args.out)
+            code = proc.wait()
+            hint = "its own output above says why (the guest, the QMP socket and the SSH key are the usual causes)"
+            try:
+                run_dir = _find_run(args.out)
+            except suite_verdict.InfraError:
+                raise suite_verdict.InfraError(
+                    f"The campaign process exited with code {code} before writing a ledger; {hint}") from None
+            if not (run_dir / "completion.json").is_file():
+                raise suite_verdict.InfraError(
+                    f"The campaign process exited with code {code} before it finished the run "
+                    f"(no completion record); {hint}")
         result = suite_verdict.evaluate_run(run_dir, builds, args.cases)
     except (suite_verdict.InfraError, OSError) as error:
         result = {"verdicts": {}, "counts": {}, "exit_code": 3, "error": str(error), "limits_sha256": None,
