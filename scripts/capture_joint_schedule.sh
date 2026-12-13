@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -e -o pipefail
+eval "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../host/guest_config.py" --shell)" || exit 3
 source ~/qnx800/qnxsdp-env.sh
 source scripts/env.sh
 helpers=${1:?pass the guest directory for the trace-enabled watchdog}
@@ -13,7 +14,7 @@ guest="/tmp/${run##*/}"
 echo "$run"
 {
     qrun "df -k /tmp"
-    qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Itarget -o "$run/clock_echo" target/clock_echo.c
+    qcc "$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -O2 -Itarget -o "$run/clock_echo" target/clock_echo.c
     qrun "mkdir '$guest'"
     qrun "cat > '$guest/clock_echo' && chmod 700 '$guest/clock_echo'" < "$run/clock_echo"
     status=0

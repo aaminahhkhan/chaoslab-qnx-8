@@ -120,7 +120,7 @@ def record_environment(path):
             with tempfile.TemporaryDirectory() as directory:
                 executable = Path(directory) / name
                 source = ROOT / "target" / f"{name}.c"
-                subprocess.run(["qcc", "-Vgcc_ntox86_64", "-Wall", "-Wextra", "-O2",
+                subprocess.run(["qcc", _GUEST.qcc_variant, "-Wall", "-Wextra", "-O2",
                                 "-o", str(executable), str(source)], check=True, timeout=30)
                 binary = executable.read_bytes()
                 hashes[name] = hashlib.sha256(binary).hexdigest()

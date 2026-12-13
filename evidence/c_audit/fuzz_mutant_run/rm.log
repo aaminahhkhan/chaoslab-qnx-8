@@ -1,0 +1,2 @@
+chaoslab_rm scheduling: FIFO priority=10
+CHAOSLAB_RM_READY priority=10

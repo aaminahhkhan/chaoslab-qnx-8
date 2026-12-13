@@ -81,7 +81,7 @@ def compile_case(out, guest, mode, mutant):
     elif mode=="M7":
         flags=["-DWATCHDOG_PRIO=50"]
     binary=work/label
-    command=["qcc","-Vgcc_ntox86_64","-Wall","-Wextra","-Werror","-O2","-I"+str(work),*flags,
+    command=["qcc",chaoslab._GUEST.qcc_variant,"-Wall","-Wextra","-Werror","-O2","-I"+str(work),*flags,
              "-o",str(binary),str(unit)]
     subprocess.run(command,check=True,timeout=45)
     data=binary.read_bytes()
@@ -178,7 +178,7 @@ def main():
         check_space(checked("df -k /tmp"))
         guest=stage(out, cleanup)
         command=out/"command"
-        subprocess.run(["qcc","-Vgcc_ntox86_64","-Wall","-Wextra","-Werror","-O2","-I"+str(SOURCE),
+        subprocess.run(["qcc",chaoslab._GUEST.qcc_variant,"-Wall","-Wextra","-Werror","-O2","-I"+str(SOURCE),
                         "-o",str(command),str(TESTS/"p7_commands.c")],check=True)
         data=command.read_bytes()
         subprocess.run(chaoslab.SSH+[f"cat > {guest}/command && chmod 700 {guest}/command"],input=data,check=True)

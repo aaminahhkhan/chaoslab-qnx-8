@@ -1,0 +1,1204 @@
+8705 warnings generated.
+/home/amina/chaoslab-qnx/target/chaos_inject.c:36:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   36 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaos_inject.c:36:5: note: cast the expression to void to silence this warning
+10676 warnings generated.
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:28:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   28 |         fprintf(stderr, "usage: chaoslab_inject SIGNAME <pid> [jitter_us [deadline_ns]] | now\n");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:28:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:28:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   28 |         fprintf(stderr, "usage: chaoslab_inject SIGNAME <pid> [jitter_us [deadline_ns]] | now\n");
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:28:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   28 |         fprintf(stderr, "usage: chaoslab_inject SIGNAME <pid> [jitter_us [deadline_ns]] | now\n");
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:36:37: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   36 |     if (!sig || *end || pid <= 1) { fprintf(stderr, "chaoslab_inject: bad signal or pid\n"); return 2; }
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:36:37: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:36:37: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   36 |     if (!sig || *end || pid <= 1) { fprintf(stderr, "chaoslab_inject: bad signal or pid\n"); return 2; }
+      |                                     ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:36:37: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   36 |     if (!sig || *end || pid <= 1) { fprintf(stderr, "chaoslab_inject: bad signal or pid\n"); return 2; }
+      |                                     ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:37:49: error: 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c,-warnings-as-errors]
+   37 |     unsigned jitter_us = (argc > 3) ? (unsigned)atoi(argv[3]) : 0;
+      |                                                 ^
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:45:25: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   45 |     if (wait_rc != 0) { fprintf(stderr, "chaoslab_inject: fault deadline error %d\n", wait_rc); return 1; }
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:45:25: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:45:25: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   45 |     if (wait_rc != 0) { fprintf(stderr, "chaoslab_inject: fault deadline error %d\n", wait_rc); return 1; }
+      |                         ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_inject.c:45:25: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   45 |     if (wait_rc != 0) { fprintf(stderr, "chaoslab_inject: fault deadline error %d\n", wait_rc); return 1; }
+      |                         ^~~~~~~
+14579 warnings generated.
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:70:12: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   70 |     return snprintf(text, sizeof text,
+      |            ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:70:12: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   70 |     return snprintf(text, sizeof text,
+      |            ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:81:13: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   81 |     int n = snprintf(text, sizeof text,
+      |             ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:81:13: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   81 |     int n = snprintf(text, sizeof text,
+      |             ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:89:14: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   89 |         n += snprintf(text + n, sizeof text - (size_t)n, "run id=%u cmd=%s state=%s rc=%d\n", run->id,
+      |              ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:89:14: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   89 |         n += snprintf(text + n, sizeof text - (size_t)n, "run id=%u cmd=%s state=%s rc=%d\n", run->id,
+      |              ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:135:20: error: narrowing conversion from 'size_t' (aka 'unsigned long') to signed type 'off_t' (aka 'long') is implementation-defined [bugprone-narrowing-conversions,-warnings-as-errors]
+  135 |     ocb->offset += count;
+      |                    ^
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:217:9: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  217 |     if (snprintf(path, sizeof path, "%s/manual-%u.txt", config.dump_dir, id) >= (int)sizeof path)
+      |         ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:217:9: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  217 |     if (snprintf(path, sizeof path, "%s/manual-%u.txt", config.dump_dir, id) >= (int)sizeof path)
+      |         ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:238:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  238 |     snprintf(priority, sizeof priority, "%d", cmd->priority);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:238:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:238:5: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  238 |     snprintf(priority, sizeof priority, "%d", cmd->priority);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:238:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  238 |     snprintf(priority, sizeof priority, "%d", cmd->priority);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:239:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  239 |     snprintf(seconds, sizeof seconds, "%d", HOG_SECONDS);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:239:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:239:5: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  239 |     snprintf(seconds, sizeof seconds, "%d", HOG_SECONDS);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:239:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  239 |     snprintf(seconds, sizeof seconds, "%d", HOG_SECONDS);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:252:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  252 |     snprintf(sup_pid, sizeof sup_pid, "%d", config.sup_pid);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:252:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:252:5: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  252 |     snprintf(sup_pid, sizeof sup_pid, "%d", config.sup_pid);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:252:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  252 |     snprintf(sup_pid, sizeof sup_pid, "%d", config.sup_pid);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:253:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  253 |     snprintf(sup_chid, sizeof sup_chid, "%d", config.sup_chid);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:253:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:253:5: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  253 |     snprintf(sup_chid, sizeof sup_chid, "%d", config.sup_chid);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:253:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  253 |     snprintf(sup_chid, sizeof sup_chid, "%d", config.sup_chid);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:254:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  254 |     snprintf(robot, sizeof robot, "%d", config.robot_pid);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:254:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:254:5: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  254 |     snprintf(robot, sizeof robot, "%d", config.robot_pid);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:254:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  254 |     snprintf(robot, sizeof robot, "%d", config.robot_pid);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:322:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  322 |             snprintf(m->key, sizeof m->key, "%.*s", (int)(equals - value), value);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:322:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:322:13: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  322 |             snprintf(m->key, sizeof m->key, "%.*s", (int)(equals - value), value);
+      |             ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:322:13: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  322 |             snprintf(m->key, sizeof m->key, "%.*s", (int)(equals - value), value);
+      |             ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:323:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  323 |             snprintf(m->value, sizeof m->value, "%s", equals + 1);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:323:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:323:13: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  323 |             snprintf(m->value, sizeof m->value, "%s", equals + 1);
+      |             ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:323:13: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  323 |             snprintf(m->value, sizeof m->value, "%s", equals + 1);
+      |             ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:340:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  340 |         fprintf(stderr, "chaoslab_rm: bad arguments\n");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:340:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:340:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  340 |         fprintf(stderr, "chaoslab_rm: bad arguments\n");
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:340:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  340 |         fprintf(stderr, "chaoslab_rm: bad arguments\n");
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:389:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  389 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:389:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:391:18: error: an assignment within an 'if' condition is bug-prone [bugprone-assignment-in-if-condition,-warnings-as-errors]
+  391 |         if ((ctp = dispatch_block(ctp)) == NULL) {
+      |              ~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:391:18: note: if it should be an assignment, move it out of the 'if' condition
+/home/amina/chaoslab-qnx/target/chaoslab_rm.c:391:18: note: if it is meant to be an equality check, change '=' to '=='
+11152 warnings generated.
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:24:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   24 |     snprintf(path, sizeof path, "/proc/%d", (int)pid);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:24:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:24:5: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   24 |     snprintf(path, sizeof path, "/proc/%d", (int)pid);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:24:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   24 |     snprintf(path, sizeof path, "/proc/%d", (int)pid);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:31:22: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   31 |     if (argc != 5) { fprintf(stderr, "usage: chaoslab_watch process_exit|file_change <pid|path> <poll_us> <timeout_ms>\n"); return 2; }
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:31:22: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:31:22: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   31 |     if (argc != 5) { fprintf(stderr, "usage: chaoslab_watch process_exit|file_change <pid|path> <poll_us> <timeout_ms>\n"); return 2; }
+      |                      ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:31:22: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   31 |     if (argc != 5) { fprintf(stderr, "usage: chaoslab_watch process_exit|file_change <pid|path> <poll_us> <timeout_ms>\n"); return 2; }
+      |                      ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:33:21: error: function 'strcmp' is called without explicitly comparing result [bugprone-suspicious-string-compare,-warnings-as-errors]
+   33 |     if (!is_exit && strcmp(argv[1], "file_change")) { fprintf(stderr, "chaoslab_watch: bad observable\n"); return 2; }
+      |                     ^                             
+      |                                                    != 0
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:33:55: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   33 |     if (!is_exit && strcmp(argv[1], "file_change")) { fprintf(stderr, "chaoslab_watch: bad observable\n"); return 2; }
+      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:33:55: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:33:55: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   33 |     if (!is_exit && strcmp(argv[1], "file_change")) { fprintf(stderr, "chaoslab_watch: bad observable\n"); return 2; }
+      |                                                       ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:33:55: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   33 |     if (!is_exit && strcmp(argv[1], "file_change")) { fprintf(stderr, "chaoslab_watch: bad observable\n"); return 2; }
+      |                                                       ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:34:20: error: 'atol' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c,-warnings-as-errors]
+   34 |     long poll_us = atol(argv[3]), timeout_ms = atol(argv[4]);
+      |                    ^
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:34:48: error: 'atol' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c,-warnings-as-errors]
+   34 |     long poll_us = atol(argv[3]), timeout_ms = atol(argv[4]);
+      |                                                ^
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:35:34: error: 'atol' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c,-warnings-as-errors]
+   35 |     pid_t pid = is_exit ? (pid_t)atol(argv[2]) : 0;
+      |                                  ^
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:36:44: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   36 |     if (poll_us < 100 || timeout_ms < 1) { fprintf(stderr, "chaoslab_watch: bad poll or timeout\n"); return 2; }
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:36:44: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:36:44: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   36 |     if (poll_us < 100 || timeout_ms < 1) { fprintf(stderr, "chaoslab_watch: bad poll or timeout\n"); return 2; }
+      |                                            ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:36:44: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   36 |     if (poll_us < 100 || timeout_ms < 1) { fprintf(stderr, "chaoslab_watch: bad poll or timeout\n"); return 2; }
+      |                                            ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:40:5: error: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   40 |     memset(&base, 0, sizeof base);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:40:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   40 |     memset(&base, 0, sizeof base);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:42:33: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   42 |     if (is_exit && gone(pid)) { fprintf(stderr, "chaoslab_watch: subject already gone\n"); return 1; }
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:42:33: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:42:33: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   42 |     if (is_exit && gone(pid)) { fprintf(stderr, "chaoslab_watch: subject already gone\n"); return 1; }
+      |                                 ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:42:33: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   42 |     if (is_exit && gone(pid)) { fprintf(stderr, "chaoslab_watch: subject already gone\n"); return 1; }
+      |                                 ^~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:55:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   55 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:55:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:75:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   75 |             fflush(stdout);
+      |             ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/chaoslab_watch.c:75:13: note: cast the expression to void to silence this warning
+10329 warnings generated.
+/home/amina/chaoslab-qnx/target/clock_burst.c:25:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   25 |         fprintf(stderr, "clock burst: scheduling denied or mismatched (%d,%d,%d)\n",
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   26 |                 rc, policy, priority.sched_priority);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/clock_burst.c:25:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/clock_burst.c:25:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   25 |         fprintf(stderr, "clock burst: scheduling denied or mismatched (%d,%d,%d)\n",
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/clock_burst.c:25:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   25 |         fprintf(stderr, "clock burst: scheduling denied or mismatched (%d,%d,%d)\n",
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/clock_burst.c:41:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   41 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/clock_burst.c:41:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/clock_burst.c:66:21: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   66 |         int count = snprintf(reply, sizeof reply, "%.*s %llu %llu %llu %llu",
+      |                     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/clock_burst.c:66:21: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   66 |         int count = snprintf(reply, sizeof reply, "%.*s %llu %llu %llu %llu",
+      |                     ^~~~~~~~
+3258 warnings generated.
+3255 warnings generated.
+6642 warnings generated.
+12549 warnings generated.
+/home/amina/chaoslab-qnx/target/d1_reference.c:30:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   30 |     fprintf(stderr,
+      |     ^~~~~~~~~~~~~~~
+   31 |         "Usage: d1_reference server DELAY_MS [sleep|hrt|counter] | mark [DEADLINE_NS] | mark-gated | dump | shutdown\n");
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:30:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/d1_reference.c:30:5: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   30 |     fprintf(stderr,
+      |     ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:30:5: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   30 |     fprintf(stderr,
+      |     ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:169:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  169 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:169:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/d1_reference.c:185:21: error: narrowing conversion from 'rcvid_t' (aka 'long') to signed type 'int' is implementation-defined [bugprone-narrowing-conversions,-warnings-as-errors]
+  185 |         int rcvid = MsgReceive(att->chid, &msg, sizeof(msg), NULL);
+      |                     ^
+/home/amina/chaoslab-qnx/target/d1_reference.c:226:17: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  226 |                 fprintf(f, "t_ns,event,a,b\n");
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:226:17: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/d1_reference.c:226:17: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  226 |                 fprintf(f, "t_ns,event,a,b\n");
+      |                 ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:226:17: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  226 |                 fprintf(f, "t_ns,event,a,b\n");
+      |                 ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:227:17: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  227 |                 fprintf(f, "%llu,MARKER,1,%llu\n",
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  228 |                     (unsigned long long)marker_rx,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  229 |                     (unsigned long long)marker_t0);
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:227:17: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/d1_reference.c:227:17: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  227 |                 fprintf(f, "%llu,MARKER,1,%llu\n",
+      |                 ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:227:17: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  227 |                 fprintf(f, "%llu,MARKER,1,%llu\n",
+      |                 ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:230:17: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  230 |                 fprintf(f, "%llu,STOP,1,0\n",
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  231 |                     (unsigned long long)stop_t);
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:230:17: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/d1_reference.c:230:17: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  230 |                 fprintf(f, "%llu,STOP,1,0\n",
+      |                 ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:230:17: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  230 |                 fprintf(f, "%llu,STOP,1,0\n",
+      |                 ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:237:33: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  237 |             if (f && !measured) fclose(f);
+      |                                 ^~~~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:237:33: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/d1_reference.c:268:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  268 |             fprintf(stderr, "D1 marker deadline failed: %d\n", status);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:268:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/d1_reference.c:268:13: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  268 |             fprintf(stderr, "D1 marker deadline failed: %d\n", status);
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:268:13: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  268 |             fprintf(stderr, "D1 marker deadline failed: %d\n", status);
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:278:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  278 |             fprintf(stderr, "D1 did not confirm both workers before the gate deadline\n");
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:278:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/d1_reference.c:278:13: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  278 |             fprintf(stderr, "D1 did not confirm both workers before the gate deadline\n");
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:278:13: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  278 |             fprintf(stderr, "D1 did not confirm both workers before the gate deadline\n");
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:291:14: error: narrowing conversion from 'long' to signed type 'int' is implementation-defined [bugprone-narrowing-conversions,-warnings-as-errors]
+  291 |         rc = MsgSend(coid, &msg, sizeof(msg),
+      |              ^
+/home/amina/chaoslab-qnx/target/d1_reference.c:297:14: error: narrowing conversion from 'long' to signed type 'int' is implementation-defined [bugprone-narrowing-conversions,-warnings-as-errors]
+  297 |         rc = MsgSend(coid, &msg, sizeof(msg),
+      |              ^
+/home/amina/chaoslab-qnx/target/d1_reference.c:304:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  304 |         fprintf(stderr, "D1 operation failed\n");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:304:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/d1_reference.c:304:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  304 |         fprintf(stderr, "D1 operation failed\n");
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:304:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  304 |         fprintf(stderr, "D1 operation failed\n");
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:319:41: error: function 'strcmp' is called without explicitly comparing result [bugprone-suspicious-string-compare,-warnings-as-errors]
+  319 |         if (argc != 3 && (argc != 4 || (strcmp(argv[3], "sleep") && strcmp(argv[3], "hrt")
+      |                                         ^
+      |                                                                  != 0
+/home/amina/chaoslab-qnx/target/d1_reference.c:320:45: error: function 'strcmp' is called without explicitly comparing result [bugprone-suspicious-string-compare,-warnings-as-errors]
+  320 |                                          && strcmp(argv[3], "counter")))) {
+      |                                             ^                         
+      |                                                                        != 0
+/home/amina/chaoslab-qnx/target/d1_reference.c:329:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  329 |             fprintf(stderr, "Invalid delay\n");
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:329:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/d1_reference.c:329:13: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  329 |             fprintf(stderr, "Invalid delay\n");
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:329:13: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  329 |             fprintf(stderr, "Invalid delay\n");
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:339:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  339 |             fprintf(stderr, "Counter diagnostics are limited to 200 ms\n");
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:339:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/d1_reference.c:339:13: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  339 |             fprintf(stderr, "Counter diagnostics are limited to 200 ms\n");
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/d1_reference.c:339:13: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  339 |             fprintf(stderr, "Counter diagnostics are limited to 200 ms\n");
+      |             ^~~~~~~
+11892 warnings generated.
+/home/amina/chaoslab-qnx/target/flight_drain.c:40:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   40 |             snprintf(meta[meta_count].key, sizeof meta[0].key, "%.*s", (int)(equals - argv[i]), argv[i]);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/flight_drain.c:40:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/flight_drain.c:40:13: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   40 |             snprintf(meta[meta_count].key, sizeof meta[0].key, "%.*s", (int)(equals - argv[i]), argv[i]);
+      |             ^~~~~~~~
+/home/amina/chaoslab-qnx/target/flight_drain.c:40:13: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   40 |             snprintf(meta[meta_count].key, sizeof meta[0].key, "%.*s", (int)(equals - argv[i]), argv[i]);
+      |             ^~~~~~~~
+/home/amina/chaoslab-qnx/target/flight_drain.c:41:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   41 |             snprintf(meta[meta_count++].value, sizeof meta[0].value, "%s", equals + 1);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/flight_drain.c:41:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/flight_drain.c:41:13: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   41 |             snprintf(meta[meta_count++].value, sizeof meta[0].value, "%s", equals + 1);
+      |             ^~~~~~~~
+/home/amina/chaoslab-qnx/target/flight_drain.c:41:13: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   41 |             snprintf(meta[meta_count++].value, sizeof meta[0].value, "%s", equals + 1);
+      |             ^~~~~~~~
+/home/amina/chaoslab-qnx/target/flight_drain.c:48:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   48 |             fprintf(stderr, "flight_drain: missing --meta %s\n", REQUIRED[i]);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/flight_drain.c:48:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/flight_drain.c:48:13: error: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   48 |             fprintf(stderr, "flight_drain: missing --meta %s\n", REQUIRED[i]);
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/flight_drain.c:48:13: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   48 |             fprintf(stderr, "flight_drain: missing --meta %s\n", REQUIRED[i]);
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/flight_drain.c:85:21: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   85 |                     fflush(stdout);
+      |                     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/flight_drain.c:85:21: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/flight_drain.c:109:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  109 |         fflush(stdout);
+      |         ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/flight_drain.c:109:9: note: cast the expression to void to silence this warning
+5258 warnings generated.
+/home/amina/chaoslab-qnx/target/hog.c:23:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   23 |         fprintf(stderr, "Usage: hog PRIORITY DURATION_SECONDS\n");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/hog.c:23:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/hog.c:23:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   23 |         fprintf(stderr, "Usage: hog PRIORITY DURATION_SECONDS\n");
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/hog.c:23:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   23 |         fprintf(stderr, "Usage: hog PRIORITY DURATION_SECONDS\n");
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/hog.c:36:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   36 |         fprintf(stderr,
+      |         ^~~~~~~~~~~~~~~
+   37 |                 "Use priority 1-49 and duration 1-60 seconds\n");
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/hog.c:36:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/hog.c:36:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   36 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/hog.c:36:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   36 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/hog.c:49:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   49 |         fprintf(stderr,
+      |         ^~~~~~~~~~~~~~~
+   50 |                 "ERROR: Cannot set SCHED_FIFO priority (code %d)\n",
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   51 |                 rc);
+      |                 ~~~
+/home/amina/chaoslab-qnx/target/hog.c:49:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/hog.c:49:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   49 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/hog.c:49:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   49 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/hog.c:57:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   57 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/hog.c:57:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/hog.c:69:22: error: narrowing conversion from 'uint64_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,-warnings-as-errors]
+   69 |     double elapsed = (finished - start) / 1000000000.0;
+      |                      ^
+12015 warnings generated.
+/home/amina/chaoslab-qnx/target/hog_ms.c:26:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   26 |         fprintf(stderr, "Usage: hog_ms PRIORITY DURATION_MS [START_NS [D1_WORKER_ID]]\n");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/hog_ms.c:26:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/hog_ms.c:26:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   26 |         fprintf(stderr, "Usage: hog_ms PRIORITY DURATION_MS [START_NS [D1_WORKER_ID]]\n");
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/hog_ms.c:26:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   26 |         fprintf(stderr, "Usage: hog_ms PRIORITY DURATION_MS [START_NS [D1_WORKER_ID]]\n");
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/hog_ms.c:39:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   39 |         fprintf(stderr,
+      |         ^~~~~~~~~~~~~~~
+   40 |                 "Use priority 1-49 and duration 1-1000 ms\n");
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/hog_ms.c:39:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/hog_ms.c:39:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   39 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/hog_ms.c:39:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   39 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/hog_ms.c:49:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   49 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/hog_ms.c:49:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/hog_ms.c:67:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   67 |             fprintf(stderr, "hog_ms: start deadline error %d\n", rc);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/hog_ms.c:67:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/hog_ms.c:67:13: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   67 |             fprintf(stderr, "hog_ms: start deadline error %d\n", rc);
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/hog_ms.c:67:13: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   67 |             fprintf(stderr, "hog_ms: start deadline error %d\n", rc);
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/hog_ms.c:89:22: error: narrowing conversion from 'uint64_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,-warnings-as-errors]
+   89 |     double elapsed = (finished - start) / 1000000000.0;
+      |                      ^
+12541 warnings generated.
+/home/amina/chaoslab-qnx/target/inject.c:24:5: error: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   24 |     memset(&m, 0, sizeof m);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:24:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   24 |     memset(&m, 0, sizeof m);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:33:21: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   33 |     if (argc < 2) { fprintf(stderr, "usage: inject kill|freeze <pid> [jitter_us [deadline_ns]] | dump | shutdown\n"); return 2; }
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:33:21: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/inject.c:33:21: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   33 |     if (argc < 2) { fprintf(stderr, "usage: inject kill|freeze <pid> [jitter_us [deadline_ns]] | dump | shutdown\n"); return 2; }
+      |                     ^~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:33:21: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   33 |     if (argc < 2) { fprintf(stderr, "usage: inject kill|freeze <pid> [jitter_us [deadline_ns]] | dump | shutdown\n"); return 2; }
+      |                     ^~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:47:12: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   47 |     else { fprintf(stderr, "inject: unknown fault '%s'\n", argv[1]); return 2; }
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:47:12: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/inject.c:47:12: error: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   47 |     else { fprintf(stderr, "inject: unknown fault '%s'\n", argv[1]); return 2; }
+      |            ^~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:47:12: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   47 |     else { fprintf(stderr, "inject: unknown fault '%s'\n", argv[1]); return 2; }
+      |            ^~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:48:21: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   48 |     if (argc < 3) { fprintf(stderr, "inject: need a pid\n"); return 2; }
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:48:21: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/inject.c:48:21: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   48 |     if (argc < 3) { fprintf(stderr, "inject: need a pid\n"); return 2; }
+      |                     ^~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:48:21: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   48 |     if (argc < 3) { fprintf(stderr, "inject: need a pid\n"); return 2; }
+      |                     ^~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:56:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   56 |         fprintf(stderr, "inject: bad pid '%s'\n", argv[2]);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:56:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/inject.c:56:9: error: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   56 |         fprintf(stderr, "inject: bad pid '%s'\n", argv[2]);
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:56:9: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   56 |         fprintf(stderr, "inject: bad pid '%s'\n", argv[2]);
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:65:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   65 |             fprintf(stderr, "inject: bad jitter '%s'\n", argv[3]);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:65:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/inject.c:65:13: error: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   65 |             fprintf(stderr, "inject: bad jitter '%s'\n", argv[3]);
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:65:13: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   65 |             fprintf(stderr, "inject: bad jitter '%s'\n", argv[3]);
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:76:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   76 |         fprintf(stderr, "inject: fault deadline error %d\n", wait_rc);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:76:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/inject.c:76:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   76 |         fprintf(stderr, "inject: fault deadline error %d\n", wait_rc);
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:76:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   76 |         fprintf(stderr, "inject: fault deadline error %d\n", wait_rc);
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:86:5: error: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   86 |     memset(&mk, 0, sizeof mk);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/inject.c:86:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   86 |     memset(&mk, 0, sizeof mk);
+      |     ^~~~~~
+8703 warnings generated.
+/home/amina/chaoslab-qnx/target/injector_lease.c:15:23: error: function 'strcmp' is called without explicitly comparing result [bugprone-suspicious-string-compare,-warnings-as-errors]
+   15 |     if (argc != 5 || (strcmp(argv[1], "arm") && strcmp(argv[1], "reset")))
+      |                       ^
+      |                                              != 0
+/home/amina/chaoslab-qnx/target/injector_lease.c:34:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   34 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/injector_lease.c:34:5: note: cast the expression to void to silence this warning
+11929 warnings generated.
+/home/amina/chaoslab-qnx/target/load_marker.c:27:10: error: function 'strcmp' is called without explicitly comparing result [bugprone-suspicious-string-compare,-warnings-as-errors]
+   27 |         (strcmp(argv[1], "start") && strcmp(argv[1], "end"))) {
+      |          ^
+      |                                   != 0
+/home/amina/chaoslab-qnx/target/load_marker.c:28:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   28 |         fprintf(stderr, "Usage: load_marker start|end\n");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/load_marker.c:28:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/load_marker.c:28:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   28 |         fprintf(stderr, "Usage: load_marker start|end\n");
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/load_marker.c:28:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   28 |         fprintf(stderr, "Usage: load_marker start|end\n");
+      |         ^~~~~~~
+12479 warnings generated.
+/home/amina/chaoslab-qnx/target/motor.c:36:37: error: macro 'ATOMIC_VAR_INIT' has been marked as deprecated [clang-diagnostic-deprecated-pragma,-warnings-as-errors]
+   36 | static atomic_bool g_tick_running = ATOMIC_VAR_INIT(0);
+      |                                     ^
+/usr/lib/llvm-18/lib/clang/18/include/stdatomic.h:59:41: note: macro marked 'deprecated' here
+   59 | #pragma clang deprecated(ATOMIC_VAR_INIT)
+      |                                         ^
+/home/amina/chaoslab-qnx/target/motor.c:123:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  123 |     fprintf(f, "t_ns,event,a,b\n");
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:123:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor.c:123:5: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  123 |     fprintf(f, "t_ns,event,a,b\n");
+      |     ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:123:5: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  123 |     fprintf(f, "t_ns,event,a,b\n");
+      |     ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:125:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  125 |         fprintf(f, "%llu,%s,%u,%llu\n", (unsigned long long)g_log[i].t,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  126 |                 EV_NAME[g_log[i].ev], g_log[i].a, (unsigned long long)g_log[i].b);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:125:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor.c:125:9: error: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  125 |         fprintf(f, "%llu,%s,%u,%llu\n", (unsigned long long)g_log[i].t,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:125:9: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  125 |         fprintf(f, "%llu,%s,%u,%llu\n", (unsigned long long)g_log[i].t,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:127:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  127 |     fclose(f);
+      |     ^~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:127:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor.c:128:20: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  128 |     if (g_dropped) fprintf(stderr, "motor: WARNING %llu log rows dropped\n", (unsigned long long)g_dropped);
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:128:20: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor.c:128:20: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  128 |     if (g_dropped) fprintf(stderr, "motor: WARNING %llu log rows dropped\n", (unsigned long long)g_dropped);
+      |                    ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:128:20: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  128 |     if (g_dropped) fprintf(stderr, "motor: WARNING %llu log rows dropped\n", (unsigned long long)g_dropped);
+      |                    ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:143:5: error: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  143 |     memset(&sp, 0, sizeof sp);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:143:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  143 |     memset(&sp, 0, sizeof sp);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:151:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  151 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:151:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor.c:167:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  167 |         fprintf(stderr,
+      |         ^~~~~~~~~~~~~~~
+  168 |                 "motor: tick thread failed: %d\\n", tick_rc);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:167:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor.c:167:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  167 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:167:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  167 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor.c:189:21: error: narrowing conversion from 'rcvid_t' (aka 'long') to signed type 'int' is implementation-defined [bugprone-narrowing-conversions,-warnings-as-errors]
+  189 |         int rcvid = MsgReceive(att->chid, &m, sizeof m, NULL);
+      |                     ^
+12479 warnings generated.
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:36:37: error: macro 'ATOMIC_VAR_INIT' has been marked as deprecated [clang-diagnostic-deprecated-pragma,-warnings-as-errors]
+   36 | static atomic_bool g_tick_running = ATOMIC_VAR_INIT(0);
+      |                                     ^
+/usr/lib/llvm-18/lib/clang/18/include/stdatomic.h:59:41: note: macro marked 'deprecated' here
+   59 | #pragma clang deprecated(ATOMIC_VAR_INIT)
+      |                                         ^
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:145:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  145 |     fprintf(f, "t_ns,event,a,b\n");
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:145:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:145:5: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  145 |     fprintf(f, "t_ns,event,a,b\n");
+      |     ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:145:5: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  145 |     fprintf(f, "t_ns,event,a,b\n");
+      |     ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:147:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  147 |         fprintf(f, "%llu,%s,%u,%llu\n", (unsigned long long)g_log[i].t,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  148 |                 EV_NAME[g_log[i].ev], g_log[i].a, (unsigned long long)g_log[i].b);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:147:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:147:9: error: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  147 |         fprintf(f, "%llu,%s,%u,%llu\n", (unsigned long long)g_log[i].t,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:147:9: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  147 |         fprintf(f, "%llu,%s,%u,%llu\n", (unsigned long long)g_log[i].t,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:149:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  149 |     fclose(f);
+      |     ^~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:149:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:150:20: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  150 |     if (g_dropped) fprintf(stderr, "motor: WARNING %llu log rows dropped\n", (unsigned long long)g_dropped);
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:150:20: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:150:20: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  150 |     if (g_dropped) fprintf(stderr, "motor: WARNING %llu log rows dropped\n", (unsigned long long)g_dropped);
+      |                    ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:150:20: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  150 |     if (g_dropped) fprintf(stderr, "motor: WARNING %llu log rows dropped\n", (unsigned long long)g_dropped);
+      |                    ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:165:5: error: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  165 |     memset(&sp, 0, sizeof sp);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:165:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  165 |     memset(&sp, 0, sizeof sp);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:173:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  173 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:173:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:189:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  189 |         fprintf(stderr,
+      |         ^~~~~~~~~~~~~~~
+  190 |                 "motor: tick thread failed: %d\\n", tick_rc);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:189:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:189:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  189 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:189:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  189 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_r2_v2.c:211:21: error: narrowing conversion from 'rcvid_t' (aka 'long') to signed type 'int' is implementation-defined [bugprone-narrowing-conversions,-warnings-as-errors]
+  211 |         int rcvid = MsgReceive(att->chid, &m, sizeof m, NULL);
+      |                     ^
+12479 warnings generated.
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:36:37: error: macro 'ATOMIC_VAR_INIT' has been marked as deprecated [clang-diagnostic-deprecated-pragma,-warnings-as-errors]
+   36 | static atomic_bool g_tick_running = ATOMIC_VAR_INIT(0);
+      |                                     ^
+/usr/lib/llvm-18/lib/clang/18/include/stdatomic.h:59:41: note: macro marked 'deprecated' here
+   59 | #pragma clang deprecated(ATOMIC_VAR_INIT)
+      |                                         ^
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:179:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  179 |     fprintf(f, "t_ns,event,a,b\n");
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:179:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:179:5: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  179 |     fprintf(f, "t_ns,event,a,b\n");
+      |     ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:179:5: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  179 |     fprintf(f, "t_ns,event,a,b\n");
+      |     ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:181:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  181 |         fprintf(f, "%llu,%s,%u,%llu\n", (unsigned long long)g_log[i].t,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  182 |                 EV_NAME[g_log[i].ev], g_log[i].a, (unsigned long long)g_log[i].b);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:181:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:181:9: error: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  181 |         fprintf(f, "%llu,%s,%u,%llu\n", (unsigned long long)g_log[i].t,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:181:9: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  181 |         fprintf(f, "%llu,%s,%u,%llu\n", (unsigned long long)g_log[i].t,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:183:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  183 |     fclose(f);
+      |     ^~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:183:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:184:20: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  184 |     if (g_dropped) fprintf(stderr, "motor: WARNING %llu log rows dropped\n", (unsigned long long)g_dropped);
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:184:20: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:184:20: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  184 |     if (g_dropped) fprintf(stderr, "motor: WARNING %llu log rows dropped\n", (unsigned long long)g_dropped);
+      |                    ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:184:20: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  184 |     if (g_dropped) fprintf(stderr, "motor: WARNING %llu log rows dropped\n", (unsigned long long)g_dropped);
+      |                    ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:200:5: error: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  200 |     memset(&sp, 0, sizeof sp);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:200:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  200 |     memset(&sp, 0, sizeof sp);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:218:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  218 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:218:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:232:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  232 |         fprintf(stderr,
+      |         ^~~~~~~~~~~~~~~
+  233 |                 "motor: tick thread failed: %d\n", tick_rc);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:232:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:232:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  232 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:232:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  232 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v1.c:276:21: error: narrowing conversion from 'rcvid_t' (aka 'long') to signed type 'int' is implementation-defined [bugprone-narrowing-conversions,-warnings-as-errors]
+  276 |         int rcvid = MsgReceive(
+      |                     ^
+12540 warnings generated.
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:47:37: error: macro 'ATOMIC_VAR_INIT' has been marked as deprecated [clang-diagnostic-deprecated-pragma,-warnings-as-errors]
+   47 | static atomic_bool g_tick_running = ATOMIC_VAR_INIT(0);
+      |                                     ^
+/usr/lib/llvm-18/lib/clang/18/include/stdatomic.h:59:41: note: macro marked 'deprecated' here
+   59 | #pragma clang deprecated(ATOMIC_VAR_INIT)
+      |                                         ^
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:50:34: error: macro 'ATOMIC_VAR_INIT' has been marked as deprecated [clang-diagnostic-deprecated-pragma,-warnings-as-errors]
+   50 | static atomic_int g_tick_error = ATOMIC_VAR_INIT(0);
+      |                                  ^
+/usr/lib/llvm-18/lib/clang/18/include/stdatomic.h:59:41: note: macro marked 'deprecated' here
+   59 | #pragma clang deprecated(ATOMIC_VAR_INIT)
+      |                                         ^
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:303:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  303 |     fprintf(f, "t_ns,event,a,b\n");
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:303:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:303:5: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  303 |     fprintf(f, "t_ns,event,a,b\n");
+      |     ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:303:5: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  303 |     fprintf(f, "t_ns,event,a,b\n");
+      |     ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:305:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  305 |         fprintf(f, "%llu,%s,%u,%llu\n", (unsigned long long)g_log[i].t,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  306 |                 EV_NAME[g_log[i].ev], g_log[i].a, (unsigned long long)g_log[i].b);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:305:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:305:9: error: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  305 |         fprintf(f, "%llu,%s,%u,%llu\n", (unsigned long long)g_log[i].t,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:305:9: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  305 |         fprintf(f, "%llu,%s,%u,%llu\n", (unsigned long long)g_log[i].t,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:379:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  379 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:379:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:390:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  390 |         fprintf(stderr,
+      |         ^~~~~~~~~~~~~~~
+  391 |                 "motor: tick thread failed: %d\n", tick_rc);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:390:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:390:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  390 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:390:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  390 |         fprintf(stderr,
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:404:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  404 |         fprintf(stderr, "motor: watchdog scheduling verification failed (status=%d policy=%d priority=%d)\n",
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  405 |                 tick_rc, tick_policy, tick_priority.sched_priority);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:404:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:404:9: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  404 |         fprintf(stderr, "motor: watchdog scheduling verification failed (status=%d policy=%d priority=%d)\n",
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:404:9: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+  404 |         fprintf(stderr, "motor: watchdog scheduling verification failed (status=%d policy=%d priority=%d)\n",
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:413:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  413 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:413:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/motor_watchdog_v2.c:462:21: error: narrowing conversion from 'rcvid_t' (aka 'long') to signed type 'int' is implementation-defined [bugprone-narrowing-conversions,-warnings-as-errors]
+  462 |         int rcvid = MsgReceive(
+      |                     ^
+11935 warnings generated.
+/home/amina/chaoslab-qnx/target/nav.c:20:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   20 |         fprintf(stderr, "nav: timer setup: %s\n", strerror(rc));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/nav.c:20:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/nav.c:20:9: error: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   20 |         fprintf(stderr, "nav: timer setup: %s\n", strerror(rc));
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/nav.c:20:9: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   20 |         fprintf(stderr, "nav: timer setup: %s\n", strerror(rc));
+      |         ^~~~~~~
+/home/amina/chaoslab-qnx/target/nav.c:28:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   28 |             fprintf(stderr, "nav: startup pulse: %s\n", strerror(rc));
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/nav.c:28:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/nav.c:28:13: error: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   28 |             fprintf(stderr, "nav: startup pulse: %s\n", strerror(rc));
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/nav.c:28:13: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   28 |             fprintf(stderr, "nav: startup pulse: %s\n", strerror(rc));
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/nav.c:35:15: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   35 |     if (pf) { fprintf(pf, "%d\n", (int)getpid()); fclose(pf); }
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/nav.c:35:15: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/nav.c:35:15: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   35 |     if (pf) { fprintf(pf, "%d\n", (int)getpid()); fclose(pf); }
+      |               ^~~~~~~
+/home/amina/chaoslab-qnx/target/nav.c:35:15: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   35 |     if (pf) { fprintf(pf, "%d\n", (int)getpid()); fclose(pf); }
+      |               ^~~~~~~
+/home/amina/chaoslab-qnx/target/nav.c:35:51: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   35 |     if (pf) { fprintf(pf, "%d\n", (int)getpid()); fclose(pf); }
+      |                                                   ^~~~~~~~~~
+/home/amina/chaoslab-qnx/target/nav.c:35:51: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/nav.c:42:13: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   42 |             fprintf(stderr, "nav: command pulse: %s\n", strerror(rc));
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/nav.c:42:13: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/nav.c:42:13: error: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   42 |             fprintf(stderr, "nav: command pulse: %s\n", strerror(rc));
+      |             ^~~~~~~
+/home/amina/chaoslab-qnx/target/nav.c:42:13: note: Call to function 'fprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   42 |             fprintf(stderr, "nav: command pulse: %s\n", strerror(rc));
+      |             ^~~~~~~
+10687 warnings generated.
+/home/amina/chaoslab-qnx/target/robot_sim.c:36:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   36 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/robot_sim.c:36:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/robot_sim.c:44:40: error: performing an implicit widening conversion to type 'uint64_t' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+   44 |         uint64_t deadline = now_ns() + 2 * ROBOT_PERIOD_NS;
+      |                                        ^
+/home/amina/chaoslab-qnx/target/robot_sim.c:44:40: note: make conversion explicit to silence this warning
+    3 |         uint64_t deadline = now_ns() + 2 * ROBOT_PERIOD_NS;
+      |                                        ^~~~~~~~~~~~~~~~~~~
+      |                                        (uint64_t)(        )
+/home/amina/chaoslab-qnx/target/robot_sim.c:44:40: note: perform multiplication in a wider type
+   44 |         uint64_t deadline = now_ns() + 2 * ROBOT_PERIOD_NS;
+      |                                        ^
+      |                                        (long)
+/home/amina/chaoslab-qnx/target/robot_sim.c:48:27: error: narrowing conversion from 'rcvid_t' (aka 'long') to signed type 'int' is implementation-defined [bugprone-narrowing-conversions,-warnings-as-errors]
+   48 |         const int rcvid = MsgReceive(channel, &input, sizeof input, &info);
+      |                           ^
+11792 warnings generated.
+/home/amina/chaoslab-qnx/target/safety_supervisor.c:208:9: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  208 |     if (snprintf(ring_name, sizeof ring_name, "%s-fr", argv[1]) >= (int)sizeof ring_name)
+      |         ^~~~~~~~
+/home/amina/chaoslab-qnx/target/safety_supervisor.c:208:9: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  208 |     if (snprintf(ring_name, sizeof ring_name, "%s-fr", argv[1]) >= (int)sizeof ring_name)
+      |         ^~~~~~~~
+/home/amina/chaoslab-qnx/target/safety_supervisor.c:230:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  230 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/safety_supervisor.c:230:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/safety_supervisor.c:234:40: error: performing an implicit widening conversion to type 'uint64_t' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  234 |         uint64_t deadline = now_ns() + 2 * SUPERVISOR_PERIOD_NS;
+      |                                        ^
+/home/amina/chaoslab-qnx/target/safety_supervisor.c:234:40: note: make conversion explicit to silence this warning
+    4 |         uint64_t deadline = now_ns() + 2 * SUPERVISOR_PERIOD_NS;
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~~~
+      |                                        (uint64_t)(             )
+/home/amina/chaoslab-qnx/target/safety_supervisor.c:234:40: note: perform multiplication in a wider type
+  234 |         uint64_t deadline = now_ns() + 2 * SUPERVISOR_PERIOD_NS;
+      |                                        ^
+      |                                        (long)
+/home/amina/chaoslab-qnx/target/safety_supervisor.c:238:21: error: narrowing conversion from 'rcvid_t' (aka 'long') to signed type 'int' is implementation-defined [bugprone-narrowing-conversions,-warnings-as-errors]
+  238 |         int rcvid = MsgReceive(channel, &input, sizeof input, &info);
+      |                     ^
+3261 warnings generated.
+11791 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/armed_lease.c:181:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  181 |         fputs("healthy re-arm was not observed\n", stderr);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/armed_lease.c:181:9: note: cast the expression to void to silence this warning
+6610 warnings generated.
+3444 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/chaoslab_cmd_unit.c:81:5: error: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   81 |     memset(big, 'a', sizeof big);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_cmd_unit.c:81:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   81 |     memset(big, 'a', sizeof big);
+      |     ^~~~~~
+6633 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:20:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   20 |     snprintf(path, sizeof path, "%s/metrics", dir);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:20:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:20:5: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   20 |     snprintf(path, sizeof path, "%s/metrics", dir);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:20:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   20 |     snprintf(path, sizeof path, "%s/metrics", dir);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:39:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   39 |     snprintf(path, sizeof path, "%s/control", dir);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:39:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:39:5: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   39 |     snprintf(path, sizeof path, "%s/control", dir);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:39:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   39 |     snprintf(path, sizeof path, "%s/control", dir);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:70:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   70 |     snprintf(path, sizeof path, "%s/%s", dir, file);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:70:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:70:5: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   70 |     snprintf(path, sizeof path, "%s/%s", dir, file);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:70:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   70 |     snprintf(path, sizeof path, "%s/%s", dir, file);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:91:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   91 |     snprintf(dir, sizeof dir, "%s", argv[1]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:91:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:91:5: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   91 |     snprintf(dir, sizeof dir, "%s", argv[1]);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:91:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+   91 |     snprintf(dir, sizeof dir, "%s", argv[1]);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:97:5: error: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   97 |     memset(big, 'a', sizeof big);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:97:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   97 |     memset(big, 'a', sizeof big);
+      |     ^~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:116:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  116 |     snprintf(path, sizeof path, "%s/status", dir);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:116:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:116:5: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  116 |     snprintf(path, sizeof path, "%s/status", dir);
+      |     ^~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/chaoslab_rm_fuzz.c:116:5: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  116 |     snprintf(path, sizeof path, "%s/status", dir);
+      |     ^~~~~~~~
+7728 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/d1_cross_cpu.c:49:21: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   49 |                     fprintf(stderr, "D1 pulse wait: %d\n", status);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/d1_cross_cpu.c:49:21: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/d1_cross_cpu.c:49:21: error: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+   49 |                     fprintf(stderr, "D1 pulse wait: %d\n", status);
+      |                     ^~~~~~~
+/home/amina/chaoslab-qnx/target/tests/d1_cross_cpu.c:49:21: note: Call to function 'fprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'fprintf_s' in case of C11
+   49 |                     fprintf(stderr, "D1 pulse wait: %d\n", status);
+      |                     ^~~~~~~
+11787 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/d7_actuator.c:23:19: error: function 'strcmp' is called without explicitly comparing result [bugprone-suspicious-string-compare,-warnings-as-errors]
+   23 |     if (!ready && strcmp(argv[1], "observe"))
+      |                   ^                         
+      |                                              != 0
+11347 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/flight_fault.c:16:32: error: 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c,-warnings-as-errors]
+   16 |     const pid_t robot = (pid_t)atoi(argv[2]);
+      |                                ^
+/home/amina/chaoslab-qnx/target/tests/flight_fault.c:17:41: error: 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c,-warnings-as-errors]
+   17 |     const unsigned settle_s = (unsigned)atoi(argv[3]);
+      |                                         ^
+8648 warnings generated.
+11794 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/independent_actuator.c:64:63: error: function 'strcmp' is called without explicitly comparing result [bugprone-suspicious-string-compare,-warnings-as-errors]
+   64 |     if (robot < 1 || target < 1 || (!starve && !kill_robot && strcmp(mode, "freeze") && strcmp(mode, "command")))
+      |                                                               ^
+      |                                                                                      != 0
+/home/amina/chaoslab-qnx/target/tests/independent_actuator.c:64:89: error: function 'strcmp' is called without explicitly comparing result [bugprone-suspicious-string-compare,-warnings-as-errors]
+   64 |     if (robot < 1 || target < 1 || (!starve && !kill_robot && strcmp(mode, "freeze") && strcmp(mode, "command")))
+      |                                                                                         ^                      
+      |                                                                                                                 != 0
+/home/amina/chaoslab-qnx/target/tests/independent_actuator.c:149:9: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+  149 |         snprintf(command, sizeof command,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  150 |                  "pidin -p %d sched | awk '$1 == %d && $5 == \"STOPPED\" {held=1} "
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  151 |                  "{print} END {exit !held}'", (int)target, (int)target);
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/independent_actuator.c:149:9: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/independent_actuator.c:149:9: error: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,-warnings-as-errors]
+  149 |         snprintf(command, sizeof command,
+      |         ^~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/independent_actuator.c:149:9: note: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11
+  149 |         snprintf(command, sizeof command,
+      |         ^~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/independent_actuator.c:152:13: error: calling 'system' uses a command processor [cert-env33-c,-warnings-as-errors]
+  152 |         if (system(command) != 0)
+      |             ^
+11485 warnings generated.
+12547 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/p7_native.c:4:11: error: suspicious #include of file with '.c' extension [bugprone-suspicious-include,-warnings-as-errors]
+    4 | #include "motor_under_test.c"
+      |           ^
+/home/amina/chaoslab-qnx/target/tests/p7_native.c:8:5: error: declaration uses identifier '__real_clock_gettime', which is a reserved identifier [bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp,-warnings-as-errors]
+    8 | int __real_clock_gettime(clockid_t id, struct timespec *tv);
+      |     ^~~~~~~~~~~~~~~~~~~~
+      |     real_clock_gettime
+    9 | int __wrap_clock_gettime(clockid_t id, struct timespec *tv)
+   10 | {
+   11 |     int rc = __real_clock_gettime(id, tv);
+      |              ~~~~~~~~~~~~~~~~~~~~
+      |              real_clock_gettime
+/home/amina/chaoslab-qnx/target/tests/p7_native.c:9:5: error: declaration uses identifier '__wrap_clock_gettime', which is a reserved identifier [bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp,-warnings-as-errors]
+    9 | int __wrap_clock_gettime(clockid_t id, struct timespec *tv)
+      |     ^~~~~~~~~~~~~~~~~~~~
+      |     wrap_clock_gettime
+12541 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/p7_update_lock.c:3:11: error: suspicious #include of file with '.c' extension [bugprone-suspicious-include,-warnings-as-errors]
+    3 | #include "motor_under_test.c"
+      |           ^
+12625 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/p7_write_ownership.c:4:11: error: suspicious #include of file with '.c' extension [bugprone-suspicious-include,-warnings-as-errors]
+    4 | #include "motor_under_test.c"
+      |           ^
+/home/amina/chaoslab-qnx/target/tests/p7_write_ownership.c:13:5: error: declaration uses identifier '__real_pthread_mutex_lock', which is a reserved identifier [bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp,-warnings-as-errors]
+   13 | int __real_pthread_mutex_lock(pthread_mutex_t *);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |     real_pthread_mutex_lock
+   14 | int __real_pthread_mutex_unlock(pthread_mutex_t *);
+   15 | 
+   16 | static void *peer(void *unused)
+   17 | {
+   18 |     (void)unused;
+   19 |     if (sem_wait(&acquire_request) || __real_pthread_mutex_lock(&g_state_mutex) ||
+      |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                       real_pthread_mutex_lock
+/home/amina/chaoslab-qnx/target/tests/p7_write_ownership.c:14:5: error: declaration uses identifier '__real_pthread_mutex_unlock', which is a reserved identifier [bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp,-warnings-as-errors]
+   14 | int __real_pthread_mutex_unlock(pthread_mutex_t *);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |     real_pthread_mutex_unlock
+   15 | 
+   16 | static void *peer(void *unused)
+   17 | {
+   18 |     (void)unused;
+   19 |     if (sem_wait(&acquire_request) || __real_pthread_mutex_lock(&g_state_mutex) ||
+   20 |         sem_post(&acquired) || sem_wait(&release_request) ||
+   21 |         __real_pthread_mutex_unlock(&g_state_mutex))
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         real_pthread_mutex_unlock
+/home/amina/chaoslab-qnx/target/tests/p7_write_ownership.c:35:5: error: declaration uses identifier '__wrap_pthread_mutex_lock', which is a reserved identifier [bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp,-warnings-as-errors]
+   35 | int __wrap_pthread_mutex_lock(pthread_mutex_t *lock)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |     wrap_pthread_mutex_lock
+/home/amina/chaoslab-qnx/target/tests/p7_write_ownership.c:42:5: error: declaration uses identifier '__wrap_pthread_mutex_unlock', which is a reserved identifier [bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp,-warnings-as-errors]
+   42 | int __wrap_pthread_mutex_unlock(pthread_mutex_t *lock)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |     wrap_pthread_mutex_unlock
+12039 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/phase_b_denied_priority.c:9:5: error: declaration uses identifier '__wrap_pthread_setschedparam', which is a reserved identifier [bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp,-warnings-as-errors]
+    9 | int __wrap_pthread_setschedparam(pthread_t thread, int policy, const struct sched_param *param)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |     wrap_pthread_setschedparam
+/home/amina/chaoslab-qnx/target/tests/phase_b_denied_priority.c:14:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   14 |     fputs("fixture: SCHED_FIFO denied with EPERM\n", stderr);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/phase_b_denied_priority.c:14:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/phase_b_denied_priority.c:20:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   20 |     fputs("fixture: IPC reached despite scheduling denial\n", stderr);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/phase_b_denied_priority.c:20:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/phase_b_denied_priority.c:24:5: error: declaration uses identifier '__wrap_name_open', which is a reserved identifier [bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp,-warnings-as-errors]
+   24 | int __wrap_name_open(const char *name, int flags)
+      |     ^~~~~~~~~~~~~~~~
+      |     wrap_name_open
+/home/amina/chaoslab-qnx/target/tests/phase_b_denied_priority.c:32:16: error: declaration uses identifier '__wrap_name_attach', which is a reserved identifier [bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp,-warnings-as-errors]
+   32 | name_attach_t *__wrap_name_attach(dispatch_t *dispatch, const char *path, unsigned flags)
+      |                ^~~~~~~~~~~~~~~~~~
+      |                wrap_name_attach
+10109 warnings and 1 error generated.
+Error while processing /home/amina/chaoslab-qnx/target/tests/phase_b_heartbeat.c.
+/home/amina/chaoslab-qnx/target/tests/phase_b_heartbeat.c:39:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   39 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/phase_b_heartbeat.c:39:5: note: cast the expression to void to silence this warning
+/home/amina/chaoslab-qnx/target/tests/phase_b_heartbeat.c:46:23: error: function 'strcmp' is called without explicitly comparing result [bugprone-suspicious-string-compare,-warnings-as-errors]
+   46 |     if (argc != 2 || (strcmp(argv[1], "baseline") && strcmp(argv[1], "process-pause")))
+      |                       ^
+      |                                                   != 0
+/home/amina/chaoslab-qnx/target/tests/phase_b_heartbeat.c:57:13: error: call to undeclared library function '_Exit' with type 'void (int) __attribute__((noreturn))'; ISO C99 and later do not support implicit function declarations [clang-diagnostic-implicit-function-declaration]
+   57 |             _Exit(pause_sampled_process(self));
+      |             ^
+/home/amina/chaoslab-qnx/target/tests/phase_b_heartbeat.c:57:13: note: include the header <stdlib.h> or explicitly provide a declaration for '_Exit'
+/home/amina/chaoslab-qnx/target/tests/phase_b_heartbeat.c:66:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   66 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/phase_b_heartbeat.c:66:5: note: cast the expression to void to silence this warning
+8089 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/phase_b_ipc_timeout.c:38:23: error: function 'strcmp' is called without explicitly comparing result [bugprone-suspicious-string-compare,-warnings-as-errors]
+   38 |     if (argc != 2 || (strcmp(argv[1], "send") && strcmp(argv[1], "reply")))
+      |                       ^
+      |                                               != 0
+12002 warnings generated.
+/home/amina/chaoslab-qnx/target/tests/phase_b_stall_proxy.c:13:23: error: function 'strcmp' is called without explicitly comparing result [bugprone-suspicious-string-compare,-warnings-as-errors]
+   13 |     if (argc != 2 || (strcmp(argv[1], "send") && strcmp(argv[1], "reply")))
+      |                       ^
+      |                                               != 0
+/home/amina/chaoslab-qnx/target/tests/phase_b_stall_proxy.c:40:21: error: narrowing conversion from 'rcvid_t' (aka 'long') to signed type 'int' is implementation-defined [bugprone-narrowing-conversions,-warnings-as-errors]
+   40 |         int rcvid = MsgReceive(front->chid, &cmd, sizeof cmd, NULL);
+      |                     ^
+/home/amina/chaoslab-qnx/target/tests/phase_b_stall_proxy.c:67:5: error: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c,-warnings-as-errors]
+   67 |     fflush(stdout);
+      |     ^~~~~~~~~~~~~~
+/home/amina/chaoslab-qnx/target/tests/phase_b_stall_proxy.c:67:5: note: cast the expression to void to silence this warning
+7749 warnings generated.

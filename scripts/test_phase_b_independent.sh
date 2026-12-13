@@ -9,7 +9,7 @@ guest="/tmp/${out##*/}"
 printf '%s\n' "$out"
 PYTHONDONTWRITEBYTECODE=1 python3 host/run_fingerprint.py "$out/environment.json"
 qrun "mkdir '$guest'"
-sdk=(-Vgcc_ntox86_64 -Wall -Wextra -Werror -O2 -Itarget)
+sdk=("$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -Werror -O2 -Itarget)
 for program in safety_supervisor robot_sim independent_actuator; do
     source="target/$program.c"
     if [[ $program == independent_actuator ]]; then source="target/tests/$program.c"; fi

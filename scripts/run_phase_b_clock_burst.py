@@ -132,7 +132,7 @@ def run(out, network_priority_control):
     out.mkdir(exist_ok=False)
     record_environment(out / "environment.json")
     binary = out / "clock_burst"
-    subprocess.run(["qcc", "-Vgcc_ntox86_64", "-Wall", "-Wextra", "-Werror", "-O2",
+    subprocess.run(["qcc", chaoslab._GUEST.qcc_variant, "-Wall", "-Wextra", "-Werror", "-O2",
                     "-Itarget", "-o", binary, "target/clock_burst.c", "-lsocket"], cwd=ROOT, check=True)
     remote_dir = chaoslab.remote("mktemp -d /tmp/phase-b-burst.XXXXXX", capture=True, timeout=5)
     remote_dir.check_returncode()

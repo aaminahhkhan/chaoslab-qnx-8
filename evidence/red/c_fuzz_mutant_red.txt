@@ -1,0 +1,4 @@
+results/runs/q2_resmgr_fuzz_4houf2
+ssh_rc=0
+cases=20 failures=1 rejected_malformed_delta=14 state=RUNNING
+FAIL

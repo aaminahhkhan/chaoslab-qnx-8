@@ -9,7 +9,7 @@ guest="/tmp/${out##*/}"
 printf '%s\n' "$out"
 PYTHONDONTWRITEBYTECODE=1 python3 host/run_fingerprint.py "$out/environment.json"
 qrun "mkdir '$guest'"
-sdk=(-Vgcc_ntox86_64 -Wall -Wextra -Werror -O2 -Itarget)
+sdk=("$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -Werror -O2 -Itarget)
 qcc "${sdk[@]}" '-DLOG_PATH="motor.csv"' -o "$out/motor" target/motor_watchdog_v2.c
 for binary in nav inject clock_echo; do
     qcc "${sdk[@]}" -o "$out/$binary" "target/$binary.c"

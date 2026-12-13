@@ -1,0 +1,19 @@
+First analyser run (before the clang-tidy invocation was given the QNX target macros): 116 clang-diagnostic-error lines, so the run was not a valid analysis.
+--- cppcheck.log
+target/flight_drain.c:40:38: error: Uninitialized variable: meta[meta_count].key [legacyUninitvar]
+            snprintf(meta[meta_count].key, sizeof meta[0].key, "%.*s", (int)(equals - argv[i]), argv[i]);
+                                     ^
+target/nav.c:46:47: error: Expression '.seq=seq++' depends on order of evaluation of side effects [unknownEvaluationOrder]
+        cmd_msg_t c = { .type = MSG_CMD, .seq = seq++,
+                                              ^
+--- clang-tidy top counts
+    116 clang-diagnostic-error
+     95 cert-err33-c,-warnings-as-errors
+     13 bugprone-narrowing-conversions,-warnings-as-errors
+     11 bugprone-suspicious-string-compare,-warnings-as-errors
+      9 bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp,-warnings-as-errors
+      8 cert-err34-c,-warnings-as-errors
+      3 bugprone-suspicious-include,-warnings-as-errors
+      3 bugprone-casting-through-void,-warnings-as-errors
+      2 bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors
+      1 cert-env33-c,-warnings-as-errors

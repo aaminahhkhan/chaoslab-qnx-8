@@ -1,0 +1,8 @@
+state=RUNNING
+cause=0
+stop_count=0
+ring_head=1129
+ring_frozen=0
+ring_lost_after_freeze=0
+last_run_id=0
+handler_priority=10

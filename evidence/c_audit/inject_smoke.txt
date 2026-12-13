@@ -1,0 +1,2 @@
+chaoslab run --suite safety --seed 11 --cases 3 with the fixed inject.c (valid pids still work):
+motor_buggy FAIL 3/3 (as expected), motor_fixed PASS 3/3 but INCONCLUSIVE (below the minimum-trials gate, by design). Raw run: results/runs/q2_inject_smoke (local, ignored).

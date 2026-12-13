@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Exercise the missing-pulse timeout with the simulated motor running.
 set -e -o pipefail
+eval "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../host/guest_config.py" --shell)" || exit 3
 source ~/qnx800/qnxsdp-env.sh
 source scripts/env.sh
 run=$(mktemp -d results/runs/pulse_failure_XXXXXX)
@@ -15,12 +16,12 @@ grep -q '++armed != 200' "$run/missing_pulse.c"
 sed 's|"/tmp/nav.pid"|"nav.pid"|' target/nav.c > "$run/nav.c"
 for entry in "control:target/motor_watchdog_v2.c" "missing_pulse:$run/missing_pulse.c"; do
     name=${entry%%:*}
-    qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Itarget -DCHAOSLAB_PULSE_WATCHDOG \
+    qcc "$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -O2 -Itarget -DCHAOSLAB_PULSE_WATCHDOG \
         '-DLOG_PATH="motor.csv"' -o "$run/$name" "${entry#*:}"
     qpush "$run/$name" "$guest/$name"
 done
-qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Itarget -o "$run/nav" "$run/nav.c"
-qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Itarget -o "$run/inject" target/inject.c
+qcc "$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -O2 -Itarget -o "$run/nav" "$run/nav.c"
+qcc "$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -O2 -Itarget -o "$run/inject" target/inject.c
 qpush "$run/nav" "$guest/nav"
 qpush "$run/inject" "$guest/inject"
 

@@ -1,0 +1,255 @@
+{
+  "limits_sha256": "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec",
+  "source": {
+    "kind": "working tree",
+    "commit": "cfb50d682235993a8eb7d8c435228d4e3416468c",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ssh_endpoint": {
+    "address": "127.0.0.1",
+    "port": 2226,
+    "host_key_fingerprints": [
+      "256 SHA256:KQLnIwjqCXJAfEHt8iSpnubTxDpAAV3cI2J5aeAhucs |1|j2FPzktguSpH/LzoeMMDaatHsC0=|Qs/3TgVBBN/N3swy73mYyJe5ozI= (ED25519)",
+      "3072 SHA256:qKMUvsS4LXkmcEuOTzF522e0Oqfwqg5DdlhezC6nOrg |1|Sp1TsxdwEBjHbOJirq6BKHiVEIY=|T+GJIYri451lxPPWyRfEm3EEsB8= (RSA)"
+    ]
+  },
+  "host": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "guest_identity": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64\nCPU:X86_64 Release:8.0.0  FreeMem:853MB/1023MB BootTime:Dec 13 03:32:37 UTC 2026\nProcesses: 21, Threads: 114\nProcessor1: 10815026 AMD I86 F25M80S0 2295MHz FPU \nProcessor2: 10815026 AMD I86 F25M80S0 2295MHz FPU \n/dev/hd0t179              125576     15372    110204      13%  /data/          \n",
+  "qmp_socket": "/home/amina/chaoslab-qnx/results/runs/phase_a_kvm_OumGxk/qmp.sock",
+  "accelerator": {
+    "enabled": true,
+    "present": true,
+    "vcpus": 2
+  },
+  "qemu_process": {
+    "pid": 5083,
+    "argv": [
+      "qemu-system-x86_64",
+      "-accel",
+      "kvm",
+      "-cpu",
+      "host",
+      "-smp",
+      "2",
+      "-m",
+      "1G",
+      "-kernel",
+      "results/runs/phase_a_kvm_OumGxk/image/output/ifs.bin",
+      "-drive",
+      "file=results/runs/phase_a_kvm_OumGxk/image/output/disk-qemu.vmdk,format=vmdk,if=ide,id=drv0",
+      "-netdev",
+      "user,id=net0,hostfwd=tcp:127.0.0.1:2226-:22",
+      "-device",
+      "virtio-net-pci,netdev=net0",
+      "-object",
+      "rng-random,filename=/dev/urandom,id=rng0",
+      "-device",
+      "virtio-rng-pci,rng=rng0",
+      "-display",
+      "none",
+      "-monitor",
+      "none",
+      "-chardev",
+      "socket,id=serial,path=results/runs/phase_a_kvm_OumGxk/serial.sock,server=on,wait=off,logfile=results/runs/phase_a_kvm_OumGxk/serial.log",
+      "-serial",
+      "chardev:serial",
+      "-qmp",
+      "unix:results/runs/phase_a_kvm_OumGxk/qmp.sock,server=on,wait=off",
+      "-pidfile",
+      "results/runs/phase_a_kvm_OumGxk/qemu.pid",
+      "-daemonize"
+    ]
+  },
+  "clock_period_ns": 1000000,
+  "clock_resolution_ns": 1000000,
+  "clock_drift": {
+    "scope": "idle execution-time preflight before the workload",
+    "sample_columns": [
+      "host_before_ns",
+      "guest_ns",
+      "host_after_ns"
+    ],
+    "samples_ns": [
+      [
+        2764762096533,
+        2280635620301,
+        2764864100677
+      ],
+      [
+        2764964226795,
+        2280740217913,
+        2764965561119
+      ],
+      [
+        2765065979620,
+        2280845127830,
+        2765067275791
+      ],
+      [
+        2765167363301,
+        2280949658332,
+        2765168572167
+      ],
+      [
+        2765268981668,
+        2281054659976,
+        2765270559507
+      ],
+      [
+        2765370978561,
+        2281160288983,
+        2765372907996
+      ],
+      [
+        2765473394376,
+        2281265476735,
+        2765474912252
+      ],
+      [
+        2765575264193,
+        2281370582158,
+        2765576792724
+      ],
+      [
+        2765677344176,
+        2281476049839,
+        2765679015051
+      ],
+      [
+        2765779113978,
+        2281580616875,
+        2765780493896
+      ],
+      [
+        2765880650742,
+        2281685518281,
+        2765881992303
+      ],
+      [
+        2765982514566,
+        2281790526652,
+        2765983921530
+      ],
+      [
+        2766084242690,
+        2281895520861,
+        2766085647595
+      ],
+      [
+        2766186144163,
+        2282000747115,
+        2766187759926
+      ],
+      [
+        2766288303603,
+        2282105993066,
+        2766289744697
+      ],
+      [
+        2766390124088,
+        2282211517929,
+        2766392151615
+      ],
+      [
+        2766492710580,
+        2282316935872,
+        2766494174811
+      ],
+      [
+        2766594638850,
+        2282422167336,
+        2766596395467
+      ],
+      [
+        2766696537117,
+        2282527399821,
+        2766698395876
+      ],
+      [
+        2766798866568,
+        2282632917320,
+        2766800544870
+      ],
+      [
+        2766900666064,
+        2282737652926,
+        2766902215988
+      ],
+      [
+        2767002633589,
+        2282842757913,
+        2767004052213
+      ],
+      [
+        2767104261145,
+        2282947578694,
+        2767105484722
+      ],
+      [
+        2767205924474,
+        2283052585652,
+        2767207464903
+      ],
+      [
+        2767307849791,
+        2283158120053,
+        2767309759184
+      ],
+      [
+        2767410179869,
+        2283263206535,
+        2767411467873
+      ],
+      [
+        2767511565998,
+        2283367716754,
+        2767512973583
+      ],
+      [
+        2767613378723,
+        2283472882690,
+        2767614864027
+      ],
+      [
+        2767715233291,
+        2283577993563,
+        2767716855791
+      ],
+      [
+        2767816981599,
+        2283682920482,
+        2767818478475
+      ],
+      [
+        2767918583357,
+        2283787735967,
+        2767920287752
+      ],
+      [
+        2768020415138,
+        2283892656254,
+        2768021940843
+      ]
+    ],
+    "endpoints_ns": [
+      [
+        2765167363301,
+        2280949658332,
+        2765168572167
+      ],
+      [
+        2767410179869,
+        2283263206535,
+        2767411467873
+      ]
+    ],
+    "host_per_guest_elapsed_rate_bounds": [
+      0.9689046889506283,
+      0.9699839273242927
+    ]
+  },
+  "probe_binary_sha256": {
+    "clock_info": "70ad2ee1f0b02ea5a602fc2ec6de069dac2a752c7d8653faf52fc41193835a16",
+    "clock_echo": "2782b8a2b205fad04e1da4cf7779a51f35fbae6a2867594da016e8b49d9d896d"
+  }
+}

@@ -1,0 +1,6 @@
+target/flight_drain.c:40:38: error: Uninitialized variable: meta[meta_count].key [legacyUninitvar]
+            snprintf(meta[meta_count].key, sizeof meta[0].key, "%.*s", (int)(equals - argv[i]), argv[i]);
+                                     ^
+target/nav.c:46:47: error: Expression '.seq=seq++' depends on order of evaluation of side effects [unknownEvaluationOrder]
+        cmd_msg_t c = { .type = MSG_CMD, .seq = seq++,
+                                              ^

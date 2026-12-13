@@ -160,7 +160,7 @@ The command exits with exit code 0 when every selected build passes, exit code 1
 
 ## Run the original crash comparison
 
-Use Bash, Python 3, an SSH client, QNX SDP 8.0 at `~/qnx800`, and an x86-64 QNX 8.0 QEMU guest with working root SSH access. Run the following from the repository root in Ubuntu. The guest's address, port, architecture and expected vCPU count are read from `targets/guest.toml`; `QIP` and `QPORT` in the environment override the address and port.
+Use Bash, Python 3, an SSH client, QNX SDP 8.0 at `~/qnx800`, and an x86-64 QNX 8.0 QEMU guest with working root SSH access. Run the following from the repository root in Ubuntu. The guest's address, port, architecture and expected vCPU count are read from `targets/guest.toml`; `QIP` and `QPORT` in the environment override the address and port. `arch` (`x86_64` or `aarch64`) chooses the QNX compiler variant, and `scripts/build.sh` writes to `build/<arch>/`. Run `python3 host/preflight.py` to check Python (3.11 or newer), the SDK and ssh before anything else.
 
 Use a dedicated test guest. The deployment and harness reuse ChaosLab paths under `/tmp`, including the deployed binaries, `motor.csv`, and `nav.pid`. Copy any guest results you want to retain before starting.
 

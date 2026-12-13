@@ -1,0 +1,9 @@
+accepted=1
+rejected_malformed=15
+rejected_unauthorized=0
+rejected_rate_limited=0
+rejected_queue_full=0
+reads=100
+handler_priority=10
+history_dropped=0
+run id=1 cmd=dump state=DONE rc=0

@@ -18,7 +18,7 @@ free_kb=$(qrun "df -k /tmp | tail -1" | awk '{print $4}')
 (( free_kb > 40000 )) || { echo "guest /tmp has only ${free_kb} KiB free"; exit 1; }
 qrun "mkdir '$guest'"
 trap 'qrun "rm -rf $guest" >/dev/null 2>&1 || :' EXIT
-sdk=(-Vgcc_ntox86_64 -Wall -Wextra -Werror -O2 -Itarget)
+sdk=("$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -Werror -O2 -Itarget)
 qcc "${sdk[@]}" -o "$out/sup_on" target/safety_supervisor.c
 qcc "${sdk[@]}" -DCHAOSLAB_NO_RECORDER -o "$out/sup_off" target/safety_supervisor.c
 qcc "${sdk[@]}" -o "$out/robot_sim" target/robot_sim.c

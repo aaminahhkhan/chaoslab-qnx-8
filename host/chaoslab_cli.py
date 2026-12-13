@@ -119,12 +119,17 @@ def _s3(args):
             return 0
         data = timeline.build_timeline(cx, timeline.replay_count(_find_run(args.replay_run), cx))
         args.out.mkdir(parents=True, exist_ok=True)
-        timeline.render_png(data, args.out / "timeline.png")
+        try:
+            timeline.render_png(data, args.out / "timeline.png")
+        except ModuleNotFoundError as missing:
+            if missing.name != "matplotlib":
+                raise
+            print("timeline.png not written: matplotlib is not installed (timeline.html and timeline.json carry the same data)")
         (args.out / "timeline.html").write_text(timeline.render_html(data))
         (args.out / "timeline.json").write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
         print(timeline.caption(data))
         return 0
-    except (ValueError, KeyError, OSError, suite_verdict.InfraError) as error:  # RulesError is a ValueError
+    except (ValueError, KeyError, OSError, ModuleNotFoundError, suite_verdict.InfraError) as error:  # RulesError is a ValueError
         print("INFRASTRUCTURE ERROR:", error)
         return 3
 

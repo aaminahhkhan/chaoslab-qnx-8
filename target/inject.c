@@ -47,8 +47,26 @@ int main(int argc, char **argv)
     else { fprintf(stderr, "inject: unknown fault '%s'\n", argv[1]); return 2; }
     if (argc < 3) { fprintf(stderr, "inject: need a pid\n"); return 2; }
 
-    pid_t pid = (pid_t)atoi(argv[2]);
-    unsigned jitter_us = (argc > 3) ? (unsigned)atoi(argv[3]) : 0;
+    /* kill(0, ...) signals the caller's whole process group and kill(-1, ...) every process it may signal, so the pid
+     * must be a plain decimal number above 1; the jitter must be a plain decimal number too. */
+    char *end = NULL;
+    errno = 0;
+    const long pid_value = strtol(argv[2], &end, 10);
+    if (argv[2][0] < '0' || argv[2][0] > '9' || *end || errno || pid_value <= 1 || pid_value > INT32_MAX) {
+        fprintf(stderr, "inject: bad pid '%s'\n", argv[2]);
+        return 2;
+    }
+    pid_t pid = (pid_t)pid_value;
+    unsigned jitter_us = 0;
+    if (argc > 3) {
+        errno = 0;
+        const unsigned long jitter_value = strtoul(argv[3], &end, 10);
+        if (argv[3][0] < '0' || argv[3][0] > '9' || *end || errno || jitter_value > UINT32_MAX) {
+            fprintf(stderr, "inject: bad jitter '%s'\n", argv[3]);
+            return 2;
+        }
+        jitter_us = (unsigned)jitter_value;
+    }
     int wait_rc = 0;
     if (argc > 4)
         wait_rc = wait_for_trial_deadline(argv[4], (uint64_t)jitter_us * 1000);

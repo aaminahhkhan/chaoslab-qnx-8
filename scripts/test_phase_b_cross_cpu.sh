@@ -9,7 +9,7 @@ printf '%s\n' "$out"
 PYTHONDONTWRITEBYTECODE=1 python3 host/run_fingerprint.py "$out/environment.json"
 sha256sum spec/limits.toml > "$out/limits.sha256"
 qrun "mkdir '$guest'"
-qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror -O2 -Itarget -o "$out/reference" target/tests/d1_cross_cpu.c
+qcc "$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -Werror -O2 -Itarget -o "$out/reference" target/tests/d1_cross_cpu.c
 qpush "$out/reference" "$guest/reference"
 qpull "$guest/reference" "$out/reference.deployed"
 cmp "$out/reference" "$out/reference.deployed"

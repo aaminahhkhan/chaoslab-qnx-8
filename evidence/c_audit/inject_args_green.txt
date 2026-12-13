@@ -1,0 +1,10 @@
+results/runs/q2_inject_args_hssfll
+ssh_rc=0
+case=abc rc=2 victim_alive=1 motor_alive=1 OK
+case=0 rc=2 victim_alive=1 motor_alive=1 OK
+case=-1 rc=2 victim_alive=1 motor_alive=1 OK
+case=1 rc=2 victim_alive=1 motor_alive=1 OK
+case=12x rc=2 victim_alive=1 motor_alive=1 OK
+case=NEG5 rc=2 victim_alive=1 motor_alive=1 OK
+case=EMPTY rc=2 victim_alive=1 motor_alive=1 OK
+PASS (no violation seen in these cases; not proof)

@@ -180,6 +180,33 @@ class CliTests(unittest.TestCase):
         for name in ("timeline.png", "timeline.html", "timeline.json"):
             self.assertTrue((out / name).is_file(), name)
 
+    def test_missing_matplotlib_skips_only_the_png_and_says_so(self):
+        import io
+        from contextlib import redirect_stdout
+        from unittest import mock
+        run, replay = make_run(), make_replay(jitter=0)
+        out = Path(tempfile.mkdtemp())
+        cx_file = out / "counterexample.json"
+        chaoslab_cli.main(["counterexample", "--run", str(run), "--out", str(cx_file)])
+        buf = io.StringIO()
+        with mock.patch.object(tl, "render_png", side_effect=ModuleNotFoundError("No module named 'matplotlib'", name="matplotlib")), \
+                redirect_stdout(buf):
+            code = chaoslab_cli.main(["timeline", "--counterexample", str(cx_file), "--replay-run", str(replay), "--out", str(out)])
+        self.assertEqual(code, 0)
+        self.assertTrue((out / "timeline.html").is_file() and (out / "timeline.json").is_file())
+        self.assertFalse((out / "timeline.png").exists())
+        self.assertIn("timeline.png not written: matplotlib is not installed", buf.getvalue())
+
+    def test_other_import_errors_are_not_swallowed(self):
+        from unittest import mock
+        run, replay = make_run(), make_replay(jitter=0)
+        out = Path(tempfile.mkdtemp())
+        cx_file = out / "counterexample.json"
+        chaoslab_cli.main(["counterexample", "--run", str(run), "--out", str(cx_file)])
+        with mock.patch.object(tl, "render_png", side_effect=ModuleNotFoundError("No module named 'numpy'", name="numpy")):
+            self.assertEqual(chaoslab_cli.main(["timeline", "--counterexample", str(cx_file), "--replay-run", str(replay),
+                                                "--out", str(out)]), 3)
+
     def test_bad_inputs_exit_three(self):
         out = Path(tempfile.mkdtemp())
         self.assertEqual(chaoslab_cli.main(["counterexample", "--run", str(out / "none"), "--out", str(out / "c.json")]), 3)

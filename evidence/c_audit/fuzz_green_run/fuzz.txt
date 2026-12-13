@@ -1,0 +1,22 @@
+FUZZ case=zero_length len=0 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=one_over_max len=65 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=exactly_max_invalid len=64 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=oversize len=65536 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=embedded_nul len=6 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=high_bit len=4 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=control_chars len=6 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=double_newline len=6 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=crlf len=6 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=no_arguments len=16 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=priority_zero len=20 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=count_zero len=20 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=number_overflow len=38 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=negative len=21 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=leading_zero len=21 rc=-1 errno=22 accepted_before=0 accepted_after=0 OK
+FUZZ case=read_control opened=1 rc=-1 errno=9 OK
+FUZZ case=write_status opened=1 rc=-1 errno=9 OK
+FUZZ case=write_metrics opened=1 rc=-1 errno=9 OK
+FUZZ case=huge_offset rc=0 OK
+FUZZ case=valid_after wrote=5 accepted_before=0 accepted_after=1 OK
+FUZZ_SUMMARY cases=20 failures=0
+FUZZ_EXIT rc=0

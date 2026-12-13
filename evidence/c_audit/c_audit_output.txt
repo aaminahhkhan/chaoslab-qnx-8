@@ -1,0 +1,14 @@
+compiled 82 file/architecture pairs with -Wall -Wextra -Werror
+cppcheck: ran (findings are compared with the baseline below)
+clang-tidy: ran (findings are compared with the baseline below)
+OPEN: target/chaoslab_watch.c cert-err34-c
+OPEN: target/d1_reference.c bugprone-narrowing-conversions
+OPEN: target/motor.c bugprone-narrowing-conversions
+OPEN: target/motor_r2_v2.c bugprone-narrowing-conversions
+OPEN: target/motor_watchdog_v1.c bugprone-narrowing-conversions
+OPEN: target/motor_watchdog_v2.c bugprone-narrowing-conversions
+OPEN: target/robot_sim.c bugprone-narrowing-conversions
+OPEN: target/safety_supervisor.c bugprone-narrowing-conversions
+OPEN: target/tests/phase_b_stall_proxy.c bugprone-narrowing-conversions
+findings=86 baselined=86 new=0 stale=0 open=9
+C audit: only baselined findings remain, some still OPEN (see evidence/c_audit/baseline.txt)

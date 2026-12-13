@@ -1,0 +1,2 @@
+safety_supervisor scheduling: FIFO priority=60
+SUPERVISOR_READY pid=46510102 chid=1

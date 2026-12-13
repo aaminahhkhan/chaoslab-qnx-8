@@ -4,6 +4,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "host"))
+if sys.version_info < (3, 11):  # preflight: tomllib needs 3.11, so say so before importing anything else
+    sys.exit("ChaosLab needs Python 3.11 or newer (found %s); run host/preflight.py" % sys.version.split()[0])
 import chaoslab_cli  # noqa: E402
 
 sys.exit(chaoslab_cli.main())

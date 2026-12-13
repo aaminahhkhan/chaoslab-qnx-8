@@ -10,7 +10,7 @@ printf '%s\n' "$out"
 PYTHONDONTWRITEBYTECODE=1 python3 host/run_fingerprint.py "$out/environment.json"
 sha256sum spec/limits.toml > "$out/limits.sha256"
 qrun "mkdir '$guest'"
-sdk=(-Vgcc_ntox86_64 -Wall -Wextra -Werror -O2 -Itarget)
+sdk=("$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -Werror -O2 -Itarget)
 qcc "${sdk[@]}" '-DMOTOR_NAME="chaos_motor_backend"' '-DLOG_PATH="motor.csv"' \
     -o "$out/motor" target/motor_watchdog_v2.c
 qcc "${sdk[@]}" '-DMOTOR_NAME="chaos_motor_backend"' -o "$out/control" target/inject.c

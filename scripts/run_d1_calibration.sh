@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -e -o pipefail
+eval "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../host/guest_config.py" --shell)" || exit 3
 profile=${1:-quiet}
 timer_mode=${3:-sleep}
 case "$timer_mode" in
@@ -33,16 +34,16 @@ if [[ "$profile" == p49 || "$profile" == p49x2 ]] && [[ $(grep -c '^Processor[0-
     echo "The priority-49 profiles require at least two guest vCPUs" >&2
     exit 1
 fi
-qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Itarget -o "$run/d1_reference" target/d1_reference.c
+qcc "$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -O2 -Itarget -o "$run/d1_reference" target/d1_reference.c
 qrun "cat > '$guest/d1_reference' && chmod 700 '$guest/d1_reference'" < "$run/d1_reference"
 
 if [[ "$profile" == p49x2 ]]; then
     for helper in hog_ms clock_echo; do
-        qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Itarget -o "$run/$helper" "target/$helper.c"
+        qcc "$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -O2 -Itarget -o "$run/$helper" "target/$helper.c"
         qpush "$run/$helper" "$guest/$helper"
     done
 elif (( priority > 0 )); then
-    qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Itarget -o "$run/hog" target/hog.c
+    qcc "$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -O2 -Itarget -o "$run/hog" target/hog.c
     qrun "cat > '$guest/hog' && chmod 700 '$guest/hog'" < "$run/hog"
 fi
 

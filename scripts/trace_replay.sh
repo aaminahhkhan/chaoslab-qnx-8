@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Replay a saved counterexample with a trace-enabled Watchdog V2 build.
 set -e -o pipefail
+eval "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../host/guest_config.py" --shell)" || exit 3
 source ~/qnx800/qnxsdp-env.sh
 source scripts/env.sh
 candidate=${1:?pass the original candidate build directory}
@@ -31,7 +32,7 @@ echo "$run"
     printf 'Requested watchdog FIFO priority: %s\n' "$watchdog_priority"
     printf '%s\n' "$watchdog_priority" > "$run/watchdog-priority"
     printf '%s\n' "$timer_mode" > "$run/watchdog-timer"
-    qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Itarget -DCHAOSLAB_TRACE_WATCHDOG \
+    qcc "$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -O2 -Itarget -DCHAOSLAB_TRACE_WATCHDOG \
         -DWATCHDOG_PRIO="$watchdog_priority" "${timer_flags[@]}" \
         -o "$run/motor_watchdog_v2" target/motor_watchdog_v2.c
     qrun "mkdir '$guest'"

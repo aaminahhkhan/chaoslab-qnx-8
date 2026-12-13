@@ -9,7 +9,8 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PATH = ROOT / "targets" / "guest.toml"
-ARCHES = ("x86_64", "aarch64")
+QCC_VARIANTS = {"x86_64": "-Vgcc_ntox86_64", "aarch64": "-Vgcc_ntoaarch64le"}
+ARCHES = tuple(QCC_VARIANTS)
 KEYS = {"address": str, "port": int, "ssh_user": str, "arch": str, "expected_vcpus": int, "require_kvm": bool, "sdk_env": str}
 
 
@@ -30,6 +31,10 @@ class GuestConfig:
     expected_vcpus: int
     require_kvm: bool
     sdk_env: str
+
+    @property
+    def qcc_variant(self):
+        return QCC_VARIANTS[self.arch]
 
 
 def _port(value, where):
@@ -90,7 +95,7 @@ def shell_exports(config):
     q = shlex.quote
     return "\n".join((
         f'export QIP="${{QIP:-{config.address}}}"', f'export QPORT="${{QPORT:-{config.port}}}"',
-        f"export CHAOSLAB_GUEST_ARCH={q(config.arch)}", f"export CHAOSLAB_SDK_ENV={q(config.sdk_env)}")) + "\n"
+        f"export CHAOSLAB_GUEST_ARCH={q(config.arch)}", f"export CHAOSLAB_QCC_VARIANT={q(config.qcc_variant)}", f"export CHAOSLAB_SDK_ENV={q(config.sdk_env)}")) + "\n"
 
 
 def main(argv=None):

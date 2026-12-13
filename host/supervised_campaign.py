@@ -51,7 +51,7 @@ def stage(target, output, cleanup):
     manifest = {}
     for name, (source, flags) in inputs.items():
         binary = output / name
-        command = ["qcc", "-Vgcc_ntox86_64", "-Wall", "-Wextra", "-Werror", "-O2", "-I" + str(ROOT / "target"),
+        command = ["qcc", chaoslab._GUEST.qcc_variant, "-Wall", "-Wextra", "-Werror", "-O2", "-I" + str(ROOT / "target"),
                    "-I" + str(source.parent), *flags, "-o", str(binary), str(source)]
         subprocess.run(command, check=True, timeout=45)
         data = binary.read_bytes()

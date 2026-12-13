@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -e -o pipefail
+eval "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../host/guest_config.py" --shell)" || exit 3
 pid=${1:?pass the live QEMU WSL PID}
 [[ "$pid" =~ ^[0-9]+$ ]]
 test -r "/proc/$pid/cmdline"
@@ -35,6 +36,6 @@ qrun 'uname -a; pidin info; df -k /tmp'
 local_probe=$(mktemp)
 guest_probe="/tmp/chaoslab-clock-info-$$"
 trap 'rm -f "$local_probe"' EXIT
-qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -o "$local_probe" target/clock_info.c
+qcc "$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -O2 -o "$local_probe" target/clock_info.c
 qrun "set -C; cat > '$guest_probe' && chmod 700 '$guest_probe'" < "$local_probe"
 qrun "'$guest_probe'; status=\$?; rm -f '$guest_probe'; exit \$status"

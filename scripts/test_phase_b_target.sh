@@ -10,7 +10,7 @@ printf '%s\n' "$out"
 PYTHONDONTWRITEBYTECODE=1 python3 host/run_fingerprint.py "$out/environment.json"
 sha256sum spec/limits.toml > "$out/limits.sha256"
 qrun "mkdir '$guest'"
-sdk=(-Vgcc_ntox86_64 -Wall -Wextra -Werror -O2)
+sdk=("$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -Werror -O2)
 wrap=(-Wl,--wrap=pthread_setschedparam -Wl,--wrap=name_open -Wl,--wrap=name_attach)
 mkdir "$out/source-reference"
 git archive b9251c6 target | tar -x -C "$out/source-reference"

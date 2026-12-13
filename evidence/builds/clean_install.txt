@@ -1,0 +1,4 @@
+preflight: not found on PATH: qcc (source the SDK environment file first)
+preflight reported missing items (the host suite needs only Python)
+Ran 346 tests in 15.521s
+OK

@@ -1,0 +1,7 @@
+# No required third-party Python packages: the host code uses only the standard library.
+# python 3.12.3 (3.11 or newer is required for tomllib)
+# ssh: OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024
+# qemu-system-x86_64: QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+# git: git version 2.43.0
+# optional: matplotlib 3.6.3 (PNG charts only; without it timeline.png and the matrix plots are skipped with a message)
+# QNX SDP 8.0 (qcc): see targets/guest.toml sdk_env; `qcc -V` lists the variants.

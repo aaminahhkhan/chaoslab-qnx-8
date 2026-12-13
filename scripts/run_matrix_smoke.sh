@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -e -o pipefail
+eval "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../host/guest_config.py" --shell)" || exit 3
 source ~/qnx800/qnxsdp-env.sh
 source scripts/env.sh
 
@@ -10,7 +11,7 @@ echo "$run"
   set -x
   qrun "mkdir '$guest'"
   for helper in hog_ms inject nav motor_watchdog_v2; do
-    qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Itarget \
+    qcc "$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -O2 -Itarget \
       -o "$run/$helper" "target/$helper.c"
     qrun "cat > '$guest/$helper' && chmod 700 '$guest/$helper'" < "$run/$helper"
   done

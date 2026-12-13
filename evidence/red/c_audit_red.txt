@@ -1,0 +1,12 @@
+FAIL: test_missing_tools_give_exit_2_not_0 (tests.test_c_audit_files.AuditScriptTests.test_missing_tools_give_exit_2_not_0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_c_audit_files.py", line 36, in test_missing_tools_give_exit_2_not_0
+    self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+AssertionError: 127 != 2 : bash: /home/amina/chaoslab-qnx/scripts/c_audit.sh: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.014s
+
+FAILED (failures=2, errors=9)

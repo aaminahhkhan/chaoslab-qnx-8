@@ -1,0 +1,2 @@
+flight_drain scheduling: FIFO priority=10
+DRAIN_READY capacity=8192 mapped=524352

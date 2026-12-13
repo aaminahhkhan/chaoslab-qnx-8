@@ -32,7 +32,7 @@ PY
         printf '%s\n' "$LEASE_MUTATION" > "$out/mutation.txt"
         source="$out/supervisor-mutant.c"
     fi
-    qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror -O2 -Itarget -o "$out/$binary" "$source"
+    qcc "$CHAOSLAB_QCC_VARIANT" -Wall -Wextra -Werror -O2 -Itarget -o "$out/$binary" "$source"
     qpush "$out/$binary" "$guest/$binary"
     qpull "$guest/$binary" "$out/$binary.deployed"
     cmp "$out/$binary" "$out/$binary.deployed"

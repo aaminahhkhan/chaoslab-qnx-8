@@ -1,0 +1,5 @@
+results/runs/q2_inject_args_svUaCX
+ssh_rc=0
+case=abc rc=none victim_alive=0 motor_alive=1 BAD
+case=0 rc=none victim_alive=0 motor_alive=1 BAD
+FAIL
