@@ -1,0 +1,9 @@
+QNX_HOST=/home/amina/qnx800/host/linux/x86_64
+QNX_TARGET=/home/amina/qnx800/target/qnx
+MAKEFLAGS=-I/home/amina/qnx800/target/qnx/usr/include
+/home/amina/chaoslab-qnx/results/runs/level0_exit/supervised_d7_gaat4iq_
+guard_slow   FAIL         (expected: bug detected) PASS=0 FAIL=30 INCONCLUSIVE=0
+guard_fast   INCONCLUSIVE PASS=29 FAIL=0 INCONCLUSIVE=1
+headline: planted bug detected in guard_slow: stop FAIL 30/30 decided trials (95% lower bound on detection 90.50%), as expected; guard_fast: stop PASS 29/29 decided trials (95% upper bound on failures 9.81%), 1 INCONCLUSIVE; build verdict INCONCLUSIVE
+exit code 1  (rules file sha256 c8d60c5141be…)
+rc=1

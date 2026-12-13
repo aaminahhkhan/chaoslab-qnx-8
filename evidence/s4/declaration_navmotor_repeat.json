@@ -1,0 +1,8 @@
+{
+  "declared_before_the_run": true,
+  "declared_at_utc": "2026-12-13T19:09:44Z",
+  "question": "A clean nav/motor campaign on the VM: do the planted bug and the fixed build give the same verdicts as the earlier runs, 60 trials per build?",
+  "command": "./chaoslab run --suite safety --target targets/navmotor.toml --seed 21 --cases 60 --out results/runs/navmotor_repeat",
+  "reading": "Counts and verdicts as printed; R2 FAILs on the VM are reported with the known host-load caveat (evidence/r2_investigation). Nothing is rerun or tuned.",
+  "limits": "Virtual-machine timing; PASS means no violation seen in the trials run."
+}

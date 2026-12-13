@@ -1,0 +1,4 @@
+Nav/motor repeat (declared in ../s4/declaration_navmotor_repeat.json before the run): seed 21, 60 trials per build, QEMU/KVM guest, clean copy of commit b64a4ff, started 2026-12-13 19:09Z. Exit code 1.
+motor_buggy: R1 FAIL in 60 of 60 trials (95% lower bound on detection 95.13%), as planted.
+motor_fixed: R1 PASS in 60 of 60 trials (95% upper bound on failures 4.87%); R2 FAIL in 1 of 49 loaded trials (95% upper bound 9.32%), so the build verdict is FAIL. This is the known VM effect (late watchdog tick, see evidence/r2_investigation: a busy host alone produces late ticks); no host-load record was taken in this run, so the cause of this one is not established. Not rerun, not dropped.
+Uncompressed ledger SHA-256 35bf40e76072ca88c3f77ad75a79929f569729a12d55f26caf1f1a8fa910e80b. Files: results.jsonl.gz, suite-verdict.json, chaoslab_output.txt. Virtual-machine timing; PASS means no violation seen in the trials run.

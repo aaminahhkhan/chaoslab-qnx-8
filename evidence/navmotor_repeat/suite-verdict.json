@@ -1,0 +1,83 @@
+{
+  "adapter_level": 1,
+  "builds": [
+    "motor_buggy",
+    "motor_fixed"
+  ],
+  "cases": 60,
+  "counts": {
+    "motor_buggy": {
+      "FAIL": 60,
+      "INCONCLUSIVE": 0,
+      "PASS": 0
+    },
+    "motor_fixed": {
+      "FAIL": 1,
+      "INCONCLUSIVE": 0,
+      "PASS": 59
+    }
+  },
+  "exit_code": 1,
+  "expectation": {
+    "motor_buggy": "expected: bug detected"
+  },
+  "headline": "planted bug detected in motor_buggy: R1 FAIL 60/60 decided trials (95% lower bound on detection 95.13%), as expected; motor_fixed: R1 PASS 60/60 decided trials (95% upper bound on failures 4.87%); R2 FAIL 1/49 loaded trials (95% upper bound on failures 9.32%); build verdict FAIL",
+  "ledger": {
+    "hash": "verified",
+    "rederived_rows": 120,
+    "results_sha256": "35bf40e76072ca88c3f77ad75a79929f569729a12d55f26caf1f1a8fa910e80b",
+    "skipped_error_rows": 0
+  },
+  "ledger_path": "/home/amina/chaoslab-qnx/results/runs/navmotor_repeat/supervised_d7_4c8s2emr/results.jsonl",
+  "limits_sha256": "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec",
+  "measures": {
+    "motor_buggy": {
+      "R1": {
+        "FAIL": 60,
+        "INCONCLUSIVE": 0,
+        "PASS": 0
+      },
+      "R2": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 49
+      },
+      "actuator_R1": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 60
+      }
+    },
+    "motor_fixed": {
+      "R1": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 60
+      },
+      "R2": {
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "PASS": 48
+      },
+      "actuator_R1": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 60
+      }
+    }
+  },
+  "roles": {
+    "motor_buggy": "planted-bug",
+    "motor_fixed": "candidate"
+  },
+  "rules_provenance": "recorded",
+  "rules_sha256": "e6e5b6791657d5c823b0fd5c3420186a9e9148510dc4109fd099ca14cfb8cadd",
+  "seed": 21,
+  "seed_changes_scenarios": true,
+  "suite": "safety",
+  "target": "navmotor",
+  "verdicts": {
+    "motor_buggy": "FAIL",
+    "motor_fixed": "FAIL"
+  }
+}
