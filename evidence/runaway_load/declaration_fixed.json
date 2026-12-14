@@ -1,0 +1,10 @@
+{
+  "declared_before_the_run": true,
+  "declared_at_utc": "2026-12-14T06:49:51Z",
+  "question": "Same question as declaration.json, for the fixed build: when a CPU load runs above the guard's priority, does the fixed heater guard (5 ms poll) still switch the heater off within 50 ms?",
+  "why_separate": "The first run (declaration.json) was cut short by a guest kernel panic after 104 rows, all from the planted-bug build, so the fixed build never ran. This is a new, separate run of the fixed build only. It is not a resume and not a retry of the first run, whose rows stay recorded as they are.",
+  "command": "./chaoslab run --suite safety --target targets/h1_heater/h1_heater_lowprio.toml --seed 31 --cases 150 --build fixed --out results/runs/runaway_load_fixed",
+  "expected_before_the_run": "Unchanged from declaration.json: no load and the p10 control should stop within 50 ms; two copies above the guard (p35x2, p49x2) should miss 50 ms in most or all trials, so the candidate's verdict is expected to be FAIL; one copy above the guard (p35) is open.",
+  "reading": "Counts per load class from the ledger, as recorded; no trial dropped or retried. If the guest panics again, the rows written are reported as an incomplete run with no verdict, and it is not retried.",
+  "limits": "As in declaration.json: virtual-machine timing (QEMU/KVM inside WSL2, two unpinned vCPUs), the safe state is a file the guard writes."
+}
