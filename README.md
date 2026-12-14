@@ -4,6 +4,8 @@ ChaosLab tests whether a QNX 8.0 program reaches its safe state within a declare
 
 ![ChaosLab evidence view of a saved run: planted bug FAIL 30 of 30, fixed build PASS 30 of 30](evidence/bundle/h1_view.svg)
 
+**Live dashboard:** [every campaign and every trial on one page](https://aaminahhkhan.github.io/chaoslab-qnx-8/docs/dashboard.html), generated from the committed evidence by `scripts/dashboard.py`.
+
 **Quick check** (no QNX, no guest, no SDK needed; Python 3.11 or newer):
 
 ```bash
