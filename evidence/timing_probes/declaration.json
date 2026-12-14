@@ -1,0 +1,12 @@
+{
+  "declared_before_the_run": true,
+  "declared_at_utc": "2026-12-14T02:43:35Z",
+  "guest_note": "The QEMU guest was started again on 2026-12-14 from the same image and with the same options as before (the laptop had restarted); the guest has 2 vCPUs, KVM.",
+  "probes": [
+    {"id": "A", "question": "With no fault and no load, how far do the guest's two clocks (ClockCycles and CLOCK_MONOTONIC) disagree over a 20 ms wait, with the thread moved between the two vCPUs, against the 20 ms allowance? (fault-free jitter control for the 2-vCPU VM)", "command": "scripts/test_phase_b_cross_cpu.sh, 5 separate runs, one after another", "reading": "Per run: samples, worst absolute error, pass/fail from host/d1_cross_cpu.py. All 5 runs are reported, none dropped, each run's guest-side check also states the vCPU indices it measured."},
+    {"id": "C", "question": "Does ClockCycles drift against CLOCK_MONOTONIC between vCPU 0 and vCPU 1? (the cycle-minus-monotonic difference for the pairs 0->1 and 1->0 against 0->0 and 1->1)", "command": "the same 5 runs as probe A, split by pair", "reading": "Median and range of cycle_minus_mono_ns per pair per run. A difference between pairs that is larger than the spread inside the same-vCPU pairs would be reported as drift; otherwise: no drift seen in these runs, not proof."},
+    {"id": "A-control", "question": "Negative control: does the checker reject a ledger that has been made wrong on purpose?", "command": "host only: copy a real samples.csv, add 30 ms to one end_cycles value and swap one actual cpu index; the checker must exit non-zero (2 for the first, error for the second)", "reading": "If the checker passes the damaged ledger, the probe is worthless and that is reported."},
+    {"id": "B", "question": "Does a SIGKILL that lands while the CPU hogs are starting up make the fixed build's stop late? Existing design: in a loaded trial the injector fires 5 ms after the hog start time plus the jitter.", "command": "no new guest run: offline split of the existing heater ledgers (soak 1, repeat A) and nav/motor ledgers by load class and jitter", "reading": "Counts of late or failed stops per load class with 95% bounds; labelled an analysis of existing runs, not a new experiment."}
+  ],
+  "not_claimed": "These probes describe this VM only. They do not show anything about real hardware, and a probe with 0 failures does not show there are none."
+}
