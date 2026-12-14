@@ -1,4 +1,4 @@
-Q4 robustness: infrastructure faults injected into a running `chaoslab run` on the real QNX guest (scripts/test_q4_fault.sh).
+Robustness: infrastructure faults injected into a running `chaoslab run` on the real QNX guest (scripts/test_q4_fault.sh).
 Judged from files by scripts/q4_fault_summary.py: whole ledger lines, earlier rows unchanged, an exit code that is not 0, no dropped trials.
 sshdrop_Ktqs2l   ssh client of the trial in flight killed: one trial recorded with an error, counted INCONCLUSIVE, run finished (exit 1, 60 rows).
 diskfull_mZ8UJ1  guest /tmp filled to 98%: 55 of 60 trials recorded with the storage error (INCONCLUSIVE), none counted PASS. Rows 1-5 ran before the fill.
@@ -8,7 +8,7 @@ NOT RUN: a guest reboot (it would restart the owner's VM; ask first).
 A torn ledger line: host tests, plus the live torn-resume runs in the second pass below (the tear is written by the script).
 Not run for the host disk filling: covered by a real file-size limit in the host test, not by filling the real disk.
 
-Found while completing Q4 (second pass):
+Found while completing this check (second pass):
 sigkill_YvPY06   SIGKILL of the campaign left the interrupted trial's safety_supervisor (priority 60) and motor_buggy running on the guest.
                  The first resume was refused ("Guest already has a test workload", resume_refused_orphans.out). That was the bug.
                  Fix (test first, evidence/red/robustness_orphans_red.txt): resume stops, by pid, only programs that run from this run's own
@@ -23,7 +23,7 @@ Third pass (after the advisor review), all on the real guest:
 sshdrop_D2iSaS  ssh drop at row ~23 (before the settle fix): 3 errored rows (23 killed, 24 and 25 "kill: No such process"), counted INCONCLUSIVE.
                 The safety_supervisor of trial 23 stayed alive on the guest AFTER the run ended (pid 266440726, killed by hand by pid; it was this run's own).
                 FINDING kept: motor_fixed row 37 (scenario 7, freeze, load p49x2) R2 FAIL, stop_latency 21.0 ms against actuator_upper 17.0 ms. Not retried, not dropped.
-                Whether the ssh drop or the VM caused it is not known; the other Q4 runs had 0 fixed-build FAIL in 120 fixed trials.
+                Whether the ssh drop or the VM caused it is not known; the other robustness runs had 0 fixed-build FAIL in 120 fixed trials.
 sshdrop_lfGbGV  refused at preflight because that old orphan was still running ("Guest already has a test workload"). Kept.
 sshdrop_5fUY1q  run with the settle-after-error fix: the ssh kill landed but no row errored (0 error rows, 60 rows, buggy FAIL 30, fixed PASS 30).
                 So the settle fix is covered by host tests only; it has NOT been seen working live. Rerun needed.
@@ -35,7 +35,7 @@ Fourth pass (live, real guest, after the host suite was green at 437):
 sshdrop_LNoLvy  DELAY=4: the ssh kill landed in the trial's cleanup step (rm of the trial folder), not in a running trial. 1 errored row (34), counted INCONCLUSIVE,
                 no workload left on the guest, no orphans file (nothing to stop). Left one trial folder on the guest (removed by hand afterwards, it was this run's own).
                 FINDING kept: motor_fixed row 44 (scenario 13, freeze, load p10, jitter 2500 us) actuator_R1 FAIL: stop_latency 28.96 ms, actuator_upper 52.03 ms. Not retried, not dropped.
-                Cause not known (VM jitter or the injected fault). With D2iSaS this is the second fixed-build FAIL seen in the Q4 runs; the others had none.
+                Cause not known (VM jitter or the injected fault). With D2iSaS this is the second fixed-build FAIL seen in the robustness runs; the others had none.
 sshdrop_6nisZ9  DELAY=1.5: the kill hit a RUNNING trial. orphans-killed-1.txt lists the 4 guest programs stopped by pid (safety_supervisor, motor_fixed, nav, d7_actuator, all from
                 this run's own folder). 1 errored row, no extra errored rows after it, nothing left on the guest. The settle-after-error fix is now seen working live.
 sigint_QPZ6Xs   FIRST SIGINT attempt, kept as a test-script bug: the interrupt was IGNORED (a shell background job starts with SIGINT ignored, SigIgn 0x6), the run finished 60 rows.

@@ -1,4 +1,4 @@
-Q5 same seed, same verdicts. Declaration (written before any run): declaration.json. Checker: scripts/determinism_check.py (host tests: host/tests/test_determinism.py, red output evidence/red/determinism_red.txt).
+Same seed, same verdicts (determinism check). Declaration (written before any run): declaration.json. Checker: scripts/determinism_check.py (host tests: host/tests/test_determinism.py, red output evidence/red/determinism_red.txt).
 
 STATE: DONE. The first guest attempt (folders h1_1, h1_2, navmotor_1, navmotor_2 below) was stopped by a guest kernel panic; after the owner's QMP system_reset the whole comparison was rerun from fresh folders (q5b_*). Both attempts are kept.
 
@@ -9,8 +9,8 @@ h1_2       the repeat: stopped after 11 ledger rows with exit 3. The guest kerne
 navmotor_1, navmotor_2   never started: ssh to the dead guest failed at the first call (exit 3, no rows). Kept, not retried.
 *_determinism.txt   the checker says INCONCLUSIVE for both targets (missing or partial files), never "same".
 FINDING (not explained, not retried away): a QNX 8.0 kernel panic during a ChaosLab trial. Unknown whether our workload (a priority-49 hog, the injected signal, the feeder)
-caused it, or whether it is related to the earlier in-guest `shutdown -S reboot` of the Q4 reboot test in the same VM session. Do not claim either.
-NEXT: the guest must be restarted by the owner (the QEMU process is the owner's). Then the whole Q5 guest comparison is rerun from fresh folders, h1_1 stays as a kept first run.
+caused it, or whether it is related to the earlier in-guest `shutdown -S reboot` of the guest-reboot robustness test in the same VM session. Do not claim either.
+NEXT: the guest must be restarted by the owner (the QEMU process is the owner's). Then the whole guest comparison is rerun from fresh folders, h1_1 stays as a kept first run.
 
 SECOND ATTEMPT (guest restarted by the owner with QMP system_reset; QEMU PID 5083 stayed up; h1_2's guest folder archived to h1_2_guest_leftover.tar, then removed from the guest):
 q5b_h1_1, q5b_h1_2  H1 (seed 5, 30 cases = 24 grid + 6 from the seed): guard_slow FAIL 30/30 (expected), guard_fast PASS 30/30 in both runs. Checker: DETERMINISM_OK.

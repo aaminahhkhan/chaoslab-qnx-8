@@ -1,0 +1,48 @@
+ERROR: test_soak_row_gives_the_total_and_sits_next_to_the_caught_row (tests.test_public_wording.WordingTests.test_soak_row_gives_the_total_and_sits_next_to_the_caught_row)
+ERROR: test_submission_table_heading_says_what_is_checked (tests.test_public_wording.WordingTests.test_submission_table_heading_says_what_is_checked)
+FAIL: test_no_entry_form_page_in_docs (tests.test_public_wording.WordingTests.test_no_entry_form_page_in_docs)
+Ran 9 tests in 0.014s
+FAILED (failures=1, errors=2)
+F...EE...
+======================================================================
+ERROR: test_soak_row_gives_the_total_and_sits_next_to_the_caught_row (tests.test_public_wording.WordingTests.test_soak_row_gives_the_total_and_sits_next_to_the_caught_row)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_public_wording.py", line 66, in test_soak_row_gives_the_total_and_sits_next_to_the_caught_row
+    rows = [l for l in (ROOT / "docs" / "summary.md").read_text().splitlines() if l.startswith("| ")]
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/docs/summary.md'
+
+======================================================================
+ERROR: test_submission_table_heading_says_what_is_checked (tests.test_public_wording.WordingTests.test_submission_table_heading_says_what_is_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_public_wording.py", line 61, in test_submission_table_heading_says_what_is_checked
+    text = (ROOT / "docs" / "summary.md").read_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/docs/summary.md'
+
+======================================================================
+FAIL: test_no_entry_form_page_in_docs (tests.test_public_wording.WordingTests.test_no_entry_form_page_in_docs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_public_wording.py", line 42, in test_no_entry_form_page_in_docs
+    self.assertTrue((ROOT / "docs" / "summary.md").is_file())
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.012s
+
+FAILED (failures=1, errors=2)

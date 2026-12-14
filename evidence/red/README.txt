@@ -91,6 +91,9 @@ Notes on how some red outputs were made:
   - c9_watch_args_red.txt, c6_recorder_nodump_red.txt: red output from the guest (QNX) run before the C fix.
     c6_c9_host_red.txt is the host-side red for the verdict script.
   - s1_red_rerun_from_ff697bd.txt: S1 re-run from reflog commit ff697bd.
+  - wording_guard_red.txt: a test that scans every tracked text file for words on a hashed banned list failed on three test files that spelled such words out.
+    internal_codes_red.txt: the check for internal work-item codes in the README, docs and evidence notes failed with 51 hits.
+    summary_page_red.txt: the check that no entry-form page exists in docs/ failed before the page was replaced by docs/summary.md.
 
 Not kept: S2 (report), S3 (timeline) and the H1 probe target. Their tests and implementation went in one commit each
 (f17ed6b, c01d1af, 547e51c) and no red output was saved at the time.

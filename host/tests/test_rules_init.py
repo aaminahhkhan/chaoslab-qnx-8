@@ -1,4 +1,4 @@
-"""R15: `chaoslab init` writes a starter rules file from explicit answers. Nothing is guessed: the limit must be given, nothing
+"""`chaoslab init` writes a starter rules file from explicit answers. Nothing is guessed: the limit must be given, nothing
 is written unless the result loads through the strict rules loader, and an existing file is never overwritten."""
 import contextlib
 import io
@@ -10,6 +10,7 @@ from pathlib import Path
 import chaoslab_cli
 import rules
 import rules_init
+import wording_guard
 
 ANSWERS = dict(name="valve_guard", planner_source="feeder.c", build_source="guard.c", build_name="guard_fixed",
                safe_file="/tmp/valve_safe", planner_ready="^FEEDER_READY$", build_ready="^GUARD_READY$", limit_ms=60)
@@ -58,7 +59,7 @@ class DraftTests(unittest.TestCase):
         self.assertIn("min_trials", text)
 
     def test_no_wording_about_who_or_what_wrote_the_file_beyond_the_tool(self):
-        self.assertNotRegex(rules_init.draft(**ANSWERS), r"(?i)\b(ai|llm|model|assistant)\b")
+        self.assertEqual(wording_guard.flagged(rules_init.draft(**ANSWERS)), [])
 
 
 class WriteTests(unittest.TestCase):

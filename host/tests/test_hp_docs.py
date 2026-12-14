@@ -1,16 +1,17 @@
 """The text about the real PC must say three plain things and must never rank the two targets. Reads files only."""
 from pathlib import Path
+import hashlib
 import re
 import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "host"))
+sys.path.insert(0, str(ROOT / "host" / "tests"))
 import compare_targets
+import wording_guard
 
 PAGES = ["evidence/hardware/HP_REAL_HARDWARE.md", "evidence/hardware/vm_vs_hp.md", "evidence/hardware/README_HP_wording.md"]
-_WORDS = ["judges?", "contest", "hackathon", "AI", "LLM", "Cl" + "aude", "Anthr" + "opic"]   # built from pieces so this file does not contain the names itself
-BANNED = re.compile(r"\b(" + "|".join(_WORDS) + r")\b")
 
 
 class HpDocsTests(unittest.TestCase):
@@ -39,16 +40,16 @@ class HpDocsTests(unittest.TestCase):
             with self.subTest(page=rel):
                 self.assertEqual(compare_targets.ranking_words(self.text(rel)), [])
 
-    def test_no_file_under_evidence_hardware_mentions_the_contest_or_ai(self):
+    def test_no_file_under_evidence_hardware_has_a_banned_word(self):
         for path in sorted((ROOT / "evidence/hardware").rglob("*")):
             if path.suffix in (".md", ".txt", ".json", ".log", ".out", ".sh", ".ps1") and path.is_file():
                 with self.subTest(file=str(path.relative_to(ROOT))):
-                    self.assertIsNone(BANNED.search(path.read_text(errors="replace")), path)
+                    self.assertEqual(wording_guard.flagged(path.read_text(errors="replace")), [], path)
 
-    def test_the_scanner_catches_a_banned_word(self):   # negative control
-        self.assertIsNotNone(BANNED.search("shown to the judges"))
-        self.assertIsNotNone(BANNED.search("made with AI help"))
-        self.assertIsNone(BANNED.search("an aim, said, and paid"))
+    def test_the_scanner_catches_a_word_from_its_list(self):   # negative control with a neutral word
+        extra = {hashlib.sha256(b"zebra").hexdigest()}
+        self.assertEqual(wording_guard.flagged("shown to a zebra", extra), [(1, "zebra")])
+        self.assertEqual(wording_guard.flagged("an aim, said, and paid", extra), [])
 
 
 if __name__ == "__main__":

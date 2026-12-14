@@ -1,0 +1,69 @@
+.F......
+======================================================================
+FAIL: test_no_work_item_codes_in_readmes_and_evidence_notes (tests.test_public_wording.WordingTests.test_no_work_item_codes_in_readmes_and_evidence_notes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_public_wording.py", line 33, in test_no_work_item_codes_in_readmes_and_evidence_notes
+    self.assertEqual(hits, [])
+AssertionError: Lists differ: ['docs/legacy_tools.md:79: R4', 'evidence/[1860 chars] Q2'] != []
+
+First list contains 50 additional elements.
+First extra element 0:
+'docs/legacy_tools.md:79: R4'
+
++ []
+- ['docs/legacy_tools.md:79: R4',
+-  'evidence/h1_disclosure.md:10: S2',
+-  'evidence/h1_disclosure.md:10: S3',
+-  'evidence/h1_disclosure.md:11: S1',
+-  'evidence/builds/README.txt:7: Q6',
+-  'evidence/builds/README.txt:10: Q6',
+-  'evidence/builds/README.txt:12: C-2',
+-  'evidence/builds/README.txt:12: C-8',
+-  'evidence/builds/README.txt:13: Q2',
+-  'evidence/builds/README.txt:13: Q6',
+-  'evidence/c28/README.txt:1: C-2',
+-  'evidence/c28/README.txt:1: C-8',
+-  'evidence/c28/README.txt:2: C-2',
+-  'evidence/c28/README.txt:2: C-8',
+-  'evidence/c28/README.txt:3: C-9',
+-  'evidence/c28/README.txt:4: Q2',
+-  'evidence/c28/README.txt:14: Q11',
+-  'evidence/determinism/README.txt:1: Q5',
+-  'evidence/determinism/README.txt:12: Q4',
+-  'evidence/determinism/README.txt:13: Q5',
+-  'evidence/r2_investigation/README.txt:18: Q5',
+-  'evidence/r2_investigation/README.txt:20: R6',
+-  'evidence/r2_investigation/README.txt:20: A6',
+-  'evidence/r2_investigation/README.txt:20: R6',
+-  'evidence/robustness/README.txt:1: Q4',
+-  'evidence/robustness/README.txt:11: Q4',
+-  'evidence/robustness/README.txt:26: Q4',
+-  'evidence/robustness/README.txt:38: Q4',
+-  'evidence/c_audit/review.md:1: Q2',
+-  'evidence/c_audit/review.md:16: C-1',
+-  'evidence/c_audit/review.md:17: C-2',
+-  'evidence/c_audit/review.md:18: C-3',
+-  'evidence/c_audit/review.md:19: C-4',
+-  'evidence/c_audit/review.md:20: C-5',
+-  'evidence/c_audit/review.md:21: C-6',
+-  'evidence/c_audit/review.md:22: C-8',
+-  'evidence/c_audit/review.md:23: C-9',
+-  'evidence/c_audit/review.md:24: C-10',
+-  'evidence/c_audit/review.md:25: C-7',
+-  'evidence/c_audit/review.md:33: C-1',
+-  'evidence/c_audit/review.md:38: C-3',
+-  'evidence/c_audit/review.md:45: C-2',
+-  'evidence/c_audit/review.md:46: C-2',
+-  'evidence/c_audit/review.md:47: C-2',
+-  'evidence/c_audit/review.md:50: C-3',
+-  'evidence/c_audit/review.md:51: C-3',
+-  'evidence/c_audit/review.md:52: Q6',
+-  'evidence/c_audit/review.md:56: Q2',
+-  'evidence/c_audit/review.md:66: Q3',
+-  'evidence/c_audit/review.md:67: Q2']
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.011s
+
+FAILED (failures=1)

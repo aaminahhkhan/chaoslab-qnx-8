@@ -1,10 +1,10 @@
-# ChaosLab: submission text
+# ChaosLab: summary and claims table
 
-Category: Developer Tooling and Host Tools. Repository: this one, MIT license in `LICENSE`.
+A one-page description of what ChaosLab is, what it found, and where each number comes from. MIT license in `LICENSE`.
 
-## Inspiration
+## Why it exists
 
-Code that drives a motor, a brake or a heater has to reach a safe state within a declared time when something fails. That is rarely tested with repeatable fault injection on the real operating system, and the evidence is rarely something another person can re-check. We wanted a tool that does it, on QNX 8.0.
+Code that drives a motor, a brake or a heater has to reach a safe state within a declared time when something fails. That is rarely tested with repeatable fault injection on the real operating system, and the evidence is rarely something another person can re-check. ChaosLab does this on QNX 8.0.
 
 ## What it does
 
@@ -12,35 +12,31 @@ ChaosLab crashes or freezes a QNX program on a real QNX 8.0 target, under CPU lo
 
 ## How it is built
 
-Host tools in Python (standard library only) drive a QNX 8.0 guest over ssh. Target programs are C built with qcc and `-Wall -Wextra -Werror` for x86_64 and aarch64. The safety path uses fixed priorities (supervisor 60, injector 45, controller 25, logger 10), pulse timers, message passing, `ClockCycles()` next to the monotonic clock, and a resource manager at `/dev/chaoslab`. A separate supervisor process owns the simulated actuator, so the observer of the safe state is independent of the program under test.
+Host tools in Python (standard library only) drive a QNX 8.0 guest over ssh. Target programs are C built with qcc and `-Wall -Wextra -Werror` for x86_64 and aarch64 (the aarch64 builds are compiled, not run). The safety path uses fixed priorities (supervisor 60, injector 45, controller 25, logger 10), pulse timers, message passing, `ClockCycles()` next to the monotonic clock, and a resource manager at `/dev/chaoslab`. A separate supervisor process owns the simulated actuator, so the observer of the safe state is independent of the program under test. The tools used are QNX 8.0, qcc, QEMU/KVM, Python, C and TOML rules files.
 
-## Challenges
+## Problems met
 
-Virtual-machine timing: a busy host produced late watchdog ticks on its own, so the VM cannot bound hardware timing. A guest kernel panic stopped one run. Some checks stayed inconclusive and are reported that way. Keeping a tester honest meant refusing every shortcut: no verdict from host code, no dropped trials, no changed limits.
+Virtual-machine timing: a busy host produced late watchdog ticks on its own, so the VM cannot bound hardware timing. A guest kernel panic stopped some runs. Some checks stayed inconclusive and are reported that way. Keeping a tester honest meant refusing every shortcut: no verdict from host code, no dropped trials, no changed limits.
 
-## Accomplishments
+## Results
 
-A planted defect in two different programs was caught through the same command and different rules files. The claims table gives the counts: on the QEMU VM the planted defect was caught in every trial of the use-case runs and the long soak, but the soak's fixed build still false-tripped once. On the real PC the nav/motor planted bug was caught every time and its fixed build showed no violation, while on the heater the repeat run missed one planted bug and the fixed build false-tripped several times. The checkers themselves were attacked with planted defects. Failed and inconclusive runs are kept in the repository.
+A planted defect in two different programs was caught through the same command and different rules files. The claims table gives the counts: on the QEMU VM the planted defect was caught in every trial of the use-case runs and the long soak, but the soak's fixed build still false-tripped once. On the real PC the nav/motor planted bug was caught every time and its fixed build showed no violation, while on the heater the repeat run missed one planted bug and the fixed build false-tripped several times (the table's count covers the first two runs, with the beat file on the USB stick; `evidence/hardware/HP_REAL_HARDWARE.md` and the README also give the later runs). The checkers themselves were attacked with planted defects. Failed and inconclusive runs are kept in the repository.
 
-## What we learned
+## What was learned
 
 Timing evidence is only as good as its weakest clock and its weakest log. Treating missing data as a failure, and counting errored trials, changed several results from PASS to INCONCLUSIVE.
 
-## A bug we were not told about
+## A planted defect nobody told the tester about
 
 A valve controller with a planted defect was written separately, and its description was sealed outside the repository before any rules were written. The rules file was written from the interface description alone, without opening the sealed description or either build's source. ChaosLab failed the defective build in its kill trials and passed the other build in every trial (`evidence/blind/comparison.md`; counts in the claims table). Read this carefully: the failure rests on silence, meaning no safe-state record after the kill, and it counts as a failure only because the rule for missing output was set to FAIL after a plumbing run had shown that the first setting could not tell a silent build from a broken test. With the original setting that build would have been INCONCLUSIVE, which is a miss. It is one target in one run on the VM.
 
-## What is next
+## Open work
 
 Finding the cause of the heater false trips and of the overhead-run errors, and testing more blind targets.
 
-## Built with
-
-QNX 8.0, qcc, QEMU/KVM, Python, C, TOML rules files.
-
 ## Claims table
 
-The numbers in the prose were written from these rows, and each table row's quote is checked against its file. The test `host/tests/test_submission.py` checks that each row's file exists and contains the quoted text.
+The numbers in the prose were written from these rows, and each table row's quote is checked against its file. The test `host/tests/test_summary.py` checks that each row's file exists and contains the quoted text.
 
 | Claim | Quoted text | Source file |
 | --- | --- | --- |

@@ -1,4 +1,4 @@
-R2 investigation (item 3). Declaration written before the runs: declaration.json. Script: scripts/r2_host_load_experiment.sh. Nothing was tuned; no limit or rule changed.
+R2 investigation. Declaration written before the runs: declaration.json. Script: scripts/r2_host_load_experiment.sh. Nothing was tuned; no limit or rule changed.
 
 Question: do fixed-build R2 FAILs (tick later than 5 ms) come from hogs inside the guest or from the host/VM layer?
 
@@ -15,6 +15,6 @@ Consequence: R2 results from this VM are reported with this limit stated; hardwa
 
 Ruled out: in-guest hog preemption as the necessary cause (hogs are below the motor's priority, and the effect appears with no hogs at all). Not ruled out: guest-internal causes that produce rarer misses.
 
-Q5 kernel panic (see evidence/determinism/README.txt): the serial log shows the crashing thread was the H1 feeder while its address space was still the shell's (a just-spawned process), inside the kernel's process manager. It was not in the injected fault or the hog. Cause unknown; it did not recur in 4 later runs. Not explained further without kernel symbols.
+Kernel panic in the determinism check (see evidence/determinism/README.txt): the serial log shows the crashing thread was the H1 feeder while its address space was still the shell's (a just-spawned process), inside the kernel's process manager. It was not in the injected fault or the hog. Cause unknown; it did not recur in 4 later runs. Not explained further without kernel symbols.
 
-R6/A6 exporter overhead errors (evidence/s4): the kept logs cannot separate a fixture readiness race (the fixture waits a fixed sleep before the command source starts) from a VM stall; the host-load result above makes a stall plausible but not shown. The R6 rerun with logs kept is the way to settle it.
+Exporter overhead errors (evidence/s4): the earlier kept logs could not separate a fixture readiness race (the fixture waits a fixed sleep before the command source starts) from a VM stall; the host-load result above makes a stall plausible but not shown. A later 1200-trial rerun with logs kept (evidence/s4/error_hunt_summary.txt) showed that in all 4 errored trials the supervisor itself had latched its safe stop on a late heartbeat or command during the trial's start-up, before the fault; why it was late is still not established.

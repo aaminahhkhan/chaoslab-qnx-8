@@ -1,4 +1,4 @@
-"""Q13: every row of the claims table names an existing file that contains the quoted text, and the page passes the claims check."""
+"""Every row of the claims table names an existing file that contains the quoted text, and the page passes the claims check."""
 import re
 import subprocess
 import sys
@@ -8,9 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-class SubmissionTests(unittest.TestCase):
+class SummaryTests(unittest.TestCase):
     def rows(self):
-        text = (ROOT / "docs" / "submission.md").read_text().split("## Claims table")[1]
+        text = (ROOT / "docs" / "summary.md").read_text().split("## Claims table")[1]
         return [[c.strip() for c in l.strip("|").split("|")] for l in text.splitlines()
                 if l.startswith("|") and not l.startswith("| ---") and not l.startswith("| Claim")]
 
@@ -32,7 +32,7 @@ class SubmissionTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
 
     def test_no_unsourced_digits_in_the_claim_sections(self):
-        body = (ROOT / "docs" / "submission.md").read_text().split("## Claims table")[0]
+        body = (ROOT / "docs" / "summary.md").read_text().split("## Claims table")[0]
         body = re.sub(r"`[^`]*`", "", body)
         self.assertEqual(re.findall(r"\b\d{2,}\b", body.replace("8.0", "").replace("2.0", "")), ["60", "45", "25", "10"] + [], body)
 

@@ -76,7 +76,7 @@ wc -lc /tmp/motor.csv
 )
 ```
 
-A clean short baseline has navigation commands (`CMD_RX`), watchdog ticks (`TICK_LATE`), a transition to RUNNING (`RESUME`), and zero unexpected `STOP` events. The 60-second R4 test uses a longer observation window.
+A clean short baseline has navigation commands (`CMD_RX`), watchdog ticks (`TICK_LATE`), a transition to RUNNING (`RESUME`), and zero unexpected `STOP` events. A separate 60-second test uses a longer observation window.
 
 ## Run the timed fault and load matrix
 

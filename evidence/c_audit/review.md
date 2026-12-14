@@ -1,4 +1,4 @@
-# C review (Q2)
+# C review
 
 Scope: every `.c` file under `target/` and `target/tests/`, for the list in the plan: syscall return values, time arithmetic
 overflow, malformed resource-manager messages. Method and honest limits:
@@ -49,11 +49,11 @@ overflow, malformed resource-manager messages. Method and honest limits:
 | `target/nav.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/robot_sim.c` | call-site scan | call-site scan. MsgReceive result checked; MsgError/MsgReply unchecked (C-3). |
 | `target/safety_supervisor.c` | call-site scan | read in detail: startup, main receive loop. Every startup syscall checked; TimerTimeout and MsgReceive results checked; frame size checked before use; MsgReply/MsgError replies are not checked (C-3). |
-| `target/tests/abi_check.c` | call-site scan | new in Q6: compile-time width checks. |
+| `target/tests/abi_check.c` | call-site scan | new with the build evidence: compile-time width checks. |
 | `target/tests/armed_lease.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/tests/chaoslab_client.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/tests/chaoslab_cmd_unit.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
-| `target/tests/chaoslab_rm_fuzz.c` | call-site scan | new in Q2: the malformed-message client. |
+| `target/tests/chaoslab_rm_fuzz.c` | call-site scan | new with this review: the malformed-message client. |
 | `target/tests/d1_cross_cpu.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/tests/d7_actuator.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/tests/flight_fault.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
@@ -63,8 +63,8 @@ overflow, malformed resource-manager messages. Method and honest limits:
 | `target/tests/clock_compare.c` | full read | diagnostic probe, no verdict. clock_gettime and printf/fflush results are checked, nanosleep resumes on EINTR, arguments are range-checked, cycles_per_sec of 0 is refused, the cycles-to-nanoseconds conversion splits seconds so it cannot overflow; no finding. |
 | `target/tests/rtc_rate_probe.c` | full read | diagnostic probe, no verdict, x86 only. clock_gettime, ThreadCtl and mmap_device_io results are checked; the chip's update bit is polled with a bounded loop (1000 tries) and the probe exits 1 if it never settles; the argument is range-checked; skipped chip seconds are counted and make the exit status 3. The nanosleep result is not checked (an interrupted nap only shortens the pause; the loop ends on the number of chip edges, not on time); the printed lines are not checked (diagnostic output). No finding. |
 | `target/tests/p7_commands.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
-| `target/tests/trial_deadline_unit.c` | call-site scan | new in Q3: guest unit test for `trial_deadline.h` (parsing, overflow guards, the wait itself). |
-| `target/tests/rcvid_probe.c` | call-site scan | new in Q2: prints rcvid values and tests a narrowed reply. |
+| `target/tests/trial_deadline_unit.c` | call-site scan | new with the C mutation check: guest unit test for `trial_deadline.h` (parsing, overflow guards, the wait itself). |
+| `target/tests/rcvid_probe.c` | call-site scan | new with this review: prints rcvid values and tests a narrowed reply. |
 | `target/tests/p7_native.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/tests/p7_update_lock.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
 | `target/tests/p7_write_ownership.c` | call-site scan | syscall results at every call site seen in the scan; no finding. |
