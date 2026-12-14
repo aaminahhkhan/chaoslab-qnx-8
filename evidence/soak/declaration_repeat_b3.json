@@ -1,0 +1,8 @@
+{
+  "declared_before_the_run": true,
+  "declared_at_utc": "2026-12-14T02:45:44Z",
+  "question": "Repeat B (seed 6) was cut short twice by a guest kernel panic. After the guest was started again on 2026-12-14, run it a third time as a separate run: how many fixed-build trials fail with seed 6?",
+  "command": "./chaoslab run --suite safety --target targets/h1_heater/h1_heater.toml --seed 6 --cases 400 --out results/runs/soak_h1_repeat_b3",
+  "reading": "Counts only, as in declaration_repeat.json. The two cut-short runs stay recorded and are not merged with this one. If the guest panics again, that is reported and not retried again.",
+  "limits": "Virtual-machine timing."
+}
