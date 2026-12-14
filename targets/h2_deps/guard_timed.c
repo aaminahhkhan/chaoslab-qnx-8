@@ -1,4 +1,4 @@
-/* guard_timed.c - heater guard that judges staleness by TIME on a chosen clock, not by counting polls.
+/* guard_timed.c - heater guard that decides staleness by TIME on a chosen clock, not by counting polls.
  * Every 5 ms (explicit pulse priority 58) it reads the beat; when the beat changes it notes the time on GUARD_CLOCK;
  * when that time is STALE_MS or more in the past it switches the heater off (once) and fires the ChaosLab probe.
  *   clock-step target: planted bug -DGUARD_CLOCK=CLOCK_REALTIME (a wall-clock step back hides the stale feeder),
