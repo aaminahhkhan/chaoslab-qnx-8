@@ -5,7 +5,7 @@ set -e
 eval "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../host/guest_config.py" --shell)" || exit 3
 source ~/qnx800/qnxsdp-env.sh > /dev/null
 V="$CHAOSLAB_QCC_VARIANT"   # from targets/guest.toml (arch); run 'qcc -V' to list variants if this fails
-FLAGS="-Wall -Wextra -O2 -Itarget"
+FLAGS="-Wall -Wextra -Werror -O2 -Itarget"
 out="build/$CHAOSLAB_GUEST_ARCH"
 mkdir -p "$out"
 qcc $V $FLAGS -DSTALE_TIMEOUT_MS=100 -o "$out"/motor_buggy target/motor.c

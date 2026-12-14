@@ -20,6 +20,7 @@ c_audit_analysers_first_run.txt
 c_audit_compare_red.txt
 c_audit_red.txt
 c_fuzz_mutant_red.txt
+c_hygiene_red.txt
 c_mutation_check_red.txt
 ci_matplotlib_red.txt
 ci_no_sdk_red.txt

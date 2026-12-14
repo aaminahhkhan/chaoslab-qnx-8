@@ -1,6 +1,6 @@
 # ChaosLab
 
-ChaosLab tests whether a QNX 8.0 program reaches its safe state within a declared deadline when something goes wrong. It crashes or freezes your program on a real QNX target, under CPU load, and measures the time to the safe state with two independent clocks. It then gives a verdict (PASS, FAIL or INCONCLUSIVE) that anyone can re-derive from the saved raw logs. You describe your program in a rules file; you do not change ChaosLab.
+ChaosLab tests whether a QNX 8.0 program reaches its safe state within a declared deadline when something goes wrong. It crashes or freezes your program on a real QNX target, under CPU load, and measures the time to the safe state with two clocks (`CLOCK_MONOTONIC` and `ClockCycles()`; they share a timebase, so they catch arithmetic and rate errors, not oscillator or virtual-machine stalls). It then gives a verdict (PASS, FAIL or INCONCLUSIVE) that anyone can re-derive from the saved raw logs. You describe your program in a rules file; you do not change ChaosLab.
 
 ![ChaosLab evidence view of a saved run: planted bug FAIL 30 of 30, fixed build PASS 30 of 30](evidence/bundle/h1_view.svg)
 
@@ -25,8 +25,10 @@ python3 -m unittest discover -s host/tests
 
 **Honest limits.**
 
-- The plants are simulated.
-- Most measurements come from a QNX 8.0 guest in QEMU/KVM; a smaller set comes from one real HP desktop PC booted from USB (below).
+- The plants are simulated. The "safe state" is a software decision (a flag in shared memory, or a file for the heater), so the measured time ends at that decision, not at a real output pin or actuator.
+- The supervisor that watches the program runs on the same kernel, CPUs and clock as the program. It is a separate process, but it is not an independent safety monitor and no freedom-from-interference claim is made.
+- The only fault type built is a signal (SIGKILL or SIGSTOP). Hung message sends, held locks, stuck resource managers, memory exhaustion, runaway tasks at or above the safety priority and priority inversion are not generated. The CPU load runs below the priority of the code under test, so it shows kernel, I/O and virtual-machine effects, not priority preemption. See `docs/known_gaps.md`.
+- Most measurements come from a QNX 8.0 guest in QEMU/KVM running inside WSL2 on a Windows laptop (nested virtualization, two vCPUs not pinned to host cores); the guest and the PC both have a 1 ms clock period, so small times are quantised; a smaller set comes from one real HP desktop PC booted from USB (below).
 - Virtual-machine timing is not hardware timing: on this setup the watchdog's R2 rule (a tick later than 5 ms) fails about 2 in 100 scored fixed-build trials.
 - A controlled test showed that a busy host alone produces such late ticks while an idle host produced none in 36,300 ticks (`evidence/r2_investigation/README.txt`).
 - A PASS means no violation was seen in the trials run, not proof.
@@ -47,7 +49,7 @@ python3 -m unittest discover -s host/tests
 | VM soak, heater | detected 400 of 400 | false-tripped once in 400; repeat 5 failing in 400; second repeat has no verdict |
 | Blind target | failed 27 of 60 | passed 60 of 60 |
 
-**Where to look.** The idea and a worked use case: [docs/use_case_actuator.md](docs/use_case_actuator.md) and [docs/impact-case.md](docs/impact-case.md). Why a verdict can be trusted, and what it does not mean: [docs/why-trust-these-results.md](docs/why-trust-these-results.md). One-page summary with a table that ties each number to its file: [docs/summary.md](docs/summary.md). The limits and an attack on the project's own claims: `evidence/redteam_review.md`. Index of the evidence folders: [evidence/README.md](evidence/README.md).
+**Where to look.** What is not built, and known weaknesses in the C code: [docs/known_gaps.md](docs/known_gaps.md). The idea and a worked use case: [docs/use_case_actuator.md](docs/use_case_actuator.md) and [docs/impact-case.md](docs/impact-case.md). Why a verdict can be trusted, and what it does not mean: [docs/why-trust-these-results.md](docs/why-trust-these-results.md). One-page summary with a table that ties each number to its file: [docs/summary.md](docs/summary.md). The limits and an attack on the project's own claims: `evidence/redteam_review.md`. Index of the evidence folders: [evidence/README.md](evidence/README.md).
 
 ## What was measured
 

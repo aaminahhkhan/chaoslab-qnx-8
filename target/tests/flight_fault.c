@@ -7,14 +7,17 @@
 #include <sys/mman.h>
 #include <unistd.h>
 #include "supervision.h"
+#include "strict_parse.h"
 
 int main(int argc, char **argv)
 {
     if (argc != 4)
         return 2;
     const int fd = shm_open(argv[1], O_RDONLY, 0);
-    const pid_t robot = (pid_t)atoi(argv[2]);
-    const unsigned settle_s = (unsigned)atoi(argv[3]);
+    unsigned robot_id = 0, settle_s = 0;
+    if (strict_parse_u32(argv[2], &robot_id) != 0 || strict_parse_u32(argv[3], &settle_s) != 0)
+        return 2;
+    const pid_t robot = (pid_t)robot_id;
     if (fd == -1 || robot < 2)
         return 2;
     const simulated_actuator_t *act = mmap(NULL, sizeof *act, PROT_READ, MAP_SHARED, fd, 0);

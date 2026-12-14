@@ -208,13 +208,20 @@ int main(int argc, char **argv)
     if (snprintf(ring_name, sizeof ring_name, "%s-fr", argv[1]) >= (int)sizeof ring_name)
         return 1;
     const int ring_fd = shm_open(ring_name, O_CREAT | O_EXCL | O_RDWR, 0644);
-    if (ring_fd == -1 || ftruncate(ring_fd, (off_t)fr_ring_bytes(FR_CAPACITY)) == -1) {
+    if (ring_fd == -1) {
+        shm_unlink(argv[1]);
+        return 1;
+    }
+    if (ftruncate(ring_fd, (off_t)fr_ring_bytes(FR_CAPACITY)) == -1) {
+        close(ring_fd);
+        shm_unlink(ring_name);
         shm_unlink(argv[1]);
         return 1;
     }
     state.ring = mmap(NULL, fr_ring_bytes(FR_CAPACITY), PROT_READ | PROT_WRITE, MAP_SHARED, ring_fd, 0);
     close(ring_fd);
     if (state.ring == MAP_FAILED) {
+        shm_unlink(ring_name);
         shm_unlink(argv[1]);
         return 1;
     }

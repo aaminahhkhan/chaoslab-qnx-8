@@ -247,8 +247,9 @@ static int run_spike(const chaos_cmd_t *cmd)
     snprintf(seconds, sizeof seconds, "%d", HOG_SECONDS);
     char *const argv[] = { (char *)config.hog_path, priority, seconds, NULL };
     for (int i = 0; i < cmd->count; ++i) {
-        if (posix_spawn(&hogs[hog_count], config.hog_path, NULL, NULL, argv, environ) != 0)
-            return errno ? errno : EAGAIN;
+        const int spawn_rc = posix_spawn(&hogs[hog_count], config.hog_path, NULL, NULL, argv, environ);
+        if (spawn_rc != 0)
+            return spawn_rc;    /* posix_spawn returns the error number; errno is not set reliably */
         ++hog_count;
     }
     return 0;
@@ -296,12 +297,16 @@ static void *executor(void *unused)
     return NULL;
 }
 
-static const void *map_shared(const char *name, size_t minimum, int writable)
+static const void *map_shared(const char *name, size_t minimum)
 {
-    const int fd = shm_open(name, writable ? O_RDWR : O_RDONLY, 0);
-    struct stat info;
-    if (fd == -1 || fstat(fd, &info) == -1 || (size_t)info.st_size < minimum)
+    const int fd = shm_open(name, O_RDONLY, 0);
+    if (fd == -1)
         return NULL;
+    struct stat info;
+    if (fstat(fd, &info) == -1 || (size_t)info.st_size < minimum) {
+        close(fd);
+        return NULL;
+    }
     void *mapped = mmap(NULL, (size_t)info.st_size, PROT_READ, MAP_SHARED, fd, 0);
     close(fd);
     return mapped == MAP_FAILED ? NULL : mapped;
@@ -350,8 +355,8 @@ int main(int argc, char **argv)
     }
     if (configure_fifo("chaoslab_rm", RM_PRIORITY) != 0)
         return 1;
-    actuator = map_shared(config.actuator_name, sizeof *actuator, 0);
-    ring = map_shared(config.ring_name, sizeof(fr_ring_t), 0);
+    actuator = map_shared(config.actuator_name, sizeof *actuator);
+    ring = map_shared(config.ring_name, sizeof(fr_ring_t));
     if (!actuator || actuator->abi != ACTUATOR_ABI || !ring || ring->magic != FR_MAGIC ||
         ring->capacity == 0 || ring->capacity > (1u << 20))
         return 1;
@@ -362,10 +367,11 @@ int main(int argc, char **argv)
     pthread_attr_t attr;
     struct sched_param param = { .sched_priority = RM_PRIORITY };
     pthread_t thread;
-    pthread_attr_init(&attr);
-    pthread_attr_setinheritsched(&attr, PTHREAD_EXPLICIT_SCHED);
-    pthread_attr_setschedpolicy(&attr, SCHED_FIFO);
-    pthread_attr_setschedparam(&attr, &param);
+    if (pthread_attr_init(&attr) != 0 ||
+        pthread_attr_setinheritsched(&attr, PTHREAD_EXPLICIT_SCHED) != 0 ||
+        pthread_attr_setschedpolicy(&attr, SCHED_FIFO) != 0 ||
+        pthread_attr_setschedparam(&attr, &param) != 0)
+        return 1;
     if (pthread_create(&thread, &attr, executor, NULL) != 0)
         return 1;
 

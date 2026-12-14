@@ -2,6 +2,8 @@
 
 ## The problem
 
+**Read first:** ChaosLab is not a qualified or certified tool and makes no certification, tool-qualification, worst-case-time or safety-integrity claim. It produces repeatable timing evidence for a test setup; whether that evidence satisfies an ISO 26262 or IEC 61508 argument is for the assessor to decide.
+
 Software that drives a motor, a brake or a heater must reach a safe state within a declared time after something goes wrong: the command source crashes, freezes or is starved of CPU. Safety arguments in the style of ISO 26262 (road vehicles) and IEC 61508 (industrial systems) ask for timing evidence of this kind: a stated fault reaction time or fault-tolerant time interval, shown to be met when faults are injected under realistic load, by tests that can be repeated and re-checked by someone else. Teams usually build this evidence by hand for each project. ChaosLab makes the check a tool: you write a rules file for your own QNX program, and it injects the faults, measures the time to the safe state on the target, and saves everything needed to re-derive the verdict.
 
 Users this fits: automotive actuator and brake controllers, industrial drives and safety controllers, and medical devices with alarm or shut-off paths. Each has a process that must act within a stated time when another process fails.
@@ -13,7 +15,7 @@ Users this fits: automotive actuator and brake controllers, industrial drives an
 | A declared interval, fixed before the test | Limits frozen with a SHA-256 hash; any new limit is declared in a rules file | `spec/limits.toml`, `targets/actuator_usecase.toml` |
 | Faults injected under load | Crash (SIGKILL) and freeze (SIGSTOP) of the command source, with CPU hogs at declared priorities | `docs/use_case_actuator.md` |
 | Measurement not trusted on one clock | Dual timestamps (`ClockCycles()` and the monotonic clock) at fault onset and at every stop | `target/dual_clock.h` |
-| An independent observer of the safe state | A separate supervisor at the highest priority owns the simulated actuator and latches the stop | `target/safety_supervisor.c` |
+| A separate observer of the safe state | A separate supervisor process at the highest priority owns the simulated actuator and latches the stop; it shares the kernel, CPUs and clock with the program, so it is not independent in the safety-standard sense | `target/safety_supervisor.c` |
 | Repeatable scenarios | A seed fixes the scenario list; two runs with one seed gave the same scenario list and verdicts | `evidence/determinism/README.txt` |
 | A concrete failing case and a re-run of it | Counterexample, replay count and timeline | `chaoslab counterexample`, `chaoslab replay`, `chaoslab timeline` |
 | Evidence a reviewer can re-check | Raw logs per trial, a ledger re-derived from them, and a bundle anyone can open with no QNX | `evidence/bundle/h1_bundle.tar`, `docs/why-trust-these-results.md` |
@@ -21,7 +23,7 @@ Users this fits: automotive actuator and brake controllers, industrial drives an
 
 ## Why QNX 8.0
 
-The measurements rely on properties of the target OS, not on the tool alone. Fixed-priority scheduling (SCHED_FIFO) with declared priorities lets the supervisor, injector, controller and logger be placed in a stated order (60, 45, 25, 10), so that load below a tier cannot delay it. Pulse timers and message passing give the command path a bounded, observable structure. `ClockCycles()` gives a second, high-resolution clock next to the monotonic clock. Separate processes with separate address spaces let the observer of the safe state be independent of the program under test. A resource manager, `/dev/chaoslab`, exposes status and the recorder to tools without linking them into the program (`target/chaoslab_rm.c`).
+The measurements rely on properties of the target OS, not on the tool alone. Fixed-priority scheduling (SCHED_FIFO) with declared priorities lets the supervisor, injector, controller and logger be placed in a stated order (60, 45, 25, 10 in the nav/motor reference; the generic injector runs at 55, the heater guard at 58 and its feeder at 52). Load placed below a tier cannot preempt that tier, so the load tests show kernel, I/O and virtual-machine effects, not the effect of a runaway task at or above the safety priority, which is not generated. Pulse timers and message passing give the command path a bounded, observable structure. `ClockCycles()` gives a second, high-resolution clock next to the monotonic clock. Separate processes with separate address spaces keep the observer of the safe state apart from the program under test (same kernel, same clock). A resource manager, `/dev/chaoslab`, exposes status and the recorder to tools without linking them into the program (`target/chaoslab_rm.c`).
 
 ## What was measured
 

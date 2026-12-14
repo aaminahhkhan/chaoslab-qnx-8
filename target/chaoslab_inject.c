@@ -10,6 +10,7 @@
 #include <signal.h>
 #include <unistd.h>
 #include "realtime.h"
+#include "strict_parse.h"
 #include "trial_deadline.h"
 #include "dual_clock.h"
 
@@ -34,7 +35,11 @@ int main(int argc, char **argv)
     char *end = NULL;
     long pid = strtol(argv[2], &end, 10);
     if (!sig || *end || pid <= 1) { fprintf(stderr, "chaoslab_inject: bad signal or pid\n"); return 2; }
-    unsigned jitter_us = (argc > 3) ? (unsigned)atoi(argv[3]) : 0;
+    unsigned jitter_us = 0;
+    if (argc > 3 && strict_parse_u32(argv[3], &jitter_us) != 0) {
+        fprintf(stderr, "chaoslab_inject: bad jitter_us (plain non-negative number required)\n");
+        return 2;
+    }
     if (configure_fifo("chaoslab_inject", 55) != 0)
         return 1;
     int wait_rc = 0;
