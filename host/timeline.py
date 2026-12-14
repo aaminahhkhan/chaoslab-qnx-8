@@ -98,7 +98,7 @@ def select_counterexample(run):
             return {"run": str(Path(run).resolve()), "scenario_id": r["scenario_id"], "seed": seed,
                     "scenario": {"fault": r["fault"], "load": r["load"], "jitter_us": r["jitter_us"]},
                     "planted_build": planted, "candidate_build": candidates, "rule": rule,
-                    "limit_ms": float(target.rule(rule)["limit_ms"]), "adapter_format": target.adapter["format"],
+                    "limit_ms": float(target.rule(rule)["limit_ms"]), "rule_kind": target.rule(rule)["kind"], "adapter_format": target.adapter["format"],
                     "adapter_file": target.adapter["file"], "rules_sha256": r.get("rules_sha256"),
                     "rules_file": _declared(run, "rules_file"), "adapter_level": target.adapter_level,
                     "buggy_trial": str(Path(run).resolve() / "trials" / planted / i),
@@ -145,6 +145,7 @@ def build_timeline(counterexample, replay):
     return {"counterexample": counterexample, "buggy": load_trial(counterexample["buggy_trial"], fmt, name),
             "fixed": load_trial(counterexample["fixed_trial"], fmt, name), "replay": replay,
             "limit_ms": float(counterexample["limit_ms"]), "rule": counterexample["rule"],
+            "rule_kind": counterexample.get("rule_kind", "stop_within"),
             "limits_sha256": counterexample["limits_sha256"], "rules_sha256": counterexample["rules_sha256"],
             "adapter_level": counterexample["adapter_level"]}
 
@@ -155,7 +156,8 @@ def caption(data):
     return "\n".join([
         f"Scenario: fault {s['fault']}, load {s['load']}, jitter {s['jitter_us']} us (seed {data['counterexample'].get('seed')}).",
         f"Planted-bug build {data['counterexample']['planted_build']}: safe state observed {b['stop_ms']:.2f} ms after fault onset; "
-        f"the {data['rule']} limit is {data['limit_ms']:g} ms.",
+        f"the {data['rule']} limit is {data['limit_ms']:g} ms"
+        + (" (the earliest allowed time)." if data.get("rule_kind") == "stop_not_before" else "."),
         f"Candidate build {data['counterexample']['candidate_build']}: safe state observed {f['stop_ms']:.2f} ms after fault onset.",
         f"Replay: {r['buggy_fail']} of {r['buggy_total']} planted-bug replays failed {data['rule']}; "
         f"{r['fixed_pass']} of {r['fixed_total']} candidate replays passed {data['rule']}. "

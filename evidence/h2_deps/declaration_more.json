@@ -1,0 +1,19 @@
+{
+  "declared_before_the_runs": true,
+  "declared_at_utc": "2026-12-14T09:27:33Z",
+  "commit_of_the_code": "the commit that adds this file",
+  "question": "Three more faults: (1) the memory leak with the feeder holding all but 2 MB of its cap from the start, so the fault's own duration is out of the measured time; (2) the wall clock stepped back 10 s at the moment the feeder dies; (3) an 18 ms heartbeat gap that a correct guard must ride out, followed 300 ms after the fault by a real kill.",
+  "runs": [
+    {"name": "mem_preleak", "command": "./chaoslab run --suite safety --target targets/h2_deps/h2_mem_preleak.toml --seed 46 --cases 30 --out results/runs/h2_mem_preleak"},
+    {"name": "clockstep",   "command": "./chaoslab run --suite safety --target targets/h2_deps/h2_clockstep.toml --seed 47 --cases 30 --out results/runs/h2_clockstep"},
+    {"name": "lostbeat",    "command": "./chaoslab run --suite safety --target targets/h2_deps/h2_lostbeat.toml --seed 48 --cases 30 --out results/runs/h2_lostbeat"}
+  ],
+  "new_rule_kind": "stop_not_before (host/probe.py): the first safe-state record after the fault must come no earlier than limit_ms; a missing record is verdict_on_missing, never PASS; bounds straddling the limit are INCONCLUSIVE. Used only by h2_lostbeat.toml.",
+  "expected_before_the_runs": {
+    "mem_preleak": "Lying feeder FAIL (no stop). Honest feeder PASS unless the start-up false trip seen once in h2_mem recurs; a recurrence is counted as it is.",
+    "clockstep": "Wall-clock guard FAIL: stop near 200 ms (when the clock is put back), limit 50 ms. Monotonic guard PASS (about 25 ms in the smoke check).",
+    "lostbeat": "Jumpy guard (12 ms) FAIL not_early in every trial or nearly every trial: the pause stretches each beat gap to 18 to 28 ms. Patient guard (40 ms) PASS not_early and stop (about 345 ms in the smoke check, limit 400 ms)."
+  },
+  "reading": "Each run's own verdict and counts, as recorded; no trial dropped or retried. If the guest panics, that run is reported as incomplete with no verdict and not retried; the guest is reset once through QMP system_reset and the next declared run starts.",
+  "limits": "Virtual-machine timing (QEMU/KVM inside WSL2, two unpinned vCPUs). Loads are one copy at 10 or 49, which leaves a vCPU free. The safe state is a file write. spec/limits.toml is not used or changed. The h2_mem run's FAIL is not changed by the mem_preleak run."
+}

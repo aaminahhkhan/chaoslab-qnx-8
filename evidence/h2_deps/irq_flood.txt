@@ -1,0 +1,12 @@
+Interrupt load on the guest (2026-12-14, diagnostic only, no verdict). Program: diag_irq_flood.c, 2000 pulses of a 5 ms
+timer (CLOCK_MONOTONIC, explicit pulse priority 58, thread at 58).
+
+quiet guest:                          pulses=2000 worst_gap_ms=5.40 gaps_over_7ms=0
+host streaming data into the guest:   pulses=2000 worst_gap_ms=6.70 gaps_over_7ms=0
+flood rate, measured separately: 620 MB in 10.0 s over the forwarded ssh port, 496 Mbit/s, about 42,800 full-size TCP
+segments per second.
+
+What this does and does not show: the guest's network path (QEMU user-mode networking, port forward) is the only
+interrupt source the host can drive from outside. The guest's interrupt count was not measured (QEMU and the guest
+driver can merge many packets into one interrupt), so this is a busy network, not a measured interrupt storm. A real
+storm (a stuck or chattering device line) cannot be produced on this VM; it needs hardware. No fault type for it exists.

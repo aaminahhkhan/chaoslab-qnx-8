@@ -14,7 +14,7 @@ FAULT_TYPES = ("signal",)  # cpu_hog, delay and mem_pressure are named in the pl
 SIGNALS = {"SIGKILL", "SIGSTOP", "SIGTERM", "SIGINT", "SIGHUP", "SIGUSR1", "SIGUSR2"}
 ADAPTER_KINDS = ("probe", "blackbox")
 FORMATS = ("recorder_csv", "line")
-RULE_KINDS = {"stop_within": ("recorder_csv", "line"), "no_false_stop": ("line",),
+RULE_KINDS = {"stop_within": ("recorder_csv", "line"), "no_false_stop": ("line",), "stop_not_before": ("line",),
               "late_tick_within": ("recorder_csv",), "latch_stop_within": ("recorder_csv",)}
 OPS = ("start", "run", "check_pid_file", "fault", "wait", "sleep")
 ROLES = ("planted_bug", "candidate")

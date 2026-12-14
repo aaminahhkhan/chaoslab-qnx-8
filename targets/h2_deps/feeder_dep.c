@@ -23,6 +23,27 @@
 static volatile sig_atomic_t leak_now;
 static int leaked;
 static void on_usr1(int sig) { (void)sig; leak_now = 1; }
+/* MEM_PRELEAK: take all but PRELEAK_HEADROOM_MB of the cap at start, so the fault only has to take the last pieces and
+ * its own duration hardly adds to the measured time (without it a slow leak counted inside the stop time). */
+#define PRELEAK_HEADROOM_MB 2u
+#endif
+
+#if defined(DEP_MEM) && defined(MEM_PRELEAK)
+/* Called after every thread and timer exists and before the first beat (so before FEEDER_READY). */
+static int mem_preleak(void)
+{
+    void *last[PRELEAK_HEADROOM_MB] = { 0 };
+    unsigned taken = 0;
+    for (;;) {
+        void *p = mmap(NULL, 1u << 20, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON | MAP_LAZY, -1, 0);
+        if (p == MAP_FAILED) break;
+        last[taken++ % PRELEAK_HEADROOM_MB] = p;
+    }
+    if (taken < PRELEAK_HEADROOM_MB) return -1;
+    for (unsigned i = 0; i < PRELEAK_HEADROOM_MB; ++i)
+        if (munmap(last[i], 1u << 20) == -1) return -1;
+    return 0;
+}
 #endif
 
 #if defined(DEP_IPC) + defined(DEP_RM) + defined(DEP_LOCK) + defined(DEP_MEM) + defined(DEP_NONE) != 1
@@ -139,6 +160,9 @@ int main(void)
     if (pthread_attr_init(&a) != 0 || pthread_attr_setinheritsched(&a, PTHREAD_EXPLICIT_SCHED) != 0 ||
         pthread_attr_setschedpolicy(&a, SCHED_FIFO) != 0 || pthread_attr_setschedparam(&a, &p) != 0 ||
         pthread_create(&t, &a, worker, NULL) != 0) { fprintf(stderr, "feeder: worker thread failed\n"); return 1; }
+#endif
+#if defined(DEP_MEM) && defined(MEM_PRELEAK)
+    if (mem_preleak() != 0 || dep_call() != 0) { fprintf(stderr, "feeder: pre-leak failed\n"); return 1; }
 #endif
     struct _pulse pulse;
     for (;;) {

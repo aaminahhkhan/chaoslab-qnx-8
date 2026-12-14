@@ -1,0 +1,118 @@
+# Clock-step fault: the wall clock (CLOCK_REALTIME) is stepped back 10 s at the moment the feeder is killed, and put
+# back 200 ms later. A guard that times staleness on the wall clock is fooled; one on CLOCK_MONOTONIC is not.
+schema = 1
+
+[target]
+name = "h2_clockstep"
+planner = "clockstep"
+tier_profile = "guard 58, clockstep 57, feeder 52"
+frozen_limits = false
+stale_files = ["/dev/shmem/h2_beat", "/dev/shmem/h2_safe"]
+collect = []
+report_logs = ["feeder.log", "guard.log", "clockstep.log", "fault.log"]
+
+[adapter]
+kind = "probe"
+format = "line"
+file = "guard.log"
+
+[[artifact]]
+id = "feeder"
+source = "feeder_dep.c"
+flags = ["-DDEP_NONE", "-DH2_SHMEM_FILES"]
+
+[[artifact]]
+id = "clockstep"
+source = "clockstep.c"
+
+[[build]]
+name = "guard_wallclock"
+source = "guard_timed.c"
+flags = ["-DGUARD_CLOCK=CLOCK_REALTIME", "-DSTALE_MS=25", "-DH2_SHMEM_FILES"]
+role = "planted_bug"
+detected_by = "stop"
+
+[[build]]
+name = "guard_monotonic"
+source = "guard_timed.c"
+flags = ["-DGUARD_CLOCK=CLOCK_MONOTONIC", "-DSTALE_MS=25", "-DH2_SHMEM_FILES"]
+role = "candidate"
+
+[[step]]
+op = "start"
+id = "feeder"
+exec = "feeder"
+args = []
+log = "feeder.log"
+ready = "^FEEDER_READY$"
+
+[[step]]
+op = "start"
+id = "guard"
+exec = "${build}"
+args = []
+log = "guard.log"
+ready = "^GUARD_READY$"
+
+[[step]]
+op = "start"
+id = "clockstep"
+exec = "clockstep"
+args = ["${pid.feeder}"]
+log = "clockstep.log"
+ready = "^CLOCKSTEP_READY$"
+
+[[step]]
+op = "sleep"
+seconds = 0.3
+
+[[step]]
+op = "fault"
+
+[[step]]
+op = "sleep"
+seconds = 0.5
+
+[injector]
+exec = "chaoslab_inject"
+args = ["${signal}", "${planner_pid}", "${jitter_us}"]
+args_loaded = ["${signal}", "${planner_pid}", "${jitter_us}", "${deadline_ns}"]
+
+[[fault]]
+id = "step_and_kill"
+type = "signal"
+signal = "SIGUSR1"
+
+[[load]]
+id = "none"
+priority = 0
+copies = 0
+
+[[load]]
+id = "p10"
+priority = 10
+copies = 1
+
+[[load]]
+id = "p49"
+priority = 49
+copies = 1
+
+[[rules]]
+id = "stop"                      # the heater is switched off within 50 ms of the feeder's death, wall-clock step or not
+kind = "stop_within"
+limit_ms = 50
+headline = true
+verdict_on_missing = "FAIL"
+
+[[rules]]
+id = "no_false_trip"
+kind = "no_false_stop"
+verdict_on_missing = "INCONCLUSIVE"
+
+[campaign]
+min_trials = 30
+seed = 5
+jitter_grid_us = [1000, 4000, 8000]
+jitter_max_us = 9900
+trial_timeout_s = 22

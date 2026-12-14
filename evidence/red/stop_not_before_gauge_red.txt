@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_gauge_for_an_earliest_time_rule_flags_early_not_late (tests.test_stop_not_before.LiveGauge.test_gauge_for_an_earliest_time_rule_flags_early_not_late)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_stop_not_before.py", line 66, in test_gauge_for_an_earliest_time_rule_flags_early_not_late
+    self.assertIn("TOO EARLY", early)
+AssertionError: 'TOO EARLY' not found in '0 [-#------------------------|-------------] 300 ms\n    last 14.00 ms, limit 200 ms, margin +186.00 ms'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

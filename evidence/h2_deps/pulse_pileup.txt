@@ -1,0 +1,11 @@
+Do periodic timer pulses pile up or merge while the receiver is busy? (2026-12-14, diagnostic only, no verdict)
+Program: diag_pulse_pileup.c, 5 ms timer, receiver away for 50 ms, five rounds:
+round=0 busy_ms=50 pulses_expected=10 pulses_waiting=10 timer_overruns=0
+round=1 busy_ms=50 pulses_expected=10 pulses_waiting=10 timer_overruns=0
+round=2 busy_ms=50 pulses_expected=10 pulses_waiting=10 timer_overruns=0
+round=3 busy_ms=50 pulses_expected=10 pulses_waiting=10 timer_overruns=0
+round=4 busy_ms=50 pulses_expected=10 pulses_waiting=10 timer_overruns=0
+
+On this guest the pulses queued; none merged or were lost. Consequence for a guard that counts polls instead of reading
+a clock (targets/h1_heater/heater_guard.c counts 5 polls): after it is held off, it gets the queued pulses back to back,
+so the polls it counts were not spaced 5 ms apart. guard_timed.c reads the clock instead. No campaign tests this yet.

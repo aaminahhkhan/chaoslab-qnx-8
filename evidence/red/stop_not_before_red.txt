@@ -1,0 +1,67 @@
+EFEEEEE
+======================================================================
+ERROR: test_line_adapter_dispatches_the_rule (tests.test_stop_not_before.LoaderAndAdapter.test_line_adapter_dispatches_the_rule)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_stop_not_before.py", line 51, in test_line_adapter_dispatches_the_rule
+    self.assertEqual(verdicts["not_early"], "FAIL")
+                     ~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'not_early'
+
+======================================================================
+ERROR: test_bad_records_are_inconclusive (tests.test_stop_not_before.StopNotBefore.test_bad_records_are_inconclusive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_stop_not_before.py", line 33, in test_bad_records_are_inconclusive
+    self.assertEqual(probe.stop_not_before("", stop_after_ms(300), 200, "FAIL")["verdict"], "INCONCLUSIVE")
+                     ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'probe' has no attribute 'stop_not_before'
+
+======================================================================
+ERROR: test_bounds_straddling_the_limit_are_inconclusive (tests.test_stop_not_before.StopNotBefore.test_bounds_straddling_the_limit_are_inconclusive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_stop_not_before.py", line 30, in test_bounds_straddling_the_limit_are_inconclusive
+    self.assertEqual(probe.stop_not_before(FAULT, stop_after_ms(200), 200, "FAIL")["verdict"], "INCONCLUSIVE")
+                     ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'probe' has no attribute 'stop_not_before'
+
+======================================================================
+ERROR: test_early_stop_fails_and_late_stop_passes (tests.test_stop_not_before.StopNotBefore.test_early_stop_fails_and_late_stop_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_stop_not_before.py", line 20, in test_early_stop_fails_and_late_stop_passes
+    self.assertEqual(probe.stop_not_before(FAULT, stop_after_ms(10), 200, "FAIL")["verdict"], "FAIL")
+                     ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'probe' has no attribute 'stop_not_before'
+
+======================================================================
+ERROR: test_latency_is_reported (tests.test_stop_not_before.StopNotBefore.test_latency_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_stop_not_before.py", line 38, in test_latency_is_reported
+    out = probe.stop_not_before(FAULT, stop_after_ms(320), 200, "FAIL")
+          ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'probe' has no attribute 'stop_not_before'
+
+======================================================================
+ERROR: test_missing_record_is_never_a_pass (tests.test_stop_not_before.StopNotBefore.test_missing_record_is_never_a_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_stop_not_before.py", line 24, in test_missing_record_is_never_a_pass
+    self.assertEqual(probe.stop_not_before(FAULT, "", 200, "INCONCLUSIVE")["verdict"], "INCONCLUSIVE")
+                     ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'probe' has no attribute 'stop_not_before'
+
+======================================================================
+FAIL: test_rules_loader_accepts_the_kind_with_a_limit (tests.test_stop_not_before.LoaderAndAdapter.test_rules_loader_accepts_the_kind_with_a_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_stop_not_before.py", line 44, in test_rules_loader_accepts_the_kind_with_a_limit
+    self.assertIn("stop_not_before", rules.RULE_KINDS)
+AssertionError: 'stop_not_before' not found in {'stop_within': ('recorder_csv', 'line'), 'no_false_stop': ('line',), 'late_tick_within': ('recorder_csv',), 'latch_stop_within': ('recorder_csv',)}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+FAILED (failures=1, errors=6)

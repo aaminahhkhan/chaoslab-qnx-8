@@ -40,6 +40,7 @@ h1_lowprio_red.txt
 h1_shm_target_red.txt
 h1_stall_analysis_red.txt
 h2_deps_red.txt
+h2_more_red.txt
 hardware_inherited_socket_red.txt
 hardware_report_line_red.txt
 hardware_target_red.txt
@@ -87,6 +88,8 @@ sigint_outer_red.txt
 sigint_red.txt
 soak_summary_red.txt
 stale_claims_red.txt
+stop_not_before_gauge_red.txt
+stop_not_before_red.txt
 summary_page_red.txt
 supervisor_mutants_red.txt
 test_import_path_red.txt

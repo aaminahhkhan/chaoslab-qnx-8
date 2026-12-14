@@ -75,6 +75,20 @@ def stop_within(fault_text, probe_text, limit_ms, missing, extra_ns=0):
             "stop_latency_ms": (stamp.after - before.before) / 1e6, "t0_ns": before.before, "t_stop_ns": stamp.after}
 
 
+def stop_not_before(fault_text, probe_text, limit_ms, missing):
+    """The first safe-state record after the fault must come no earlier than limit_ms: an over-sensitive guard that trips
+    on a short harmless gap FAILs. A missing record is `missing`, never a PASS, so the channel is proven by the later stop."""
+    out = stop_within(fault_text, probe_text, limit_ms, missing)
+    if "bounds" not in out:
+        return out
+    bounds = out["bounds"]
+    lo = min(bounds["mono_ns"][0], bounds["cycle_ns"][0])
+    hi = max(bounds["mono_ns"][1], bounds["cycle_ns"][1])
+    limit = limit_ms * 1e6
+    verdict = "PASS" if lo >= limit else "FAIL" if hi < limit else "INCONCLUSIVE"
+    return {**out, "verdict": verdict, "reason": "" if verdict != "FAIL" else "safe state came before the declared earliest time"}
+
+
 def no_false_stop(fault_text, probe_text, missing="INCONCLUSIVE"):
     state, failed = _setup(fault_text, probe_text, missing)
     if failed:

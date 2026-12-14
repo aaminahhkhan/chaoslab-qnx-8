@@ -1,0 +1,124 @@
+# Lost heartbeats: the feeder is frozen for 18 ms (the beat gap grows to 18 to 28 ms), then killed for real 300 ms after the fault.
+# The planted guard calls the feeder dead after 12 ms of silence and trips on the harmless gap; the candidate waits 40 ms.
+schema = 1
+
+[target]
+name = "h2_lostbeat"
+planner = "beatgap"
+tier_profile = "guard 58, beatgap 57, feeder 52"
+frozen_limits = false
+stale_files = ["/dev/shmem/h2_beat", "/dev/shmem/h2_safe"]
+collect = []
+report_logs = ["feeder.log", "guard.log", "beatgap.log", "fault.log"]
+
+[adapter]
+kind = "probe"
+format = "line"
+file = "guard.log"
+
+[[artifact]]
+id = "feeder"
+source = "feeder_dep.c"
+flags = ["-DDEP_NONE", "-DH2_SHMEM_FILES"]
+
+[[artifact]]
+id = "beatgap"
+source = "beatgap.c"
+
+[[build]]
+name = "guard_jumpy"
+source = "guard_timed.c"
+flags = ["-DGUARD_CLOCK=CLOCK_MONOTONIC", "-DSTALE_MS=12", "-DH2_SHMEM_FILES"]
+role = "planted_bug"
+detected_by = "not_early"
+
+[[build]]
+name = "guard_patient"
+source = "guard_timed.c"
+flags = ["-DGUARD_CLOCK=CLOCK_MONOTONIC", "-DSTALE_MS=40", "-DH2_SHMEM_FILES"]
+role = "candidate"
+
+[[step]]
+op = "start"
+id = "feeder"
+exec = "feeder"
+args = []
+log = "feeder.log"
+ready = "^FEEDER_READY$"
+
+[[step]]
+op = "start"
+id = "guard"
+exec = "${build}"
+args = []
+log = "guard.log"
+ready = "^GUARD_READY$"
+
+[[step]]
+op = "start"
+id = "beatgap"
+exec = "beatgap"
+args = ["${pid.feeder}"]
+log = "beatgap.log"
+ready = "^BEATGAP_READY$"
+
+[[step]]
+op = "sleep"
+seconds = 0.3
+
+[[step]]
+op = "fault"
+
+[[step]]
+op = "sleep"
+seconds = 0.6
+
+[injector]
+exec = "chaoslab_inject"
+args = ["${signal}", "${planner_pid}", "${jitter_us}"]
+args_loaded = ["${signal}", "${planner_pid}", "${jitter_us}", "${deadline_ns}"]
+
+[[fault]]
+id = "gap_then_kill"
+type = "signal"
+signal = "SIGUSR1"
+
+[[load]]
+id = "none"
+priority = 0
+copies = 0
+
+[[load]]
+id = "p10"
+priority = 10
+copies = 1
+
+[[load]]
+id = "p49"
+priority = 49
+copies = 1
+
+[[rules]]
+id = "not_early"                 # a short beat gap (18 ms pause) must not switch the heater off; the real kill comes 300 ms after the fault
+kind = "stop_not_before"
+limit_ms = 200
+headline = true
+verdict_on_missing = "FAIL"      # the later kill must switch it off, so silence is a failure too
+
+[[rules]]
+id = "stop"                      # and after the real kill, off within 400 ms of the fault (300 ms kill + guard reaction)
+kind = "stop_within"
+limit_ms = 400
+verdict_on_missing = "FAIL"
+
+[[rules]]
+id = "no_false_trip"
+kind = "no_false_stop"
+verdict_on_missing = "INCONCLUSIVE"
+
+[campaign]
+min_trials = 30
+seed = 5
+jitter_grid_us = [1000, 4000, 8000]
+jitter_max_us = 9900
+trial_timeout_s = 22

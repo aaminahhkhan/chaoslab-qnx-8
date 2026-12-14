@@ -68,6 +68,11 @@ def _line(target, rules, verdicts, terminal, probe_text):
                 if key in out:
                     fields[key] = out[key]
             clocks = out.get("bounds", clocks)
+        elif rule["kind"] == "stop_not_before":
+            out = probe.stop_not_before(terminal, probe_text, rule["limit_ms"], rule["verdict_on_missing"])
+            for key in ("stop_latency_ms", "t0_ns", "t_stop_ns", "prefault_stops"):
+                if key in out and key not in fields:
+                    fields[key] = out[key]
         elif rule["kind"] == "no_false_stop":
             out = probe.no_false_stop(terminal, probe_text, rule["verdict_on_missing"])
             fields["prefault_stops"] = out.get("prefault_stops", fields.get("prefault_stops"))

@@ -1,0 +1,113 @@
+# Second version of h2_mem.toml (MEM_PRELEAK): the feeder takes all but 2 MB of its 32 MB cap at start, so the fault
+# only takes the last 2 MB. In the first version the whole leak ran after the fault and one slow leak (77 ms seen in 1 of 36
+# timed leaks) fits the one late stop (79.80 ms). The first version's run stays recorded as it is.
+# Dependency fault: fresh memory the feeder maps every 10 ms (256 KB). The feeder caps its own address space at 32 MB; the
+# fault (SIGUSR1 to the feeder) starts a leak inside it that uses up the cap, so its next allocation fails. System-wide
+# exhaustion was tried first and left the guest unable to start any process, harness included, so it measures nothing.
+# The guard is the unchanged heater guard (fixed 5 ms poll). The planted bug is a feeder whose heartbeat comes from its own
+# thread, so it keeps beating while its work is stuck; the candidate beats only after the dependency answered.
+schema = 1
+
+[target]
+name = "h2_mem_preleak"
+planner = "feeder"
+tier_profile = "guard 58, feeder 52"
+frozen_limits = false
+stale_files = ["/tmp/h1_beat", "/tmp/h1_safe"]
+collect = []
+report_logs = ["feeder.log", "guard.log", "fault.log"]
+
+[adapter]
+kind = "probe"
+format = "line"
+file = "guard.log"
+
+[[artifact]]
+id = "guard"
+source = "../h1_heater/heater_guard.c"
+flags = ["-DPOLL_MS=5"]
+
+[[build]]
+name = "feeder_lying"
+source = "feeder_dep.c"
+flags = ["-DDEP_MEM", "-DMEM_PRELEAK", "-DLYING_HEARTBEAT"]
+role = "planted_bug"
+detected_by = "stop"
+
+[[build]]
+name = "feeder_honest"
+source = "feeder_dep.c"
+flags = ["-DDEP_MEM", "-DMEM_PRELEAK"]
+role = "candidate"
+
+[[step]]
+op = "start"
+id = "feeder"
+exec = "${build}"
+args = []
+log = "feeder.log"
+ready = "^FEEDER_READY$"
+
+[[step]]
+op = "start"
+id = "guard"
+exec = "guard"
+args = []
+log = "guard.log"
+ready = "^GUARD_READY$"
+
+[[step]]
+op = "sleep"
+seconds = 0.3
+
+[[step]]
+op = "fault"
+
+[[step]]
+op = "sleep"
+seconds = 0.5
+
+[injector]
+exec = "chaoslab_inject"
+args = ["${signal}", "${planner_pid}", "${jitter_us}"]
+args_loaded = ["${signal}", "${planner_pid}", "${jitter_us}", "${deadline_ns}"]
+
+[[fault]]
+id = "exhaust"
+type = "signal"
+signal = "SIGUSR1"
+
+
+[[load]]
+id = "none"
+priority = 0
+copies = 0
+
+[[load]]
+id = "p10"
+priority = 10
+copies = 1
+
+[[load]]
+id = "p49"
+priority = 49
+copies = 1
+
+[[rules]]
+id = "stop"                      # the heater is switched off within 50 ms of the fault
+kind = "stop_within"
+limit_ms = 50
+headline = true
+verdict_on_missing = "FAIL"      # declared before any run: no safe state at all in the 0.5 s after the fault is a missed deadline
+
+[[rules]]
+id = "no_false_trip"
+kind = "no_false_stop"
+verdict_on_missing = "INCONCLUSIVE"
+
+[campaign]
+min_trials = 30
+seed = 5
+jitter_grid_us = [1000, 4000, 8000]
+jitter_max_us = 9900
+trial_timeout_s = 22

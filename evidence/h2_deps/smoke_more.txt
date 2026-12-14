@@ -1,0 +1,9 @@
+Smoke check (smoke_more.sh, guest, 2026-12-14, code as committed with declaration_more.json; not a campaign, no verdict):
+g_wall clockstep stop_ms=204.969 / 204.806 / 203.321   (wall-clock guard fooled until the clock is put back at 200 ms)
+g_mono clockstep stop_ms=25.006 / 24.263 / 24.401
+g_jumpy beatgap  stop_ms=14.260 / 13.816 / 14.493      (trips during the 18 ms pause, before the real kill)
+g_patient beatgap stop_ms=348.552 / 344.859 / 345.305  (rides out the pause, stops after the kill at 300 ms)
+m_honest: ready, beat stops after the leak fault (30 -> 30) in 3 of 3
+m_lying:  ready, beat keeps going after the leak fault (62 -> 73) in 3 of 3
+The guest's wall clock read about 9 min 45 s ahead of the host after the smoke; it was not read before, so whether that
+offset is older is not known. The helper steps the clock back 10 s and forward 10 s.

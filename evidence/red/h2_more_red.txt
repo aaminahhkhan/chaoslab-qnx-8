@@ -1,0 +1,135 @@
+EEEEEE
+======================================================================
+ERROR: test_helper_puts_the_clock_back (tests.test_h2_more.ClockStep.test_helper_puts_the_clock_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_more.py", line 46, in test_helper_puts_the_clock_back
+    text = (H2 / "clockstep.c").read_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/clockstep.c'
+
+======================================================================
+ERROR: test_rules (tests.test_h2_more.ClockStep.test_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 166, in load
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_clockstep.toml'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_more.py", line 32, in test_rules
+    t = rules.load(H2 / "h2_clockstep.toml")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 168, in load
+    raise RulesError(f"cannot read rules file: {error}") from error
+rules.RulesError: cannot read rules file: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_clockstep.toml'
+
+======================================================================
+ERROR: test_compile_both_architectures (tests.test_h2_more.Compile.test_compile_both_architectures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 166, in load
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_mem_preleak.toml'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_more.py", line 78, in test_compile_both_architectures
+    t = rules.load(H2 / name)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 168, in load
+    raise RulesError(f"cannot read rules file: {error}") from error
+rules.RulesError: cannot read rules file: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_mem_preleak.toml'
+
+======================================================================
+ERROR: test_gap_is_shorter_than_the_patient_limit_and_the_kill_comes_after_the_rule_limit (tests.test_h2_more.LostBeats.test_gap_is_shorter_than_the_patient_limit_and_the_kill_comes_after_the_rule_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_more.py", line 66, in test_gap_is_shorter_than_the_patient_limit_and_the_kill_comes_after_the_rule_limit
+    text = (H2 / "beatgap.c").read_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/beatgap.c'
+
+======================================================================
+ERROR: test_rules (tests.test_h2_more.LostBeats.test_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 166, in load
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_lostbeat.toml'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_more.py", line 53, in test_rules
+    t = rules.load(H2 / "h2_lostbeat.toml")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 168, in load
+    raise RulesError(f"cannot read rules file: {error}") from error
+rules.RulesError: cannot read rules file: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_lostbeat.toml'
+
+======================================================================
+ERROR: test_rules (tests.test_h2_more.MemPreleak.test_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 166, in load
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_mem_preleak.toml'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_more.py", line 22, in test_rules
+    t = rules.load(H2 / "h2_mem_preleak.toml")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 168, in load
+    raise RulesError(f"cannot read rules file: {error}") from error
+rules.RulesError: cannot read rules file: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_mem_preleak.toml'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+FAILED (errors=6)

@@ -16,7 +16,7 @@ inversion  guard_inherit      candidate     PASS     30/0/0                  16.
 Each run exits with code 1 because a planted bug fails (expected); the candidate's verdict is on its own row.
 
 Not as expected before the runs:
-- mem, feeder_honest FAIL: scenario 24 (leak fault, load p10) stopped at 79.80 ms against the 50 ms limit; scenario 26 (load p49) had no stop after the fault and a false trip before it (no_false_trip FAIL). Cause not established. One untested possibility: the leak is thousands of small mappings, so the honest feeder may need tens of ms before its next allocation fails. Not investigated further; counted as recorded.
+- mem, feeder_honest FAIL: scenario 24 (leak fault, load p10) stopped at 79.80 ms against the 50 ms limit; scenario 26 (load p49) had no stop after the fault and a false trip before it (no_false_trip FAIL). Cause not established. Investigated afterwards: mem_investigation.txt. Not investigated further; counted as recorded.
 
 As expected:
 - inversion: the build without priority inheritance was late in 6 of its 30 trials, all six with two loads at 35 (about 989 to 1003 ms), and on time otherwise; with inheritance, 30 of 30 on time, including under that load.

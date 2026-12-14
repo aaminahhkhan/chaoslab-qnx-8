@@ -1,0 +1,22 @@
+Why did the honest memory build fail 2 of 30 in the h2_mem run? (2026-12-14, after the run; the run's FAIL stands)
+
+Scenario 24 (late stop, 79.80 ms against 50 ms):
+- In that run the whole leak runs after the fault, inside the measured time. Timed on the guest with the same loop
+  (1 MB pieces, then 256 KB, 64 KB, 16 KB, 4 KB, each until a map fails; 42 map calls), leak_time.c:
+  first run of the freshly copied program 77.12 ms; the next 35 runs 7.56 to 12.73 ms.
+- So one slow leak would explain the 79.80 ms. This is consistent, not proven: the trial's own leak time was not logged.
+- The 256 KB map, fill and unmap each tick took at most 1.12 ms over 1500 ticks with no load and 0.54 ms under a
+  priority-49 load (tick_alloc.c), so the tick itself is not it.
+- (summary.txt before this note guessed "thousands of small mappings"; it is 42.)
+
+Scenario 26 (false trip, then no stop after the fault):
+- The guard switched the heater off at 1378.650 s (monotonic), 1.68 s BEFORE the fault (1380.328 s) and before the
+  load started (1380.321 s). The guard trips once, so there was no record after the fault.
+- So this one is not the leak. Something kept the feeder from beating for at least 25 ms right after start-up, and the
+  harness's own next step came about 1.2 s later than usual. Cause not established. These four targets keep their
+  beat and safe files in /tmp, which is on disk (devb-eide).
+- Of all 300 rows in the five dependency runs, this is the only trial with a stop before the fault.
+
+Follow-up run declared in declaration_more.json: the same leak with the feeder taking all but 2 MB of its cap at
+start (MEM_PRELEAK), so the fault adds little to the measured time. It does not change the first run's verdict and
+cannot say anything about the original 79.80 ms.

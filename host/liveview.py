@@ -80,7 +80,7 @@ def snapshot(run_dir, target, cases=None):
         entry["histogram"] = {"counts": counts, "overflow": overflow, "bin_ms": limit * SPAN / BINS}
         last = latencies[-1] if latencies else None
         entry["gauge"] = {"limit_ms": limit, "last_ms": last, "margin_ms": None if last is None else limit - last,
-                          "rule": target.primary_rule}
+                          "rule": target.primary_rule, "kind": primary["kind"]}
         entry["last_scenario"] = ({k: mine[-1].get(k) for k in ("fault", "load", "jitter_us")} if mine else None)
         entry["running"] = None
         if not complete and earlier_done and len(mine) < total and scenarios:
@@ -108,6 +108,9 @@ def _gauge(g, width=40):
     bar = ["-"] * width
     bar[tick] = "|"
     bar[pos] = "#"
+    if g.get("kind") == "stop_not_before":   # an earliest-time rule: below the limit is the violation
+        return (f"0 [{''.join(bar)}] {top:g} ms\n    last {g['last_ms']:.2f} ms, earliest allowed {g['limit_ms']:g} ms"
+                + ("  TOO EARLY" if g["last_ms"] < g["limit_ms"] else ""))
     over = g["margin_ms"] < 0
     return (f"0 [{''.join(bar)}] {top:g} ms\n    last {g['last_ms']:.2f} ms, limit {g['limit_ms']:g} ms, "
             f"margin {g['margin_ms']:+.2f} ms" + ("  OVER LIMIT" if over else ""))
