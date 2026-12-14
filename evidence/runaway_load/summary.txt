@@ -1,0 +1,14 @@
+Runaway-load experiment (declaration.json): INCOMPLETE, NO VERDICT.
+Started 2026-12-14T06:00:40Z. The guest kernel panicked after 104 of 300 rows (same address as the earlier panics, ffff80000006c6fe in nto_process@1134, while a trial's feeder was starting; guest_panic_serial.txt.gz). Exit code 3, infrastructure error. Not retried, as declared.
+The campaign runs the planted-bug build first; all 104 rows written are guard_slow (40 ms poll). The fixed build (guard_fast) never ran, so the declared question about the fixed build is not answered.
+Every written row is counted below; none is dropped. Stop time is from fault onset to the guard's safe-state write (stop_latency_ms in partial_results.jsonl.gz).
+
+load   priority vs guard 30          rows  stop FAIL  stop INCONCLUSIVE  stop time min..max ms
+none   no load                         24         24                  0  200.59..212.51
+p10    1 copy at 10 (below)            20         19                  1  217.20..234.16
+p35    1 copy at 35 (above)            20         20                  0  218.07..231.15
+p35x2  2 copies at 35 (above)          21         21                  0  987.17..1000.65
+p49x2  2 copies at 49 (above)          19         19                  0  988.56..1025.40
+
+Reading (planted-bug build only, counts of the trials run): with no load, the below-guard control or one copy above the guard, the stop came at about 200 to 234 ms. With two copies above the guard (both vCPUs busy), it came at about 987 to 1025 ms, close to the end of the 1000 ms load: the guard could not run until the load ended. One copy above the guard did not delay it, consistent with the guard running on the other vCPU. This shows that ChaosLab's load can now starve the code under test; it says nothing yet about the fixed build.
+Limits: virtual-machine timing (QEMU/KVM inside WSL2, two unpinned vCPUs); the safe state is a file the guard writes; incomplete run.
