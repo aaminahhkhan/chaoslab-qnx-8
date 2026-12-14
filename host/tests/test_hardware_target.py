@@ -1,6 +1,7 @@
 """A target that is real hardware (require_kvm = false) must run without any QEMU control socket: the campaign script must not borrow the VM's socket,
 and the processor count must come from the machine itself, confirmed exactly (a missing or unreadable count is refused, never assumed)."""
 import os
+import tempfile
 from pathlib import Path
 import subprocess
 import sys
@@ -64,6 +65,10 @@ class ScriptTests(unittest.TestCase):
         text = SCRIPT.read_text().replace("exec python3 host/supervised_campaign.py", 'echo "QMP=[${CHAOSLAB_QMP_SOCKET:-}]"; exec true').replace("${BASH_SOURCE[0]}", str(SCRIPT))
         env = {k: v for k, v in os.environ.items() if k not in ("CHAOSLAB_QMP_SOCKET", "QIP", "QPORT")}
         env["CHAOSLAB_GUEST_CONFIG"] = str(config_file)
+        home = Path(tempfile.mkdtemp())                  # the script sources ~/qnx800/qnxsdp-env.sh, which only exists with the SDK installed
+        (home / "qnx800").mkdir()
+        (home / "qnx800" / "qnxsdp-env.sh").write_text("")
+        env["HOME"] = str(home)
         if parent_qmp:                       # the shell a VM run starts from already has the VM's socket exported
             env["CHAOSLAB_QMP_SOCKET"] = parent_qmp
         out = subprocess.run(["bash", "-c", text], cwd=ROOT, env=env, capture_output=True, text=True, timeout=30)

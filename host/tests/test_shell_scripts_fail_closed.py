@@ -42,9 +42,12 @@ class FailClosedTests(unittest.TestCase):
         stub(cls.bin / "scp", "exit 255\n")
         stub(cls.bin / "qcc", 'while [ $# -gt 0 ]; do if [ "$1" = -o ]; then : > "$2"; fi; shift; done\nexit 0\n')
         stub(cls.bin / "sleep", "exit 0\n")
+        cls.home = cls.work / "home"                     # the scripts source ~/qnx800/qnxsdp-env.sh, which only exists on a machine with the SDK
+        (cls.home / "qnx800").mkdir(parents=True)
+        (cls.home / "qnx800" / "qnxsdp-env.sh").write_text("")
 
     def run_script(self, name):
-        env = dict(os.environ, PATH=f"{self.bin}:{os.environ['PATH']}")
+        env = dict(os.environ, PATH=f"{self.bin}:{os.environ['PATH']}", HOME=str(self.home))
         for key in ("CHAOSLAB_QMP_SOCKET",):
             env.pop(key, None)
         self.calls.write_text("")

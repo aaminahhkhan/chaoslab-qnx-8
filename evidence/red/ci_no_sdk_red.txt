@@ -1,0 +1,9 @@
+# Red: the first CI run on a machine with no QNX SDK failed (18 failures): two tests ran scripts that source ~/qnx800/qnxsdp-env.sh, which only exists on the author's machine. Reproduced with HOME pointing at an empty folder (host tests only, no guest):
+FAIL: test_the_hardware_config_drops_a_socket_inherited_from_a_vm_shell (test_hardware_target.ScriptTests.test_the_hardware_config_drops_a_socket_inherited_from
+FAIL: test_the_hardware_config_gets_no_socket (test_hardware_target.ScriptTests.test_the_hardware_config_gets_no_socket)
+FAIL: test_the_vm_config_keeps_the_socket_it_was_given (test_hardware_target.ScriptTests.test_the_vm_config_keeps_the_socket_it_was_given)
+FAIL: test_the_vm_config_still_gets_the_vm_socket (test_hardware_target.ScriptTests.test_the_vm_config_still_gets_the_vm_socket)
+Ran 15 tests in 0.011s
+FAILED (failures=4)
+Ran 1 test in 7.513s
+FAILED (failures=14)

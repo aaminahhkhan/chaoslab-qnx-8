@@ -21,6 +21,7 @@ Files:
   c_audit_red.txt
   c_fuzz_mutant_red.txt
   c_mutation_check_red.txt
+  ci_no_sdk_red.txt
   ci_red.txt
   clock_rate_check_literal_red.txt
   clock_rate_check_red.txt
@@ -46,8 +47,10 @@ Files:
   hp_static_fallback_red.txt
   hp_wrapper_first_try_red.txt
   inject_args_red.txt
+  internal_codes_red.txt
   ledger_hash_required_red.txt
   liveweb_red.txt
+  machine_paths_red.txt
   mutation_copy_red.txt
   overhead_error_detail_red.txt
   overhead_slice_red.txt
@@ -78,12 +81,14 @@ Files:
   sigint_red.txt
   soak_summary_red.txt
   stale_claims_red.txt
+  summary_page_red.txt
   supervisor_mutants_red.txt
   test_import_path_red.txt
   unfinished_campaign_red.txt
   view_exit_code_red.txt
   viewer_red.txt
   withdrawn_clock_claim_red.txt
+  wording_guard_red.txt
 
 Notes on how some red outputs were made:
   - viewer_red.txt, ci_red.txt, readme_first_screen_red.txt, redteam_check_red.txt: the check was run against a
