@@ -135,7 +135,7 @@ class FirstScreenTests(unittest.TestCase):
     def test_legacy_tools_come_after_the_tutorial(self):
         self.assertNotIn("## Run the original crash comparison", README)        # the old phase tools live in their own document
         self.assertLess(README.index("## Test your own process in ten steps"), README.index("docs/legacy_tools.md"))
-        self.assertLess(len(README.splitlines()), 220)
+        self.assertLess(len(README.splitlines()), 250)   # was 220 before the long paragraphs were split into bullets and a results table was added
 
     def test_step_one_does_not_claim_a_fixed_address_requirement(self):
         self.assertNotIn("refuses to start on anything else", README)

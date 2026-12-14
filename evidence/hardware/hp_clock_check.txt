@@ -1,3 +1,5 @@
+SUPERSEDED: the statement below that the PC's clock runs about 5 to 7 percent slow was wrong and is withdrawn. The laptop's own monotonic clock runs about 6 percent fast; the PC agrees with its real-time clock chip to about 0.3 percent. See hp_clock_rtc_check.txt and HP_REAL_HARDWARE.md. This file is kept unedited below as the record of what was first seen.
+
 HP clock check, 2026-12-13T13:35:29Z (diagnostic only, no verdict). Probe: target/tests/clock_compare.c, checker: host/clock_rate_check.py
 Reference = the laptop's CLOCK_MONOTONIC, cross-checked below against Windows' own clock.
 

@@ -11,13 +11,41 @@ ChaosLab tests whether a QNX 8.0 program reaches its safe state within a declare
 python3 -m unittest discover -s host/tests
 ```
 
-The first command checks a SHA-256 manifest of 248 files, re-derives each verdict row from that trial's raw logs, and prints the result above. It exits 0 when the saved evidence verified (the run's own verdict is printed, with its code) and 3 with `INTEGRITY ERROR` if any file was changed. Rows with no raw output to re-derive from, such as the silent kill trials of the blind-target bundle (27 of its 60 rows), are counted and not re-derived. The second command runs the host test suite from the repository root. Then read the ten-step tutorial below.
+- The first command checks a SHA-256 manifest of 248 files, re-derives each verdict row from that trial's raw logs, and prints the result above.
+- It exits 0 when the saved evidence verified (the run's own verdict is printed, with its code) and 3 with `INTEGRITY ERROR` if any file was changed.
+- Rows with no raw output to re-derive from, such as the silent kill trials of the blind-target bundle (27 of its 60 rows), are counted and not re-derived.
+- The second command runs the host test suite from the repository root. Some tests provoke errors on purpose, so lines such as `INFRASTRUCTURE ERROR: ...` in its log are expected; the result is the final `OK`.
+- Then read the ten-step tutorial below.
 
-**Blind target.** A valve controller with a planted defect was tested without its description or source being read first. The defective build failed 27 of 60 trials and the other passed 60 of 60, but the hit counts only because the missing-output rule was set to FAIL after a trial run showed the first setting could not tell silence from a broken test; with the original setting it would have been INCONCLUSIVE, a miss (`evidence/blind/comparison.md`).
+**Blind target.** A valve controller with a planted defect was tested without its description or source being read first.
 
-**Honest limits.** The plants are simulated. Most measurements come from a QNX 8.0 guest in QEMU/KVM; a smaller set comes from one real HP desktop PC booted from USB (below). Virtual-machine timing is not hardware timing: on this setup the watchdog's R2 rule (a tick later than 5 ms) fails about 2 in 100 scored fixed-build trials, and a controlled test showed that a busy host alone produces such late ticks while an idle host produced none in 36,300 ticks (`evidence/r2_investigation/README.txt`). A PASS means no violation was seen in the trials run, not proof. ChaosLab is not a certified tool and makes no certification, tool-qualification or worst-case-time claim.
+- The defective build failed 27 of 60 trials and the other passed 60 of 60.
+- Blind target: the hit counts only because the missing-output rule was set to FAIL after a trial run showed the first setting could not tell silence from a broken test.
+- With the original setting it would have been INCONCLUSIVE, a miss (`evidence/blind/comparison.md`).
 
-Status: results come from a QNX 8.0 guest in QEMU/KVM and from one real HP desktop PC; exact counts are in "What was measured" below. A CI workflow (`.github/workflows/ci.yml`) runs the host suite and the claims check on every push. Its first two runs failed (the test machine had no QNX SDK file and no matplotlib); both were fixed, and the runs since then pass. CI checks the host tests only; no verdict comes from it. The C programs are built for x86_64 and aarch64, but only run on x86_64: no ARM hardware has been available.
+**Honest limits.**
+
+- The plants are simulated.
+- Most measurements come from a QNX 8.0 guest in QEMU/KVM; a smaller set comes from one real HP desktop PC booted from USB (below).
+- Virtual-machine timing is not hardware timing: on this setup the watchdog's R2 rule (a tick later than 5 ms) fails about 2 in 100 scored fixed-build trials.
+- A controlled test showed that a busy host alone produces such late ticks while an idle host produced none in 36,300 ticks (`evidence/r2_investigation/README.txt`).
+- A PASS means no violation was seen in the trials run, not proof.
+- ChaosLab is not a certified tool and makes no certification, tool-qualification or worst-case-time claim.
+
+**Status.**
+
+- Results come from a QNX 8.0 guest in QEMU/KVM and from one real HP desktop PC; exact counts are in "What was measured" below.
+- A CI workflow (`.github/workflows/ci.yml`) runs the host suite and the claims check on every push. Its first two runs failed (the test machine had no QNX SDK file and no matplotlib); both were fixed, and the runs since then pass. CI checks the host tests only; no verdict comes from it.
+- The C programs are built for x86_64 and aarch64, but only run on x86_64: no ARM hardware has been available.
+
+**Results at a glance** (counts of trials run; failures are kept in; details and files in "What was measured" below):
+
+| Run | Planted bug | Fixed build |
+|---|---|---|
+| Real PC, nav/motor | detected 30 of 30 | no violation seen in 30 |
+| Real PC, heater | detected 30 of 30, then 29 of 30 (one missed) | false-tripped 2 of 30, then 3 of 30 |
+| VM soak, heater | detected 400 of 400 | false-tripped once in 400; repeat 5 failing in 400; second repeat has no verdict |
+| Blind target | failed 27 of 60 | passed 60 of 60 |
 
 **Where to look.** The idea and a worked use case: [docs/use_case_actuator.md](docs/use_case_actuator.md) and [docs/impact-case.md](docs/impact-case.md). Why a verdict can be trusted, and what it does not mean: [docs/why-trust-these-results.md](docs/why-trust-these-results.md). One-page summary with a table that ties each number to its file: [docs/summary.md](docs/summary.md). The limits and an attack on the project's own claims: `evidence/redteam_review.md`. Index of the evidence folders: [evidence/README.md](evidence/README.md).
 
