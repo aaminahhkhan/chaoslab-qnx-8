@@ -1,0 +1,268 @@
+{
+ "negative_control_damaged_cycles": {
+  "passed": false,
+  "samples": 40,
+  "worst_abs_error_ns": 30146160.271008037
+ },
+ "negative_control_wrong_cpu": "refused: /tmpe8kxg3tx/swapped.csv: Measured vCPU indices disagree with requested runmasks",
+ "probe_B_by_load_class_fixed_build": {
+  "heater repeat A": {
+   "none": {
+    "errored": 1,
+    "failed": 0,
+    "late": 0,
+    "n": 141,
+    "upper95": 0.021
+   },
+   "p10": {
+    "errored": 1,
+    "failed": 2,
+    "late": 2,
+    "n": 125,
+    "upper95": 0.0495
+   },
+   "p49": {
+    "errored": 1,
+    "failed": 0,
+    "late": 0,
+    "n": 134,
+    "upper95": 0.0221
+   }
+  },
+  "heater soak 1": {
+   "none": {
+    "errored": 1,
+    "failed": 0,
+    "late": 0,
+    "n": 141,
+    "upper95": 0.021
+   },
+   "p10": {
+    "errored": 0,
+    "failed": 0,
+    "late": 0,
+    "n": 125,
+    "upper95": 0.0237
+   },
+   "p49": {
+    "errored": 0,
+    "failed": 0,
+    "late": 0,
+    "n": 134,
+    "upper95": 0.0221
+   }
+  },
+  "nav/motor VM": {
+   "none": {
+    "errored": 0,
+    "failed": 0,
+    "late": 0,
+    "n": 11,
+    "upper95": 0.2384
+   },
+   "p10": {
+    "errored": 0,
+    "failed": 0,
+    "late": 0,
+    "n": 14,
+    "upper95": 0.1926
+   },
+   "p49": {
+    "errored": 0,
+    "failed": 0,
+    "late": 0,
+    "n": 17,
+    "upper95": 0.1616
+   },
+   "p49x2": {
+    "errored": 0,
+    "failed": 0,
+    "late": 0,
+    "n": 18,
+    "upper95": 0.1533
+   }
+  }
+ },
+ "runs": [
+  {
+   "check": {
+    "passed": true,
+    "samples": 40,
+    "worst_abs_error_ns": 757520.0
+   },
+   "pairs": {
+    "0->0": {
+     "max_ns": 310.8114802271167,
+     "median_ns": 139.78645293639727,
+     "min_ns": 24.859420633702683,
+     "n": 10
+    },
+    "0->1": {
+     "max_ns": 165.624450808731,
+     "median_ns": 112.73995927093335,
+     "min_ns": 0.389626712481288,
+     "n": 10
+    },
+    "1->0": {
+     "max_ns": 285.97817329289455,
+     "median_ns": 87.68952610091375,
+     "min_ns": -466.16042786895747,
+     "n": 10
+    },
+    "1->1": {
+     "max_ns": 149.56741141641754,
+     "median_ns": 105.46068128923038,
+     "min_ns": 14.959607533782219,
+     "n": 10
+    }
+   },
+   "reading": "a cross-vCPU pair differs by 752 ns, which exceeds the 286 ns spread inside the same-vCPU pairs",
+   "run": 1,
+   "source_dir": "phase_b_cross_cpu_VdsTqr"
+  },
+  {
+   "check": {
+    "passed": true,
+    "samples": 40,
+    "worst_abs_error_ns": 340454.0
+   },
+   "pairs": {
+    "0->0": {
+     "max_ns": 250.1862928986897,
+     "median_ns": 97.7740153218849,
+     "min_ns": -10.06646337800283,
+     "n": 10
+    },
+    "0->1": {
+     "max_ns": 160.0193466547019,
+     "median_ns": 110.11987793655408,
+     "min_ns": 4.813884399281612,
+     "n": 10
+    },
+    "1->0": {
+     "max_ns": 370.5488810162758,
+     "median_ns": 72.5837377747828,
+     "min_ns": -5.253744655165519,
+     "n": 10
+    },
+    "1->1": {
+     "max_ns": 220.13896059818347,
+     "median_ns": 117.84290965144285,
+     "min_ns": -155.24045734049594,
+     "n": 10
+    }
+   },
+   "reading": "a cross-vCPU pair differs by 376 ns, which exceeds the 375 ns spread inside the same-vCPU pairs",
+   "run": 2,
+   "source_dir": "phase_b_cross_cpu_QkfICj"
+  },
+  {
+   "check": {
+    "passed": true,
+    "samples": 40,
+    "worst_abs_error_ns": 679382.0
+   },
+   "pairs": {
+    "0->0": {
+     "max_ns": 566.1984253079997,
+     "median_ns": 142.2632556371736,
+     "min_ns": 44.85825668615536,
+     "n": 10
+    },
+    "0->1": {
+     "max_ns": 420.3879954443857,
+     "median_ns": 277.8824319458211,
+     "min_ns": 250.93887943420225,
+     "n": 10
+    },
+    "1->0": {
+     "max_ns": 856.6342286716226,
+     "median_ns": 67.59367469205833,
+     "min_ns": -34.96000660667772,
+     "n": 10
+    },
+    "1->1": {
+     "max_ns": 355.74004984135127,
+     "median_ns": 112.87545417141342,
+     "min_ns": 14.998641248147123,
+     "n": 10
+    }
+   },
+   "reading": "a cross-vCPU pair differs by 892 ns, which exceeds the 521 ns spread inside the same-vCPU pairs",
+   "run": 3,
+   "source_dir": "phase_b_cross_cpu_EqkdDV"
+  },
+  {
+   "check": {
+    "passed": true,
+    "samples": 40,
+    "worst_abs_error_ns": 736178.0
+   },
+   "pairs": {
+    "0->0": {
+     "max_ns": 245.5547598440434,
+     "median_ns": 94.9219746992493,
+     "min_ns": 20.09119139290911,
+     "n": 10
+    },
+    "0->1": {
+     "max_ns": 470.77133789077897,
+     "median_ns": 57.55293698593569,
+     "min_ns": -25.140580826429016,
+     "n": 10
+    },
+    "1->0": {
+     "max_ns": 285.50201123382635,
+     "median_ns": 127.72093819750174,
+     "min_ns": -14.778890671536033,
+     "n": 10
+    },
+    "1->1": {
+     "max_ns": 590.4637865391389,
+     "median_ns": 295.49433560990775,
+     "min_ns": 69.5884548452006,
+     "n": 10
+    }
+   },
+   "reading": "no difference between the pairs beyond the 521 ns spread inside the same-vCPU pairs (no drift seen, not proof)",
+   "run": 4,
+   "source_dir": "phase_b_cross_cpu_oglNuL"
+  },
+  {
+   "check": {
+    "passed": true,
+    "samples": 40,
+    "worst_abs_error_ns": 628825.0
+   },
+   "pairs": {
+    "0->0": {
+     "max_ns": 455.3971206593403,
+     "median_ns": 297.85698632715525,
+     "min_ns": 4.732751108261937,
+     "n": 10
+    },
+    "0->1": {
+     "max_ns": 205.44726578462536,
+     "median_ns": 125.23824887585346,
+     "min_ns": -10.073466554650878,
+     "n": 10
+    },
+    "1->0": {
+     "max_ns": 135.0782809956404,
+     "median_ns": 7.734132048061653,
+     "min_ns": -14.948702145613765,
+     "n": 10
+    },
+    "1->1": {
+     "max_ns": 300.44772962211493,
+     "median_ns": 195.42433920239802,
+     "min_ns": 20.22724133444143,
+     "n": 10
+    }
+   },
+   "reading": "no difference between the pairs beyond the 451 ns spread inside the same-vCPU pairs (no drift seen, not proof)",
+   "run": 5,
+   "source_dir": "phase_b_cross_cpu_Ix6VK5"
+  }
+ ]
+}

@@ -56,6 +56,7 @@ Files:
   overhead_error_detail_red.txt
   overhead_slice_red.txt
   priority_claims_red.txt
+  probe_summary_red.txt
   public_wording_red.txt
   qualified_fix_red.txt
   readme_first_screen_red.txt

@@ -1,0 +1,616 @@
+{
+  "limits_sha256": "8d45ec702e3c93fefe7153cf699c7ddfc54fc55ad206eff2ef6e5fe72603d0ec",
+  "nominal_ns": 20000000,
+  "allowance_ns": 4584871,
+  "samples": 40,
+  "passed": true,
+  "pairs": {
+    "0->0": 10,
+    "0->1": 10,
+    "1->0": 10,
+    "1->1": 10
+  },
+  "worst_absolute_error_ns": 340454.0,
+  "results": [
+    {
+      "source_cpu": 0,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20078485,
+        20078725
+      ],
+      "cycle_elapsed_ns": 20078594.933536623,
+      "cycle_minus_mono_ns": [
+        -130.06646337800282,
+        109.93353662199716
+      ],
+      "worst_abs_error_ns": 78725.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20087750,
+        20088130
+      ],
+      "cycle_elapsed_ns": 20088110.183119304,
+      "cycle_minus_mono_ns": [
+        -19.816880694485814,
+        360.1831193055142
+      ],
+      "worst_abs_error_ns": 88130.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20162547,
+        20162807
+      ],
+      "cycle_elapsed_ns": 20162777.275294133,
+      "cycle_minus_mono_ns": [
+        -29.72470586629416,
+        230.27529413370584
+      ],
+      "worst_abs_error_ns": 162807.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20166823,
+        20167064
+      ],
+      "cycle_elapsed_ns": 20167033.95991792,
+      "cycle_minus_mono_ns": [
+        -30.04008208020515,
+        210.95991791979486
+      ],
+      "worst_abs_error_ns": 167064.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20239377,
+        20239938
+      ],
+      "cycle_elapsed_ns": 20239907.686292898,
+      "cycle_minus_mono_ns": [
+        -30.313707101310303,
+        530.6862928986897
+      ],
+      "worst_abs_error_ns": 239938.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20120928,
+        20121098
+      ],
+      "cycle_elapsed_ns": 20121067.69014301,
+      "cycle_minus_mono_ns": [
+        -30.309856988438508,
+        139.6901430115615
+      ],
+      "worst_abs_error_ns": 121098.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20101106,
+        20101336
+      ],
+      "cycle_elapsed_ns": 20101316.27273651,
+      "cycle_minus_mono_ns": [
+        -19.72726348993604,
+        210.27273651006396
+      ],
+      "worst_abs_error_ns": 101336.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20092820,
+        20092970
+      ],
+      "cycle_elapsed_ns": 20092940.553134978,
+      "cycle_minus_mono_ns": [
+        -29.446865020730083,
+        120.55313497926991
+      ],
+      "worst_abs_error_ns": 92970.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20102699,
+        20102949
+      ],
+      "cycle_elapsed_ns": 20102929.300076038,
+      "cycle_minus_mono_ns": [
+        -19.699923960680245,
+        230.30007603931975
+      ],
+      "worst_abs_error_ns": 102949.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20140696,
+        20141076
+      ],
+      "cycle_elapsed_ns": 20141026.453218866,
+      "cycle_minus_mono_ns": [
+        -49.54678113346387,
+        330.45321886653613
+      ],
+      "worst_abs_error_ns": 141076.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20109622,
+        20109892
+      ],
+      "cycle_elapsed_ns": 20109842.274388306,
+      "cycle_minus_mono_ns": [
+        -49.72561169244114,
+        220.27438830755887
+      ],
+      "worst_abs_error_ns": 109892.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20109964,
+        20110415
+      ],
+      "cycle_elapsed_ns": 20110214.276912738,
+      "cycle_minus_mono_ns": [
+        -200.72308726414397,
+        250.27691273585603
+      ],
+      "worst_abs_error_ns": 110415.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20040053,
+        20040454
+      ],
+      "cycle_elapsed_ns": 20040303.067128666,
+      "cycle_minus_mono_ns": [
+        -150.93287133337944,
+        250.06712866662056
+      ],
+      "worst_abs_error_ns": 40454.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20083092,
+        20083343
+      ],
+      "cycle_elapsed_ns": 20083222.3138844,
+      "cycle_minus_mono_ns": [
+        -120.6861156007184,
+        130.31388439928162
+      ],
+      "worst_abs_error_ns": 83343.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20033309,
+        20033930
+      ],
+      "cycle_elapsed_ns": 20033779.519346654,
+      "cycle_minus_mono_ns": [
+        -150.4806533452981,
+        470.5193466547019
+      ],
+      "worst_abs_error_ns": 33930.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20114521,
+        20115102
+      ],
+      "cycle_elapsed_ns": 20114951.864097375,
+      "cycle_minus_mono_ns": [
+        -150.13590262461224,
+        430.86409737538776
+      ],
+      "worst_abs_error_ns": 115102.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20039600,
+        20040312
+      ],
+      "cycle_elapsed_ns": 20040111.40306456,
+      "cycle_minus_mono_ns": [
+        -200.5969354416356,
+        511.4030645583644
+      ],
+      "worst_abs_error_ns": 40312.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20064798,
+        20065309
+      ],
+      "cycle_elapsed_ns": 20065188.467852395,
+      "cycle_minus_mono_ns": [
+        -120.53214760482041,
+        390.4678523951796
+      ],
+      "worst_abs_error_ns": 65309.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20058575,
+        20059066
+      ],
+      "cycle_elapsed_ns": 20058955.465367567,
+      "cycle_minus_mono_ns": [
+        -110.53463243445074,
+        380.4653675655493
+      ],
+      "worst_abs_error_ns": 59066.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 0,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20071863,
+        20072333
+      ],
+      "cycle_elapsed_ns": 20072162.861785207,
+      "cycle_minus_mono_ns": [
+        -170.1382147927992,
+        299.8617852072008
+      ],
+      "worst_abs_error_ns": 72333.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20082259,
+        20082610
+      ],
+      "cycle_elapsed_ns": 20082549.747259438,
+      "cycle_minus_mono_ns": [
+        -60.25274056241727,
+        290.7472594375827
+      ],
+      "worst_abs_error_ns": 82610.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20075376,
+        20076097
+      ],
+      "cycle_elapsed_ns": 20075977.412261106,
+      "cycle_minus_mono_ns": [
+        -119.58773889280111,
+        601.4122611071989
+      ],
+      "worst_abs_error_ns": 76097.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20091780,
+        20092171
+      ],
+      "cycle_elapsed_ns": 20092030.148830466,
+      "cycle_minus_mono_ns": [
+        -140.85116953494682,
+        250.14883046505318
+      ],
+      "worst_abs_error_ns": 92171.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20075959,
+        20076229
+      ],
+      "cycle_elapsed_ns": 20076088.925898407,
+      "cycle_minus_mono_ns": [
+        -140.07410159345207,
+        129.92589840654793
+      ],
+      "worst_abs_error_ns": 76229.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20058616,
+        20059077
+      ],
+      "cycle_elapsed_ns": 20058906.678151246,
+      "cycle_minus_mono_ns": [
+        -170.32184875291594,
+        290.67815124708403
+      ],
+      "worst_abs_error_ns": 59077.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20104481,
+        20104852
+      ],
+      "cycle_elapsed_ns": 20104661.246255346,
+      "cycle_minus_mono_ns": [
+        -190.75374465516552,
+        180.24625534483448
+      ],
+      "worst_abs_error_ns": 104852.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20054868,
+        20055439
+      ],
+      "cycle_elapsed_ns": 20055238.4893243,
+      "cycle_minus_mono_ns": [
+        -200.51067569751842,
+        370.4893243024816
+      ],
+      "worst_abs_error_ns": 55439.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20120262,
+        20120662
+      ],
+      "cycle_elapsed_ns": 20120512.299957242,
+      "cycle_minus_mono_ns": [
+        -149.70004275668077,
+        250.29995724331923
+      ],
+      "worst_abs_error_ns": 120662.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20215631,
+        20216733
+      ],
+      "cycle_elapsed_ns": 20216552.548881017,
+      "cycle_minus_mono_ns": [
+        -180.45111898372417,
+        921.5488810162758
+      ],
+      "worst_abs_error_ns": 216733.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 0,
+      "guest_elapsed_ns": [
+        20128065,
+        20128596
+      ],
+      "cycle_elapsed_ns": 20128415.829000834,
+      "cycle_minus_mono_ns": [
+        -180.17099916531782,
+        350.8290008346822
+      ],
+      "worst_abs_error_ns": 128596.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20121324,
+        20121745
+      ],
+      "cycle_elapsed_ns": 20121514.180292353,
+      "cycle_minus_mono_ns": [
+        -230.8197076453418,
+        190.1802923546582
+      ],
+      "worst_abs_error_ns": 121745.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20078202,
+        20078583
+      ],
+      "cycle_elapsed_ns": 20078543.53271943,
+      "cycle_minus_mono_ns": [
+        -39.46728057067153,
+        341.5327194293285
+      ],
+      "worst_abs_error_ns": 78583.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20131241,
+        20131732
+      ],
+      "cycle_elapsed_ns": 20131621.84607319,
+      "cycle_minus_mono_ns": [
+        -110.15392680903301,
+        380.846073190967
+      ],
+      "worst_abs_error_ns": 131732.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20166290,
+        20166570
+      ],
+      "cycle_elapsed_ns": 20166529.970549345,
+      "cycle_minus_mono_ns": [
+        -40.029450655778724,
+        239.97054934422127
+      ],
+      "worst_abs_error_ns": 166570.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20104491,
+        20104811
+      ],
+      "cycle_elapsed_ns": 20104781.471895557,
+      "cycle_minus_mono_ns": [
+        -29.528104441804842,
+        290.4718955581952
+      ],
+      "worst_abs_error_ns": 104811.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20048954,
+        20049204
+      ],
+      "cycle_elapsed_ns": 20049184.08289921,
+      "cycle_minus_mono_ns": [
+        -19.917100789910073,
+        230.08289921008992
+      ],
+      "worst_abs_error_ns": 49204.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20090271,
+        20091183
+      ],
+      "cycle_elapsed_ns": 20090571.75954266,
+      "cycle_minus_mono_ns": [
+        -611.2404573404959,
+        300.75954265950406
+      ],
+      "worst_abs_error_ns": 91183.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20292856,
+        20293357
+      ],
+      "cycle_elapsed_ns": 20293326.6389606,
+      "cycle_minus_mono_ns": [
+        -30.361039401816527,
+        470.6389605981835
+      ],
+      "worst_abs_error_ns": 293357.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20340183,
+        20340454
+      ],
+      "cycle_elapsed_ns": 20340423.726713747,
+      "cycle_minus_mono_ns": [
+        -30.27328625487184,
+        240.72671374512817
+      ],
+      "worst_abs_error_ns": 340454.0,
+      "within_d1_allowance": true
+    },
+    {
+      "source_cpu": 1,
+      "target_cpu": 1,
+      "guest_elapsed_ns": [
+        20088974,
+        20089295
+      ],
+      "cycle_elapsed_ns": 20089264.95910556,
+      "cycle_minus_mono_ns": [
+        -30.04089444224247,
+        290.95910555775754
+      ],
+      "worst_abs_error_ns": 89295.0,
+      "within_d1_allowance": true
+    }
+  ]
+}

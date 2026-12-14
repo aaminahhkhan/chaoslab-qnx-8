@@ -1,0 +1,5 @@
+# Red: no probe_summary module existed (tests written first):
+ERROR: test_probe_summary (unittest.loader._FailedTest.test_probe_summary)
+ModuleNotFoundError: No module named 'probe_summary'
+Ran 1 test in 0.000s
+FAILED (errors=1)
