@@ -1,0 +1,83 @@
+{
+  "adapter_level": 1,
+  "builds": [
+    "guard_jumpy",
+    "guard_patient"
+  ],
+  "cases": 30,
+  "counts": {
+    "guard_jumpy": {
+      "FAIL": 30,
+      "INCONCLUSIVE": 0,
+      "PASS": 0
+    },
+    "guard_patient": {
+      "FAIL": 0,
+      "INCONCLUSIVE": 0,
+      "PASS": 30
+    }
+  },
+  "exit_code": 1,
+  "expectation": {
+    "guard_jumpy": "expected: bug detected"
+  },
+  "headline": "planted bug detected in guard_jumpy: not_early FAIL 30/30 decided trials (95% lower bound on detection 90.50%), as expected; guard_patient: not_early PASS 30/30 decided trials (95% upper bound on failures 9.50%); build verdict PASS",
+  "ledger": {
+    "hash": "verified",
+    "rederived_rows": 30,
+    "results_sha256": "b528532621a4592c20bcd1e0fc32efb846cb319d736609a8e9715fecbcb53bdc",
+    "skipped_error_rows": 30
+  },
+  "ledger_path": "results/runs/h2_lostbeat/supervised_d7__07km6l4/results.jsonl",
+  "limits_sha256": null,
+  "measures": {
+    "guard_jumpy": {
+      "no_false_trip": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      },
+      "not_early": {
+        "FAIL": 30,
+        "INCONCLUSIVE": 0,
+        "PASS": 0
+      },
+      "stop": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      }
+    },
+    "guard_patient": {
+      "no_false_trip": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      },
+      "not_early": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      },
+      "stop": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      }
+    }
+  },
+  "roles": {
+    "guard_jumpy": "planted-bug",
+    "guard_patient": "candidate"
+  },
+  "rules_provenance": "recorded",
+  "rules_sha256": "11b346819d079d40d466251f7676f3d927bfea476c8d24504e7ccafc86198518",
+  "seed": 48,
+  "seed_changes_scenarios": true,
+  "suite": "safety",
+  "target": "h2_lostbeat",
+  "verdicts": {
+    "guard_jumpy": "FAIL",
+    "guard_patient": "PASS"
+  }
+}

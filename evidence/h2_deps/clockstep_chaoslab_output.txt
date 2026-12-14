@@ -1,0 +1,8 @@
+QNX_HOST=~/qnx800/host/linux/x86_64
+QNX_TARGET=~/qnx800/target/qnx
+MAKEFLAGS=-I~/qnx800/target/qnx/usr/include
+~/chaoslab-wt/results/runs/h2_clockstep/supervised_d7_5x7judy6
+guard_wallclock FAIL         (expected: bug detected) PASS=2 FAIL=28 INCONCLUSIVE=0
+guard_monotonic PASS         PASS=30 FAIL=0 INCONCLUSIVE=0
+headline: planted bug detected in guard_wallclock: stop FAIL 28/30 decided trials (95% lower bound on detection 80.47%), as expected; guard_monotonic: stop PASS 30/30 decided trials (95% upper bound on failures 9.50%); build verdict PASS
+exit code 1  (rules file sha256 2b2da6a3f0f7…)

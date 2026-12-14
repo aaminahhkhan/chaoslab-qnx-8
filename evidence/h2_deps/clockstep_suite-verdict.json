@@ -1,0 +1,73 @@
+{
+  "adapter_level": 1,
+  "builds": [
+    "guard_wallclock",
+    "guard_monotonic"
+  ],
+  "cases": 30,
+  "counts": {
+    "guard_monotonic": {
+      "FAIL": 0,
+      "INCONCLUSIVE": 0,
+      "PASS": 30
+    },
+    "guard_wallclock": {
+      "FAIL": 28,
+      "INCONCLUSIVE": 0,
+      "PASS": 2
+    }
+  },
+  "exit_code": 1,
+  "expectation": {
+    "guard_wallclock": "expected: bug detected"
+  },
+  "headline": "planted bug detected in guard_wallclock: stop FAIL 28/30 decided trials (95% lower bound on detection 80.47%), as expected; guard_monotonic: stop PASS 30/30 decided trials (95% upper bound on failures 9.50%); build verdict PASS",
+  "ledger": {
+    "hash": "verified",
+    "rederived_rows": 60,
+    "results_sha256": "b16f91355e19400c407232921fe8b4bcf92c5f4f109da7af14261fb4477e4fd0",
+    "skipped_error_rows": 0
+  },
+  "ledger_path": "results/runs/h2_clockstep/supervised_d7_5x7judy6/results.jsonl",
+  "limits_sha256": null,
+  "measures": {
+    "guard_monotonic": {
+      "no_false_trip": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      },
+      "stop": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      }
+    },
+    "guard_wallclock": {
+      "no_false_trip": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      },
+      "stop": {
+        "FAIL": 28,
+        "INCONCLUSIVE": 0,
+        "PASS": 2
+      }
+    }
+  },
+  "roles": {
+    "guard_monotonic": "candidate",
+    "guard_wallclock": "planted-bug"
+  },
+  "rules_provenance": "recorded",
+  "rules_sha256": "2b2da6a3f0f7e9e7644d381cdf4b307c79390357aa9b23ab4ae28c86435ec128",
+  "seed": 47,
+  "seed_changes_scenarios": true,
+  "suite": "safety",
+  "target": "h2_clockstep",
+  "verdicts": {
+    "guard_monotonic": "PASS",
+    "guard_wallclock": "FAIL"
+  }
+}

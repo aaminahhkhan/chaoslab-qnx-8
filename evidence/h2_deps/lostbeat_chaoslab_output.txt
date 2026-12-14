@@ -1,0 +1,8 @@
+QNX_HOST=~/qnx800/host/linux/x86_64
+QNX_TARGET=~/qnx800/target/qnx
+MAKEFLAGS=-I~/qnx800/target/qnx/usr/include
+~/chaoslab-wt/results/runs/h2_lostbeat/supervised_d7__07km6l4
+guard_jumpy  FAIL         (expected: bug detected) PASS=0 FAIL=30 INCONCLUSIVE=0
+guard_patient PASS         PASS=30 FAIL=0 INCONCLUSIVE=0
+headline: planted bug detected in guard_jumpy: not_early FAIL 30/30 decided trials (95% lower bound on detection 90.50%), as expected; guard_patient: not_early PASS 30/30 decided trials (95% upper bound on failures 9.50%); build verdict PASS
+exit code 1  (rules file sha256 11b346819d07…)

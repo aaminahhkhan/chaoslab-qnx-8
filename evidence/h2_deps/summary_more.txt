@@ -1,0 +1,19 @@
+Three more fault runs (declaration_more.json, code at 9c10a25), QNX 8.0 guest (QEMU/KVM in WSL2, two vCPUs),
+2026-12-14 09:28 to 09:35 UTC. 30 trials per build, every trial counted, no guest panic. PASS = no violation seen in
+the trials run, not proof.
+
+run          build            role         verdict  rule        PASS/FAIL/INCONCL  stop time (ms)
+mem_preleak  feeder_lying     planted bug  FAIL     stop        0/30/0             no safe state at all
+mem_preleak  feeder_honest    candidate    PASS     stop        30/0/0             17.1..26.4 (no false trip)
+clockstep    guard_wallclock  planted bug  FAIL     stop        2/28/0             32.0..206.1
+clockstep    guard_monotonic  candidate    PASS     stop        30/0/0             18.3..33.0
+lostbeat     guard_jumpy      planted bug  FAIL     not_early   0/30/0             7.1..16.5 (tripped during the gap)
+lostbeat     guard_patient    candidate    PASS     not_early   30/0/0             334.0..349.2 (after the real kill)
+                                                    stop (400)  30/0/0
+
+Not as expected: the wall-clock guard passed 2 of 30 (scenarios 14 and 18, both load p10, both 32.0 ms). Probable
+cause, not proven: the feeder beat once more after the clock step and before the kill reached it, so the guard's last
+"change" time was already on the stepped-back clock and it timed 25 ms correctly. The other 28 were caught.
+
+The memory result does not change the earlier h2_mem FAIL: with the cap pre-taken, the fault's own leak time is mostly
+out of the measured window, which is a different test.
