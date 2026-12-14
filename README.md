@@ -14,7 +14,7 @@ python3 -m unittest discover -s host/tests
 - The first command checks a SHA-256 manifest of 248 files, re-derives each verdict row from that trial's raw logs, and prints the result above.
 - It exits 0 when the saved evidence verified (the run's own verdict is printed, with its code) and 3 with `INTEGRITY ERROR` if any file was changed.
 - Rows with no raw output to re-derive from, such as the silent kill trials of the blind-target bundle (27 of its 60 rows), are counted and not re-derived.
-- The second command runs the host test suite from the repository root. Some tests provoke errors on purpose, so lines such as `INFRASTRUCTURE ERROR: ...` in its log are expected; the result is the final `OK`.
+- The second command runs the host test suite from the repository root. Some tests provoke errors on purpose, so lines such as `INFRASTRUCTURE ERROR: ...` (including `No module named 'numpy'`, which a test provokes on purpose) in its log are expected; the result is the final `OK`.
 - Then read the ten-step tutorial below.
 
 **Blind target.** A valve controller with a planted defect was tested without its description or source being read first.
@@ -36,7 +36,7 @@ python3 -m unittest discover -s host/tests
 
 - Results come from a QNX 8.0 guest in QEMU/KVM and from one real HP desktop PC; exact counts are in "What was measured" below.
 - A CI workflow (`.github/workflows/ci.yml`) runs the host suite and the claims check on every push. Its first two runs failed (the test machine had no QNX SDK file and no matplotlib); both were fixed, and the runs since then pass. CI checks the host tests only; no verdict comes from it.
-- The C programs are built for x86_64 and aarch64, but only run on x86_64: no ARM hardware has been available.
+- Toolchain: the C programs are built with `qcc` from QNX SDP 8.0 (`source ~/qnx800/qnxsdp-env.sh`, then `scripts/build.sh`; the target variant comes from `targets/guest.toml`, and `qcc -V` lists the variants) with `-Wall -Wextra -Werror`. They are built for x86_64 and aarch64, but only run on x86_64: no ARM hardware has been available.
 
 **Results at a glance** (counts of trials run; failures are kept in; details and files in "What was measured" below):
 
