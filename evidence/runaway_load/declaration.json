@@ -1,0 +1,10 @@
+{
+  "declared_before_the_run": true,
+  "declared_at_utc": "2026-12-14T06:00:33Z",
+  "question": "When a CPU load runs ABOVE the safety code's priority (a runaway task), does the heater guard still switch the heater off within the 50 ms limit after the feeder is killed or frozen?",
+  "why": "In every earlier heater run the guard (58) sat above every load (at most 49), so the load could not preempt it. This variant puts the guard at 30 and the load at 10 (control, below), 35 (one copy, one vCPU left free) and 35 or 49 with two copies (both vCPUs busy). The feeder (52) and the injector (55) stay above the load, so the fault is still delivered on time.",
+  "command": "./chaoslab run --suite safety --target targets/h1_heater/h1_heater_lowprio.toml --seed 31 --cases 150 --out results/runs/runaway_load",
+  "expected_before_the_run": "With no load or the p10 control, the fixed build (5 ms poll) should stop within 50 ms as in the ordinary heater. With two copies above the guard (p35x2, p49x2), the guard cannot run until the 1000 ms load ends, so both builds should miss the 50 ms limit in most or all such trials, and the candidate's verdict is expected to be FAIL. With one copy above the guard (p35), the guard can run on the other vCPU, so the result is open.",
+  "reading": "Counts per load class from the ledger, as recorded. A FAIL of the candidate under p35x2 or p49x2 is the expected finding (a runaway task above the safety priority starves it), not a defect of ChaosLab. No trial is dropped or retried. If the guest panics, that is reported and the run is not retried.",
+  "limits": "Virtual-machine timing (QEMU/KVM inside WSL2, two vCPUs, not pinned). The safe state is a file the guard writes. The variant differs from heater_guard.c only in the priority line. spec/limits.toml is not used or changed; the 50 ms limit is the heater rules file's own."
+}

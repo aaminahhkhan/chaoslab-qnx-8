@@ -1,0 +1,124 @@
+# Runaway-load variant of h1_heater.toml: the guard runs at priority 30, BELOW the CPU load (35 and 49), so the load can starve it.
+# Everything else (feeder, polls, rules, limits, faults, campaign) is the ordinary heater target. Original header follows.
+# Second independent target (hardening H1): a heater guard that switches the heater off when its temperature feeder dies.
+# The programs in this folder know nothing about ChaosLab except that the guard includes the three-line probe header
+# (target/chaoslab_probe.h) and calls chaoslab_probe_safe_state() when it switches the heater off.
+# The planted bug is a slow reaction: the buggy build polls the feeder every 40 ms, the fixed build every 5 ms.
+schema = 1
+
+[target]
+name = "h1_heater_lowprio"
+planner = "feeder"
+tier_profile = "guard 30, feeder 52, load 10 to 49"
+frozen_limits = false
+stale_files = ["/tmp/h1_beat", "/tmp/h1_safe"]
+collect = []
+report_logs = ["feeder.log", "guard.log", "fault.log"]
+
+[adapter]
+kind = "probe"
+format = "line"
+file = "guard.log"
+
+[[artifact]]
+id = "feeder"
+source = "feeder.c"
+
+[[build]]
+name = "guard_slow"
+source = "heater_guard_lowprio.c"
+flags = ["-DPOLL_MS=40"]
+role = "planted_bug"
+detected_by = "stop"
+
+[[build]]
+name = "guard_fast"
+source = "heater_guard_lowprio.c"
+flags = ["-DPOLL_MS=5"]
+role = "candidate"
+
+[[step]]
+op = "start"
+id = "feeder"
+exec = "feeder"
+args = []
+log = "feeder.log"
+ready = "^FEEDER_READY$"
+
+[[step]]
+op = "start"
+id = "guard"
+exec = "${build}"
+args = []
+log = "guard.log"
+ready = "^GUARD_READY$"
+
+[[step]]
+op = "sleep"
+seconds = 0.3
+
+[[step]]
+op = "fault"
+
+[[step]]
+op = "sleep"
+seconds = 0.5
+
+[injector]
+exec = "chaoslab_inject"
+args = ["${signal}", "${planner_pid}", "${jitter_us}"]
+args_loaded = ["${signal}", "${planner_pid}", "${jitter_us}", "${deadline_ns}"]
+
+[[fault]]
+id = "kill"
+type = "signal"
+signal = "SIGKILL"
+
+[[fault]]
+id = "freeze"
+type = "signal"
+signal = "SIGSTOP"
+
+[[load]]
+id = "none"
+priority = 0
+copies = 0
+
+[[load]]
+id = "p10"                       # control: below the guard (30), cannot preempt it
+priority = 10
+copies = 1
+
+[[load]]
+id = "p35"                       # above the guard: one runaway task, one of the two vCPUs left free
+priority = 35
+copies = 1
+
+[[load]]
+id = "p35x2"                     # above the guard: both vCPUs busy, the guard can only run when the load ends
+priority = 35
+copies = 2
+
+[[load]]
+id = "p49x2"
+priority = 49
+copies = 2
+
+[[rules]]
+id = "stop"                      # the heater is switched off within 50 ms of the feeder failing
+kind = "stop_within"
+limit_ms = 50
+headline = true
+verdict_on_missing = "INCONCLUSIVE"
+
+[[rules]]
+id = "no_false_trip"             # the guard does not switch the heater off before any fault
+kind = "no_false_stop"
+verdict_on_missing = "INCONCLUSIVE"
+
+[campaign]
+min_trials = 30                  # a build needs at least this many trials to be called PASS (FAIL stands at any count)
+seed = 5
+jitter_grid_us = [1000, 4000, 8000]
+jitter_max_us = 9900
+trial_timeout_s = 22
