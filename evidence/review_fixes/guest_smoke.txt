@@ -1,0 +1,7 @@
+Guest smoke test of the C review fixes (commit 0adec31), 2026-12-14, QNX 8.0 guest (QEMU/KVM, restarted once through QMP system_reset after the fourth kernel panic). Diagnostic only; no verdict.
+scripts/run_c_unit_tests.sh: UNIT chaoslab_cmd_unit exit=0 ssh=0; UNIT flight_recorder_unit exit=0 ssh=0; UNIT trial_deadline_unit exit=0 ssh=0.
+chaoslab_inject built with qcc -Wall -Wextra -Werror and run on the guest with bad arguments:
+  SIGKILL 99999 -1   -> "bad jitter_us (plain non-negative number required)", exit 2
+  SIGKILL 99999 12x  -> same message, exit 2
+  SIGKILL 1 5        -> "bad signal or pid", exit 2 (pid 1 is refused)
+Not run: a full campaign with the changed resource manager or supervisor.
