@@ -25,7 +25,11 @@ Consequences recorded elsewhere:
   which leaves a vCPU free, so they are not affected by this; two copies are.
 - The runaway-load runs (evidence/runaway_load) used two copies: the ~1 s stop times there have two possible causes, the guard
   below the load and this timer stall, and those runs do not separate them.
-- The new dependency-fault targets (targets/h2_deps) set the pulse priority explicitly.
+- Pulse priority in the h2_deps runs, by program and by rules file (checked against the sources by host/tests/test_timer_note.py):
+  explicit pulse priority (h2_periodic in h2_common.h): feeder_dep.c guard_inversion.c guard_timed.c lock_holder.c locker.c
+  inherit flag (unchanged targets/h1_heater/heater_guard.c): h2_ipc.toml h2_lock.toml h2_mem.toml h2_mem_preleak.toml h2_rm.toml
+  So in those five rules files the guard itself still uses the inherit flag; their loads are one copy, which leaves a vCPU free.
+  (This line was corrected after the runs: it first said every h2_deps target set the priority explicitly.)
 
 Inversion smoke test (smoke7.sh; guard_inversion.c with explicit pulses, files in /dev/shmem, two loads at 35, feeder killed):
   no locker, inheritance:          24.0, 24.1, 24.0 ms

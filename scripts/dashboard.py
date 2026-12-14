@@ -179,6 +179,9 @@ Real QNX 8.0 runs on a QEMU/KVM guest (virtual-machine timing). PASS means no vi
 
 
 def main(argv):
+    if argv not in ([], ["--check"]):
+        print("usage: python3 scripts/dashboard.py [--check]", file=sys.stderr)
+        return 2
     page = render(collect(SOURCES, ROOT))
     if "--check" in argv:
         if not OUT.is_file() or OUT.read_text() != page:

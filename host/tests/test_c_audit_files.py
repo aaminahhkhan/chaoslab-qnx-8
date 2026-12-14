@@ -47,6 +47,41 @@ class AuditScriptTests(unittest.TestCase):
         self.assertTrue((ROOT / ".clang-tidy").is_file())
 
 
+class RulesFileBuildTests(unittest.TestCase):
+    """Programs under targets/ are built from rules files with per-program flags, so the audit compiles each declared
+    artifact and build, with its flags, for every architecture; no C file under targets/ may be left out."""
+
+    def test_every_c_file_under_targets_is_built_by_some_rules_file(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import c_audit_targets
+        jobs = c_audit_targets.jobs(ROOT)
+        built = {source for source, _ in jobs}
+        on_disk = {str(p.relative_to(ROOT)) for p in (ROOT / "targets").rglob("*.c")}   # no git: works in an archive copy
+        self.assertTrue(on_disk)
+        self.assertEqual(sorted(on_disk - built), [])
+        self.assertEqual(len(jobs), len(set(jobs)))
+
+    def test_audit_script_runs_the_rules_file_builds_inside_the_compile_step(self):
+        lines = AUDIT.read_text().splitlines()
+        calls = [i for i, l in enumerate(lines) if l.strip().startswith("python3 scripts/c_audit_targets.py")]
+        self.assertEqual(len(calls), 1)
+        skip = next(i for i, l in enumerate(lines) if "CHAOSLAB_C_AUDIT_SKIP_COMPILE" in l)
+        end = next(i for i in range(skip, len(lines)) if lines[i] == "fi")
+        self.assertTrue(skip < calls[0] < end)
+        self.assertIn("failed=1", lines[calls[0]])
+
+    def test_compile_command_matches_the_campaign_build(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import c_audit_targets
+        cmd = c_audit_targets.command("-Vgcc_ntox86_64", ROOT / "targets" / "h2_deps" / "locker.c", ["-DX"], "/tmp/out")
+        self.assertEqual(cmd[:6], ["qcc", "-Vgcc_ntox86_64", "-Wall", "-Wextra", "-Werror", "-O2"])
+        self.assertIn("-I" + str(ROOT / "target"), cmd)
+        self.assertIn("-I" + str(ROOT / "targets" / "h2_deps"), cmd)
+        self.assertEqual(cmd[-4:], ["-DX", "-o", "/tmp/out", str(ROOT / "targets" / "h2_deps" / "locker.c")])
+
+
 class ReviewCoverageTests(unittest.TestCase):
     def test_every_c_file_has_a_row_in_the_review(self):
         text = REVIEW.read_text()

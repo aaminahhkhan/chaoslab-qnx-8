@@ -11,6 +11,7 @@ a6b_stale_drain_log_red.txt
 a7_out_dir_red.txt
 audit_fix1_uncovered_fault_and_all_na_red.txt
 audit_fix2_min_trials_red.txt
+blockers_review_red.txt
 build_config_red.txt
 c2_c8_red.txt
 c6_c9_host_red.txt

@@ -28,6 +28,8 @@ if [ -z "${CHAOSLAB_C_AUDIT_SKIP_COMPILE:-}" ]; then
         done
     done
     echo "compiled $count file/architecture pairs with -Wall -Wextra -Werror"
+    # programs under targets/ are built from rules files with their own flags: compile each declared one, both architectures
+    python3 scripts/c_audit_targets.py 2>> "$out/compile.log" || failed=1
 fi
 if command -v cppcheck > /dev/null; then
     cppcheck --version > "$out/cppcheck.version"

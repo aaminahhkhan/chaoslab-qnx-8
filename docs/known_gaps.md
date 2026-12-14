@@ -32,7 +32,7 @@ What ChaosLab does not do, and weaknesses found in review of its own code. Each 
 ## Build and test
 
 - aarch64 is compiled with `-Wall -Wextra -Werror` but has never run: no ARM hardware has been used.
-- CI runs the Python host tests only. It has no QNX SDK, so it cannot compile the C code; the C is compiled by `scripts/c_audit.sh` (88 file and architecture pairs) on a machine with the SDK.
+- CI runs the Python host tests only. It has no QNX SDK, so it cannot compile the C code; the C is compiled by `scripts/c_audit.sh` on a machine with the SDK: 88 file and architecture pairs in `target/`, and 94 program and architecture pairs that the rules files under `targets/` declare, each with its own flags (`evidence/c_audit/c_audit_with_targets.txt`). The two analysers cover `target/` only, and the small diagnostic programs in `evidence/h2_deps/` are not part of the audit.
 - Target-side C unit tests are few (`scripts/run_c_unit_tests.sh` runs three, and `host/tests/test_c_hygiene.py` compiles the number parser with the host compiler). The supervisor and motor logic are exercised through campaigns on the VM, not unit tests.
 - Mutation testing of the C code covered five supervisor mutants; the lease, heartbeat-frame and parse paths have none (`evidence/redteam_review.md`).
 - `scripts/build.sh` builds the motor, navigation, injector, supervisor and simulator programs; the campaign programs are built by `host/supervised_campaign.py`.

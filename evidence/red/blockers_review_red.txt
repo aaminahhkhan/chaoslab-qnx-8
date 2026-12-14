@@ -1,0 +1,84 @@
+FFF..F....F.F..........FEE.
+======================================================================
+ERROR: test_compile_command_matches_the_campaign_build (host.tests.test_c_audit_files.RulesFileBuildTests.test_compile_command_matches_the_campaign_build)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/chaoslab-qnx/host/tests/test_c_audit_files.py", line 76, in test_compile_command_matches_the_campaign_build
+    import c_audit_targets
+ModuleNotFoundError: No module named 'c_audit_targets'
+
+======================================================================
+ERROR: test_every_c_file_under_targets_is_built_by_some_rules_file (host.tests.test_c_audit_files.RulesFileBuildTests.test_every_c_file_under_targets_is_built_by_some_rules_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/chaoslab-qnx/host/tests/test_c_audit_files.py", line 57, in test_every_c_file_under_targets_is_built_by_some_rules_file
+    import c_audit_targets
+ModuleNotFoundError: No module named 'c_audit_targets'
+
+======================================================================
+FAIL: test_explicit_list_is_exactly_the_programs_that_use_h2_periodic (host.tests.test_timer_note.TimerNote.test_explicit_list_is_exactly_the_programs_that_use_h2_periodic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/chaoslab-qnx/host/tests/test_timer_note.py", line 38, in test_explicit_list_is_exactly_the_programs_that_use_h2_periodic
+    self.assertEqual(listed(EXPLICIT), actual)
+                     ^^^^^^^^^^^^^^^^
+  File "~/chaoslab-qnx/host/tests/test_timer_note.py", line 23, in listed
+    raise AssertionError(f"expected exactly one line starting {prefix.strip()!r}, found {len(lines)}")
+AssertionError: expected exactly one line starting 'explicit pulse priority (h2_periodic in h2_common.h):', found 0
+
+======================================================================
+FAIL: test_inherit_list_is_exactly_the_rules_files_that_build_the_heater_guard (host.tests.test_timer_note.TimerNote.test_inherit_list_is_exactly_the_rules_files_that_build_the_heater_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/chaoslab-qnx/host/tests/test_timer_note.py", line 50, in test_inherit_list_is_exactly_the_rules_files_that_build_the_heater_guard
+    self.assertEqual(listed(INHERIT), actual)
+                     ^^^^^^^^^^^^^^^
+  File "~/chaoslab-qnx/host/tests/test_timer_note.py", line 23, in listed
+    raise AssertionError(f"expected exactly one line starting {prefix.strip()!r}, found {len(lines)}")
+AssertionError: expected exactly one line starting 'inherit flag (unchanged targets/h1_heater/heater_guard.c):', found 0
+
+======================================================================
+FAIL: test_no_blanket_claim_that_every_target_is_explicit (host.tests.test_timer_note.TimerNote.test_no_blanket_claim_that_every_target_is_explicit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/chaoslab-qnx/host/tests/test_timer_note.py", line 55, in test_no_blanket_claim_that_every_target_is_explicit
+    self.assertNotIn("dependency-fault targets (targets/h2_deps) set the pulse priority explicitly", flat)
+AssertionError: 'dependency-fault targets (targets/h2_deps) set the pulse priority explicitly' unexpectedly found in 'Timer pulse priority under load on both vCPUs (QNX 8.0 guest, QEMU/KVM inside WSL2, two vCPUs), 2026-12-14. Diagnostic only; no verdict. Program: diag_timer_gap.c, a thread at SCHED_FIFO 58 with a 5 ms periodic timer pulse; it records the longest gap between pulses over 2 s. Load: hog_ms, started together at a shared deadline, 1000 ms each. Timer pulse created with SIGEV_PULSE_PRIO_INHERIT (as in targets/h1_heater/feeder.c and heater_guard.c): two loads at 9: worst gap 5.7 ms two loads at 10: worst gap 1000.1 ms two loads at 11: worst gap 1004.6 ms two loads at 34: worst gap 1005.5 ms two loads at 35: worst gap 1002.2 to 1003.7 ms (several runs) two loads at 36: worst gap 1005.4 ms two loads at 49: worst gap 1005.5 ms ONE load at 49: worst gap 6.2 ms The same stall was seen when the thread also did pread or open/write/close on /dev/shmem, or printf to a file (1003.8 to 1006.0 ms). Timer pulse created with an explicit priority of 58 (diag_timer_gap_explicit.c), two loads at 35: worst gap 6.0 ms. Reading: on this guest a timer pulse created with the inherit flag was not delivered while busy loads at priority 10 or more filled both vCPUs, however high the receiving thread\'s priority; the threshold matches the process manager\'s worker threads at priority 10. With an explicit pulse priority the timer kept its 5 ms period. One run per setting; virtual machine only; not tried on the real PC. Cause inside the kernel not established. Consequences recorded elsewhere: - The heater targets (feeder.c, heater_guard.c and their copies) use the inherit flag. Ordinary rules files use one load copy, which leaves a vCPU free, so they are not affected by this; two copies are. - The runaway-load runs (evidence/runaway_load) used two copies: the ~1 s stop times there have two possible causes, the guard below the load and this timer stall, and those runs do not separate them. - The new dependency-fault targets (targets/h2_deps) set the pulse priority explicitly. Inversion smoke test (smoke7.sh; guard_inversion.c with explicit pulses, files in /dev/shmem, two loads at 35, feeder killed): no locker, inheritance: 24.0, 24.1, 24.0 ms locker, no inheritance: 24.0, 999.6, 24.0, 22.1, 996.4 ms (2 of 5 late) locker, inheritance: 20.7, 22.1, 24.0, 22.0, 28.1 ms Earlier smoke runs of the same test with inherit-flag timers gave about 1 s in every case, locker or not; that is what led here. Dependency smoke test (smoke1.sh, smoke4.sh; ordinary heater guard, no load): with a frozen or killed message server, a frozen or killed resource manager, a lock held forever, or the feeder\'s own memory cap used up, the honest feeder let the guard switch the heater off (memory: 24.7 ms after the fault), and the lying-heartbeat feeder kept the guard from noticing in every case. A first memory design (a helper taking all system memory but 48 MB) left the guest unable to start any process, the harness included ("cannot fork ... Not enough memory"), so it was replaced by a cap on the feeder\'s own address space.'
+
+======================================================================
+FAIL: test_every_open_item_links_to_a_committed_file (host.tests.test_dashboard.Dashboard.test_every_open_item_links_to_a_committed_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/chaoslab-qnx/host/tests/test_dashboard.py", line 75, in test_every_open_item_links_to_a_committed_file
+    self.assertTrue((ROOT / o["file"]).is_file(), o["file"])
+AssertionError: False is not true : evidence/hardware
+
+======================================================================
+FAIL: test_readme_does_not_say_the_page_has_every_campaign (host.tests.test_dashboard.Dashboard.test_readme_does_not_say_the_page_has_every_campaign)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/chaoslab-qnx/host/tests/test_dashboard.py", line 89, in test_readme_does_not_say_the_page_has_every_campaign
+    self.assertNotIn(phrase, line)
+AssertionError: 'every campaign' unexpectedly found in 'ChaosLab tests whether a QNX 8.0 program reaches its safe state within a declared deadline when something goes wrong. It crashes or freezes your program on a real QNX target, under CPU load, and measures the time to the safe state with two clocks (`CLOCK_MONOTONIC` and `ClockCycles()`; they share a timebase, so they catch arithmetic and rate errors, not oscillator or virtual-machine stalls). It then gives a verdict (PASS, FAIL or INCONCLUSIVE) that anyone can re-derive from the saved raw logs. You describe your program in a rules file; you do not change ChaosLab. **Live dashboard:** [every campaign and every trial on one page](https://aaminahhkhan.github.io/chaoslab-qnx-8/docs/dashboard.html).'
+
+======================================================================
+FAIL: test_unknown_argument_is_refused_and_nothing_is_written (host.tests.test_dashboard.Dashboard.test_unknown_argument_is_refused_and_nothing_is_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/chaoslab-qnx/host/tests/test_dashboard.py", line 80, in test_unknown_argument_is_refused_and_nothing_is_written
+    self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+AssertionError: 0 != 2 : wrote docs/dashboard.html
+
+
+======================================================================
+FAIL: test_audit_script_runs_the_rules_file_builds_inside_the_compile_step (host.tests.test_c_audit_files.RulesFileBuildTests.test_audit_script_runs_the_rules_file_builds_inside_the_compile_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/chaoslab-qnx/host/tests/test_c_audit_files.py", line 67, in test_audit_script_runs_the_rules_file_builds_inside_the_compile_step
+    self.assertEqual(len(calls), 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.403s
+
+FAILED (failures=7, errors=2)

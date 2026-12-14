@@ -1,0 +1,7 @@
+# scripts/c_audit.sh run of 2026-12-14T10:24Z, QNX SDP 8.0 qcc, both variants in host/guest_config.py; exit 0
+compiled 88 file/architecture pairs with -Wall -Wextra -Werror
+compiled 94 rules-file program/architecture pairs with -Wall -Wextra -Werror (47 programs from 18 rules files)
+cppcheck: ran (findings are compared with the baseline below)
+clang-tidy: ran (findings are compared with the baseline below)
+findings=84 baselined=84 new=0 stale=0 open=0
+C audit clean

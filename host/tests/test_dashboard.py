@@ -69,6 +69,26 @@ class Dashboard(unittest.TestCase):
         dots = len(re.findall(r'<circle class="t ', self.html))
         self.assertEqual(dots, sum(len(b["points"]) for c in self.data["campaigns"] for b in c["builds"].values()))
 
+    def test_every_open_item_links_to_a_committed_file(self):
+        # a folder link is a 404 on the static site, so each open item must name one file
+        for o in self.data["open"]:
+            self.assertTrue((ROOT / o["file"]).is_file(), o["file"])
+
+    def test_unknown_argument_is_refused_and_nothing_is_written(self):
+        before = (ROOT / "docs" / "dashboard.html").stat().st_mtime_ns
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "dashboard.py"), "--help"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertEqual((ROOT / "docs" / "dashboard.html").stat().st_mtime_ns, before)
+
+    def test_readme_does_not_say_the_page_has_every_campaign(self):
+        # the page shows the completed virtual-machine campaigns only: no real-PC runs, no blind target, no cut-short runs
+        lines = [l for l in (ROOT / "README.md").read_text().splitlines() if "dashboard" in l]
+        self.assertGreaterEqual(len(lines), 2)
+        for line in lines:
+            for phrase in ("every campaign", "All campaigns", "all campaigns"):
+                self.assertNotIn(phrase, line)
+            self.assertIn("virtual-machine", line)
+
     def test_committed_page_is_up_to_date(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "dashboard.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

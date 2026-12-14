@@ -15,8 +15,9 @@
   ],
   "open": [
     {"text": "Guest kernel panics cut short the seed-6 soak repeat and both runaway-load runs: no verdict.", "file": "evidence/runaway_load/fixed_summary.txt"},
-    {"text": "Memory-leak honest build: a start-up false trip before the fault, cause not established.", "file": "evidence/h2_deps/mem_investigation.txt"},
-    {"text": "Real PC runs had false trips.", "file": "evidence/hardware"},
+    {"text": "Memory-leak honest build: one late stop and one start-up false trip before the fault, cause not established.", "file": "evidence/h2_deps/mem_investigation.txt"},
+    {"text": "Real PC heater runs had false trips with the beat file on the USB stick and none with it in memory; the stick cause is probable, not proven.", "file": "evidence/hardware/HP_REAL_HARDWARE.md"},
+    {"text": "Not on this page: the real PC runs and the blind target (their results are in the README), and the runs cut short with no verdict.", "file": "README.md"},
     {"text": "Not done: ARM board, measurement at a real output pin, pinned host CPUs, a real interrupt storm.", "file": "docs/known_gaps.md"}
   ]
 }
