@@ -1,0 +1,7 @@
+Red: GitHub CI run 2 (commit d6fdd22), host job, step "Host test suite", Ran 689 tests, FAILED (failures=1, errors=1).
+ERROR: test_png_is_written (test_timeline.RenderTests.test_png_is_written)
+  host/timeline.py line 218, in render_png: import matplotlib -> ModuleNotFoundError: No module named 'matplotlib'
+FAIL: test_counterexample_and_timeline_commands (test_timeline.CliTests.test_counterexample_and_timeline_commands)
+  AssertionError: False is not true : timeline.png
+Cause: the CI runner has no matplotlib (optional, PNG charts only); the tests need it. Passed on the local machine, where it is installed.
+Fix: the workflow installs matplotlib before the suite, so these two tests run on CI instead of being skipped.

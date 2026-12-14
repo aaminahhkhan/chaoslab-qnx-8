@@ -3,94 +3,95 @@ Red-before-green evidence. Each file here is output captured before the matching
 was not saved, it is listed under "Not kept".
 
 Files:
-  a2_ledger_trust_red.txt
-  a3_compare_replay_red.txt
-  a5_supersede_red.txt
-  a6_overhead_script_red.txt
-  a6b_stale_drain_log_red.txt
-  a7_out_dir_red.txt
-  audit_fix1_uncovered_fault_and_all_na_red.txt
-  audit_fix2_min_trials_red.txt
-  build_config_red.txt
-  c2_c8_red.txt
-  c6_c9_host_red.txt
-  c6_recorder_nodump_red.txt
-  c9_watch_args_red.txt
-  c_audit_analysers_first_run.txt
-  c_audit_compare_red.txt
-  c_audit_red.txt
-  c_fuzz_mutant_red.txt
-  c_mutation_check_red.txt
-  ci_no_sdk_red.txt
-  ci_red.txt
-  clock_rate_check_literal_red.txt
-  clock_rate_check_red.txt
-  compare_targets_nolimits_red.txt
-  compare_targets_red.txt
-  default_cases_red.txt
-  determinism_red.txt
-  figures_red.txt
-  full_suite_name_clash_red.txt
-  fuzz_verdict_red.txt
-  guest_config_red.txt
-  h1_exit_variant_red.txt
-  h1_shm_target_red.txt
-  h1_stall_analysis_red.txt
-  hardware_inherited_socket_red.txt
-  hardware_report_line_red.txt
-  hardware_target_red.txt
-  hp_clock_correction_red.txt
-  hp_docs_red.txt
-  hp_image_internal_disk_red.txt
-  hp_mount_readonly_red.txt
-  hp_netcheck_red.txt
-  hp_reach_check_red.txt
-  hp_static_fallback_red.txt
-  hp_wrapper_first_try_red.txt
-  inject_args_red.txt
-  internal_codes_red.txt
-  ledger_hash_required_red.txt
-  liveweb_red.txt
-  machine_paths_red.txt
-  mutation_copy_red.txt
-  overhead_error_detail_red.txt
-  overhead_slice_red.txt
-  priority_claims_red.txt
-  probe_summary_red.txt
-  public_wording_red.txt
-  qualified_fix_red.txt
-  readme_first_screen_red.txt
-  readme_legacy_link_red.txt
-  readme_red.txt
-  redteam_check_red.txt
-  rehearsal_gaps_red.txt
-  robustness_orphans_red.txt
-  robustness_part3_red.txt
-  robustness_reboot_proof_red.txt
-  robustness_reboot_script_red.txt
-  robustness_red.txt
-  robustness_settle_red.txt
-  robustness_sigint_launch_red.txt
-  rules_init_red.txt
-  run_folder_argument_red.txt
-  s1_red_rerun_from_ff697bd.txt
-  s4_liveview_red.txt
-  s6_blackbox_red.txt
-  s6_loader_red.txt
-  scratch_leak_red.txt
-  shell_scripts_fail_closed_red.txt
-  sigint_outer_red.txt
-  sigint_red.txt
-  soak_summary_red.txt
-  stale_claims_red.txt
-  summary_page_red.txt
-  supervisor_mutants_red.txt
-  test_import_path_red.txt
-  unfinished_campaign_red.txt
-  view_exit_code_red.txt
-  viewer_red.txt
-  withdrawn_clock_claim_red.txt
-  wording_guard_red.txt
+a2_ledger_trust_red.txt
+a3_compare_replay_red.txt
+a5_supersede_red.txt
+a6_overhead_script_red.txt
+a6b_stale_drain_log_red.txt
+a7_out_dir_red.txt
+audit_fix1_uncovered_fault_and_all_na_red.txt
+audit_fix2_min_trials_red.txt
+build_config_red.txt
+c2_c8_red.txt
+c6_c9_host_red.txt
+c6_recorder_nodump_red.txt
+c9_watch_args_red.txt
+c_audit_analysers_first_run.txt
+c_audit_compare_red.txt
+c_audit_red.txt
+c_fuzz_mutant_red.txt
+c_mutation_check_red.txt
+ci_matplotlib_red.txt
+ci_no_sdk_red.txt
+ci_red.txt
+clock_rate_check_literal_red.txt
+clock_rate_check_red.txt
+compare_targets_nolimits_red.txt
+compare_targets_red.txt
+default_cases_red.txt
+determinism_red.txt
+figures_red.txt
+full_suite_name_clash_red.txt
+fuzz_verdict_red.txt
+guest_config_red.txt
+h1_exit_variant_red.txt
+h1_shm_target_red.txt
+h1_stall_analysis_red.txt
+hardware_inherited_socket_red.txt
+hardware_report_line_red.txt
+hardware_target_red.txt
+hp_clock_correction_red.txt
+hp_docs_red.txt
+hp_image_internal_disk_red.txt
+hp_mount_readonly_red.txt
+hp_netcheck_red.txt
+hp_reach_check_red.txt
+hp_static_fallback_red.txt
+hp_wrapper_first_try_red.txt
+inject_args_red.txt
+internal_codes_red.txt
+ledger_hash_required_red.txt
+liveweb_red.txt
+machine_paths_red.txt
+mutation_copy_red.txt
+overhead_error_detail_red.txt
+overhead_slice_red.txt
+priority_claims_red.txt
+probe_summary_red.txt
+public_wording_red.txt
+qualified_fix_red.txt
+readme_first_screen_red.txt
+readme_legacy_link_red.txt
+readme_red.txt
+redteam_check_red.txt
+rehearsal_gaps_red.txt
+robustness_orphans_red.txt
+robustness_part3_red.txt
+robustness_reboot_proof_red.txt
+robustness_reboot_script_red.txt
+robustness_red.txt
+robustness_settle_red.txt
+robustness_sigint_launch_red.txt
+rules_init_red.txt
+run_folder_argument_red.txt
+s1_red_rerun_from_ff697bd.txt
+s4_liveview_red.txt
+s6_blackbox_red.txt
+s6_loader_red.txt
+scratch_leak_red.txt
+shell_scripts_fail_closed_red.txt
+sigint_outer_red.txt
+sigint_red.txt
+soak_summary_red.txt
+stale_claims_red.txt
+summary_page_red.txt
+supervisor_mutants_red.txt
+test_import_path_red.txt
+unfinished_campaign_red.txt
+view_exit_code_red.txt
+viewer_red.txt
+withdrawn_clock_claim_red.txt
+wording_guard_red.txt
 
 Notes on how some red outputs were made:
   - viewer_red.txt, ci_red.txt, readme_first_screen_red.txt, redteam_check_red.txt: the check was run against a

@@ -8,6 +8,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install matplotlib (only the PNG chart tests need it)
+        run: python3 -m pip install matplotlib
       - name: Host test suite (no guest, no QNX SDK)
         run: |
           cd host
