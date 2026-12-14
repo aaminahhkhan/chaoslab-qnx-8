@@ -135,6 +135,7 @@ def render(data):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChaosLab evidence dashboard</title>
+<meta name="claude:search" content="A results dashboard for a fault-injection test tool for real-time programs. It lists each test campaign with pass and fail counts for a deliberately broken build and an honest build, and plots every trial as a dot against its time limit. Light and dark, tables and strip charts.">
 <style>
 :root{{--bg:#f6f7f9;--card:#fff;--ink:#1c2330;--mute:#5d6878;--line:#e3e7ee;--pass:#1f8a4c;--fail:#c2362f;--inc:#b7791f;--lim:#3b5bdb}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#11151c;--card:#1a2029;--ink:#e6e9ef;--mute:#9aa5b5;--line:#2a323e;--pass:#3fb873;--fail:#ef6a62;--inc:#e0a43a;--lim:#7b93ff}}}}
