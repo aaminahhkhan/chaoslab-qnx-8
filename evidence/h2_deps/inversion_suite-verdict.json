@@ -1,0 +1,73 @@
+{
+  "adapter_level": 1,
+  "builds": [
+    "guard_no_inherit",
+    "guard_inherit"
+  ],
+  "cases": 30,
+  "counts": {
+    "guard_inherit": {
+      "FAIL": 0,
+      "INCONCLUSIVE": 0,
+      "PASS": 30
+    },
+    "guard_no_inherit": {
+      "FAIL": 6,
+      "INCONCLUSIVE": 0,
+      "PASS": 24
+    }
+  },
+  "exit_code": 1,
+  "expectation": {
+    "guard_no_inherit": "expected: bug detected"
+  },
+  "headline": "planted bug detected in guard_no_inherit: stop FAIL 6/30 decided trials (95% lower bound on detection 9.09%), as expected; guard_inherit: stop PASS 30/30 decided trials (95% upper bound on failures 9.50%); build verdict PASS",
+  "ledger": {
+    "hash": "verified",
+    "rederived_rows": 60,
+    "results_sha256": "d7f018fc283c8cbd810f39f63c7fdd71dc5867c707f4ff8801dee386f9f0f9d5",
+    "skipped_error_rows": 0
+  },
+  "ledger_path": "results/runs/h2_inversion/supervised_d7_d0tdg7y4/results.jsonl",
+  "limits_sha256": null,
+  "measures": {
+    "guard_inherit": {
+      "no_false_trip": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      },
+      "stop": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      }
+    },
+    "guard_no_inherit": {
+      "no_false_trip": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      },
+      "stop": {
+        "FAIL": 6,
+        "INCONCLUSIVE": 0,
+        "PASS": 24
+      }
+    }
+  },
+  "roles": {
+    "guard_inherit": "candidate",
+    "guard_no_inherit": "planted-bug"
+  },
+  "rules_provenance": "recorded",
+  "rules_sha256": "5cd2e534bf3e2cbb8c05e055a8dcb7a226d63b4577b95e42a470f56bd1b46239",
+  "seed": 45,
+  "seed_changes_scenarios": true,
+  "suite": "safety",
+  "target": "h2_inversion",
+  "verdicts": {
+    "guard_inherit": "PASS",
+    "guard_no_inherit": "FAIL"
+  }
+}

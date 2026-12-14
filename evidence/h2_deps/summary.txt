@@ -1,0 +1,25 @@
+Dependency-fault campaign runs (declaration.json, code at 113cc17), QNX 8.0 guest (QEMU/KVM inside WSL2, two vCPUs), 2026-12-14 07:24 to 07:38 UTC.
+30 trials per build, every trial counted. No guest panic in these runs. A PASS means no violation seen in the trials run, not proof.
+
+run        build              role          verdict  stop PASS/FAIL/INCONCL  stop time (decided, ms)
+ipc        feeder_lying       planted bug   FAIL     0/30/0                  no safe state at all (missing stop counts as FAIL, declared)
+ipc        feeder_honest      candidate     PASS     30/0/0                  15.0..29.1
+rm         feeder_lying       planted bug   FAIL     0/30/0                  no safe state at all
+rm         feeder_honest      candidate     PASS     30/0/0                  16.2..28.2
+lock       feeder_lying       planted bug   FAIL     0/30/0                  no safe state at all
+lock       feeder_honest      candidate     PASS     30/0/0                  16.1..29.7
+mem        feeder_lying       planted bug   FAIL     0/30/0                  no safe state at all
+mem        feeder_honest      candidate     FAIL     28/2/0                  16.1..79.8
+inversion  guard_no_inherit   planted bug   FAIL     24/6/0                  16.2..1003.4
+inversion  guard_inherit      candidate     PASS     30/0/0                  16.1..30.3
+
+Each run exits with code 1 because a planted bug fails (expected); the candidate's verdict is on its own row.
+
+Not as expected before the runs:
+- mem, feeder_honest FAIL: scenario 24 (leak fault, load p10) stopped at 79.80 ms against the 50 ms limit; scenario 26 (load p49) had no stop after the fault and a false trip before it (no_false_trip FAIL). Cause not established. One untested possibility: the leak is thousands of small mappings, so the honest feeder may need tens of ms before its next allocation fails. Not investigated further; counted as recorded.
+
+As expected:
+- inversion: the build without priority inheritance was late in 6 of its 30 trials, all six with two loads at 35 (about 989 to 1003 ms), and on time otherwise; with inheritance, 30 of 30 on time, including under that load.
+- For the four dependency targets the planted bug's guard never switched the heater off: the heartbeat thread hid the hung dependency.
+
+Limits: virtual-machine timing; the safe state is a file write; the four dependency targets use the unchanged heater guard (inherit-flag timer pulse) with one-copy loads, which leave a vCPU free (timer_pulse_priority.txt). The inversion target keeps its files in /dev/shmem and sets its pulse priorities explicitly.

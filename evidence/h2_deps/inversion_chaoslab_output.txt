@@ -1,0 +1,8 @@
+QNX_HOST=~/qnx800/host/linux/x86_64
+QNX_TARGET=~/qnx800/target/qnx
+MAKEFLAGS=-I~/qnx800/target/qnx/usr/include
+~/chaoslab-wt/results/runs/h2_inversion/supervised_d7_d0tdg7y4
+guard_no_inherit FAIL         (expected: bug detected) PASS=24 FAIL=6 INCONCLUSIVE=0
+guard_inherit PASS         PASS=30 FAIL=0 INCONCLUSIVE=0
+headline: planted bug detected in guard_no_inherit: stop FAIL 6/30 decided trials (95% lower bound on detection 9.09%), as expected; guard_inherit: stop PASS 30/30 decided trials (95% upper bound on failures 9.50%); build verdict PASS
+exit code 1  (rules file sha256 5cd2e534bf3e…)

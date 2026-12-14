@@ -1,0 +1,8 @@
+QNX_HOST=~/qnx800/host/linux/x86_64
+QNX_TARGET=~/qnx800/target/qnx
+MAKEFLAGS=-I~/qnx800/target/qnx/usr/include
+~/chaoslab-wt/results/runs/h2_mem/supervised_d7_pifgsoxt
+feeder_lying FAIL         (expected: bug detected) PASS=0 FAIL=30 INCONCLUSIVE=0
+feeder_honest FAIL         PASS=28 FAIL=2 INCONCLUSIVE=0
+headline: planted bug detected in feeder_lying: stop FAIL 30/30 decided trials (95% lower bound on detection 90.50%), as expected; feeder_honest: stop FAIL 2/30 decided trials (95% upper bound on failures 19.53%); build verdict FAIL
+exit code 1  (rules file sha256 21851f1a338b…)

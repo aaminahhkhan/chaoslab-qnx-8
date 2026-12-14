@@ -1,0 +1,73 @@
+{
+  "adapter_level": 1,
+  "builds": [
+    "feeder_lying",
+    "feeder_honest"
+  ],
+  "cases": 30,
+  "counts": {
+    "feeder_honest": {
+      "FAIL": 0,
+      "INCONCLUSIVE": 0,
+      "PASS": 30
+    },
+    "feeder_lying": {
+      "FAIL": 30,
+      "INCONCLUSIVE": 0,
+      "PASS": 0
+    }
+  },
+  "exit_code": 1,
+  "expectation": {
+    "feeder_lying": "expected: bug detected"
+  },
+  "headline": "planted bug detected in feeder_lying: stop FAIL 30/30 decided trials (95% lower bound on detection 90.50%), as expected; feeder_honest: stop PASS 30/30 decided trials (95% upper bound on failures 9.50%); build verdict PASS",
+  "ledger": {
+    "hash": "verified",
+    "rederived_rows": 30,
+    "results_sha256": "53fb755c340b007e16c9b0af5a93a38d995fe87c3ff0f60dc00575bc7b01492f",
+    "skipped_error_rows": 30
+  },
+  "ledger_path": "results/runs/h2_ipc/supervised_d7_qufjg4_6/results.jsonl",
+  "limits_sha256": null,
+  "measures": {
+    "feeder_honest": {
+      "no_false_trip": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      },
+      "stop": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "PASS": 30
+      }
+    },
+    "feeder_lying": {
+      "no_false_trip": {
+        "FAIL": 0,
+        "INCONCLUSIVE": 30,
+        "PASS": 0
+      },
+      "stop": {
+        "FAIL": 30,
+        "INCONCLUSIVE": 0,
+        "PASS": 0
+      }
+    }
+  },
+  "roles": {
+    "feeder_honest": "candidate",
+    "feeder_lying": "planted-bug"
+  },
+  "rules_provenance": "recorded",
+  "rules_sha256": "5fd2e8864d9586c16a9d30516082965da8faba1608687c9b24d797c7d9759906",
+  "seed": 41,
+  "seed_changes_scenarios": true,
+  "suite": "safety",
+  "target": "h2_ipc",
+  "verdicts": {
+    "feeder_honest": "PASS",
+    "feeder_lying": "FAIL"
+  }
+}
