@@ -49,7 +49,7 @@ python3 -m unittest discover -s host/tests
 | VM soak, heater | detected 400 of 400 | false-tripped once in 400; repeat 5 failing in 400; second repeat has no verdict |
 | Blind target | failed 27 of 60 | passed 60 of 60 |
 
-**Where to look.** What is not built, and known weaknesses in the C code: [docs/known_gaps.md](docs/known_gaps.md). The idea and a worked use case: [docs/use_case_actuator.md](docs/use_case_actuator.md) and [docs/impact-case.md](docs/impact-case.md). Why a verdict can be trusted, and what it does not mean: [docs/why-trust-these-results.md](docs/why-trust-these-results.md). One-page summary with a table that ties each number to its file: [docs/summary.md](docs/summary.md). The limits and an attack on the project's own claims: `evidence/redteam_review.md`. Index of the evidence folders: [evidence/README.md](evidence/README.md).
+**Where to look.** All campaigns on one page, every trial plotted, generated from the committed evidence by `scripts/dashboard.py`: [docs/dashboard.html](docs/dashboard.html). What is not built, and known weaknesses in the C code: [docs/known_gaps.md](docs/known_gaps.md). The idea and a worked use case: [docs/use_case_actuator.md](docs/use_case_actuator.md) and [docs/impact-case.md](docs/impact-case.md). Why a verdict can be trusted, and what it does not mean: [docs/why-trust-these-results.md](docs/why-trust-these-results.md). One-page summary with a table that ties each number to its file: [docs/summary.md](docs/summary.md). The limits and an attack on the project's own claims: `evidence/redteam_review.md`. Index of the evidence folders: [evidence/README.md](evidence/README.md).
 
 ## What was measured
 

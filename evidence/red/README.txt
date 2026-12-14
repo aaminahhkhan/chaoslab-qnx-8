@@ -29,6 +29,7 @@ clock_rate_check_literal_red.txt
 clock_rate_check_red.txt
 compare_targets_nolimits_red.txt
 compare_targets_red.txt
+dashboard_red.txt
 default_cases_red.txt
 determinism_red.txt
 figures_red.txt

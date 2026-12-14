@@ -1,0 +1,22 @@
+{
+  "about": "Campaigns shown by scripts/dashboard.py. Each entry names the committed files; every number on the page is computed from them.",
+  "campaigns": [
+    {"title": "Nav/motor reference, repeat",        "dir": "evidence/navmotor_repeat", "verdict": "suite-verdict.json", "results": "results.jsonl.gz", "rules": "targets/navmotor.toml"},
+    {"title": "Heater soak, seed 5",               "dir": "evidence/soak", "verdict": "suite-verdict.json", "results": "results.jsonl.gz", "rules": "targets/h1_heater/h1_heater.toml"},
+    {"title": "Heater soak, repeat A",             "dir": "evidence/soak", "verdict": "repeat_a_suite-verdict.json", "results": "repeat_a_results.jsonl.gz", "rules": "targets/h1_heater/h1_heater.toml"},
+    {"title": "Hung message server",               "dir": "evidence/h2_deps", "verdict": "ipc_suite-verdict.json", "results": "ipc_results.jsonl.gz", "rules": "targets/h2_deps/h2_ipc.toml"},
+    {"title": "Stuck resource manager",            "dir": "evidence/h2_deps", "verdict": "rm_suite-verdict.json", "results": "rm_results.jsonl.gz", "rules": "targets/h2_deps/h2_rm.toml"},
+    {"title": "Lock held forever",                 "dir": "evidence/h2_deps", "verdict": "lock_suite-verdict.json", "results": "lock_results.jsonl.gz", "rules": "targets/h2_deps/h2_lock.toml"},
+    {"title": "Memory leak to the process cap",    "dir": "evidence/h2_deps", "verdict": "mem_suite-verdict.json", "results": "mem_results.jsonl.gz", "rules": "targets/h2_deps/h2_mem.toml"},
+    {"title": "Memory leak, cap taken at start",   "dir": "evidence/h2_deps", "verdict": "mem_preleak_suite-verdict.json", "results": "mem_preleak_results.jsonl.gz", "rules": "targets/h2_deps/h2_mem_preleak.toml"},
+    {"title": "Priority inversion",                "dir": "evidence/h2_deps", "verdict": "inversion_suite-verdict.json", "results": "inversion_results.jsonl.gz", "rules": "targets/h2_deps/h2_inversion.toml"},
+    {"title": "Wall-clock step",                   "dir": "evidence/h2_deps", "verdict": "clockstep_suite-verdict.json", "results": "clockstep_results.jsonl.gz", "rules": "targets/h2_deps/h2_clockstep.toml"},
+    {"title": "Short heartbeat gap",               "dir": "evidence/h2_deps", "verdict": "lostbeat_suite-verdict.json", "results": "lostbeat_results.jsonl.gz", "rules": "targets/h2_deps/h2_lostbeat.toml"}
+  ],
+  "open": [
+    {"text": "Guest kernel panics cut short the seed-6 soak repeat and both runaway-load runs: no verdict.", "file": "evidence/runaway_load/fixed_summary.txt"},
+    {"text": "Memory-leak honest build: a start-up false trip before the fault, cause not established.", "file": "evidence/h2_deps/mem_investigation.txt"},
+    {"text": "Real PC runs had false trips.", "file": "evidence/hardware"},
+    {"text": "Not done: ARM board, measurement at a real output pin, pinned host CPUs, a real interrupt storm.", "file": "docs/known_gaps.md"}
+  ]
+}
