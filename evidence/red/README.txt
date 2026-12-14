@@ -29,6 +29,7 @@ Files:
   compare_targets_red.txt
   default_cases_red.txt
   determinism_red.txt
+  figures_red.txt
   full_suite_name_clash_red.txt
   fuzz_verdict_red.txt
   guest_config_red.txt

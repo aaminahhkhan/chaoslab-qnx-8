@@ -1,0 +1,5 @@
+# Red: no figures module existed (tests written first):
+ERROR: test_figures (unittest.loader._FailedTest.test_figures)
+ModuleNotFoundError: No module named 'figures'
+Ran 1 test in 0.000s
+FAILED (errors=1)

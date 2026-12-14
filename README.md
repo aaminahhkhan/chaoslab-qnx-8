@@ -31,6 +31,18 @@ Counts and their sources. A PASS means no violation was seen in the trials run, 
 - **The PC's clock** was checked against the PC's own real-time clock chip and agrees with it to within about 0.3 percent, so times printed from the PC can be read as real time to within that. An earlier probe seemed to show the PC clock running slow; that was wrong, because the laptop's own monotonic clock, used as the reference, runs about 6 percent fast. The laptop's clock is not used for any verdict. Its effect on the VM's timing is not measured, so VM times keep the caveat in "Honest limits".
 - **Long VM soak** (`evidence/soak/summary.txt`), 800 heater trials: the planted bug was detected 400 of 400, and the fixed build false-tripped once in 400 (cause not established). A repeat with the same seed on the same VM had 5 failing fixed-build trials in 400 (2 late stops and 3 false trips; cause not established; `evidence/soak/repeat_a_summary.txt`). A second repeat (seed 6) was cut short by a guest kernel panic twice, at the same place in the kernel's process manager while a trial's feeder was starting, with no verdict (`evidence/soak/repeat_b_guest_crash.txt`, `evidence/soak/repeat_b2_guest_crash.txt`). So the VM soak shows the fixed heater build is not clean on this VM.
 
+### Figures
+
+![How a verdict is made](docs/figures/how_it_works.svg)
+
+![Trials with a failure in each run, virtual machine and real PC](docs/figures/failures_by_run.svg)
+
+*Failed trials of the fixed build and planted bugs caught, per run, with the sample size on every row. Blue rows are the virtual machine, orange rows the real PC. Redrawn from the saved ledgers by `host/figures.py`; the numbers are in `docs/figures/figure_data.json`.*
+
+![Stop latency per trial against the 50 ms limit](docs/figures/stop_latency.svg)
+
+*Every trial's stop time, with late trials shown rather than trimmed (virtual machine in blue, real PC in orange; the virtual machine's timing has the limits stated above).*
+
 ## Test your own process in ten steps
 
 No QNX needed to check a saved run: `./chaoslab view evidence/bundle/h1_bundle.tar --text` verifies and prints it, and `./chaoslab view evidence/blind/blind_bundle.tar --text` does the same for the blind target.
