@@ -1,14 +1,14 @@
 Commit hashes quoted in the evidence files refer to the working history before it was squashed into fewer commits.
 Each line maps a quoted hash to the commit that now contains that change. A squashed commit also holds up to two neighbouring original commits, so its tree can include a little more than the quoted one.
 
-3341998  ->  dcb355c
-5a1ee1d  ->  086d3bc
-5cffd91  ->  c838779
-6dd13fb  ->  f2e816a
-9f40d22  ->  4598dfa
-b64a4ff  ->  aa4ce98
-c01ad6f  ->  f2e816a
-d41d824  ->  020018e
-dc27495  ->  4d09bc7
-ed1825d  ->  c838779
-f7efa0d  ->  f7ed82f
+3341998  ->  33a6f9b
+5a1ee1d  ->  977e1e1
+5cffd91  ->  21b89b9
+6dd13fb  ->  ba0f690
+9f40d22  ->  ab7e720
+b64a4ff  ->  7cb5d65
+c01ad6f  ->  ba0f690
+d41d824  ->  5f2fd46
+dc27495  ->  bc07234
+ed1825d  ->  21b89b9
+f7efa0d  ->  9ea562a
