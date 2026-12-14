@@ -1,0 +1,13 @@
+Runaway-load fixed-build run (declaration_fixed.json): INCOMPLETE, NO VERDICT.
+Started 2026-12-14T06:50:12Z. The guest kernel panicked after 144 of 150 rows, again at ffff80000006c6fe in nto_process@1134 while a trial's feeder was starting (the sixth such panic; fixed_guest_panic_serial.txt.gz). Exit code 3. Not retried, as declared.
+Offline evaluation of the saved ledger refuses it: 'guard_fast: expected trials 0..149 exactly once, found 144 rows', exit code 3. So ChaosLab gives no verdict; the counts below are what was recorded, every row included.
+
+load   priority vs guard 30          rows  stop PASS  stop FAIL  stop INCONCLUSIVE  stop time min..max ms
+none   no load                         30         30          0                  0  19.42..28.76
+p10    1 copy at 10 (below)            24         24          0                  0  17.16..28.24
+p35    1 copy at 35 (above)            28         27          0                  1  18.10..28.28
+p35x2  2 copies at 35 (above)          37          0         37                  0  986.53..1005.44
+p49x2  2 copies at 49 (above)          25          0         25                  0  988.66..1010.50
+
+Reading (fixed build, 5 ms poll, counts of the trials run): with no load, the below-guard control or one copy above the guard, every decided trial stopped within the 50 ms limit (17 to 29 ms; one p35 trial INCONCLUSIVE). With two copies above the guard, all 62 trials missed it, stopping at about 987 to 1011 ms, at the end of the 1000 ms load. As expected before the run: a runaway task above the safety code's priority on every CPU starves it, and ChaosLab measures that. The fixed build's fast poll does not help when the guard cannot run.
+Limits: virtual-machine timing (QEMU/KVM inside WSL2, two unpinned vCPUs); the safe state is a file the guard writes; incomplete run with no verdict.
