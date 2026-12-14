@@ -1,10 +1,8 @@
 # ChaosLab
 
-ChaosLab tests whether a QNX 8.0 program reaches its safe state within a declared deadline when something goes wrong. It crashes or freezes your program on a real QNX target, under CPU load, and measures the time to the safe state with two clocks (`CLOCK_MONOTONIC` and `ClockCycles()`; they share a timebase, so they catch arithmetic and rate errors, not oscillator or virtual-machine stalls). It then gives a verdict (PASS, FAIL or INCONCLUSIVE) that anyone can re-derive from the saved raw logs. You describe your program in a rules file; you do not change ChaosLab.
+ChaosLab tests whether a QNX 8.0 program reaches its safe state within a declared deadline when something goes wrong. It crashes or freezes your program on a real QNX target, under CPU load, and measures the time to the safe state with two clocks (`CLOCK_MONOTONIC` and `ClockCycles()`; they share a timebase, so they catch arithmetic and rate errors, not oscillator or virtual-machine stalls). It then gives a verdict (PASS, FAIL or INCONCLUSIVE) that anyone can re-derive from the saved raw logs. You describe your program in a rules file; you do not change ChaosLab. **Live dashboard:** [every campaign and every trial on one page](https://aaminahhkhan.github.io/chaoslab-qnx-8/docs/dashboard.html).
 
 ![ChaosLab evidence view of a saved run: planted bug FAIL 30 of 30, fixed build PASS 30 of 30](evidence/bundle/h1_view.svg)
-
-**Live dashboard:** [every campaign and every trial on one page](https://aaminahhkhan.github.io/chaoslab-qnx-8/docs/dashboard.html), generated from the committed evidence by `scripts/dashboard.py`.
 
 **Quick check** (no QNX, no guest, no SDK needed; Python 3.11 or newer):
 
