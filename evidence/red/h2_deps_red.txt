@@ -1,0 +1,175 @@
+EEEEEE..
+======================================================================
+ERROR: test_every_program_compiles_for_both_architectures (tests.test_h2_deps.CompileWithQcc.test_every_program_compiles_for_both_architectures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 166, in load
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_ipc.toml'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_deps.py", line 98, in test_every_program_compiles_for_both_architectures
+    t = load(name)
+        ^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_deps.py", line 29, in load
+    return rules.load(H2 / name)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 168, in load
+    raise RulesError(f"cannot read rules file: {error}") from error
+rules.RulesError: cannot read rules file: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_ipc.toml'
+
+======================================================================
+ERROR: test_each_dependency_rules_file (tests.test_h2_deps.DependencyRules.test_each_dependency_rules_file) [h2_ipc.toml]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 166, in load
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_ipc.toml'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_deps.py", line 36, in test_each_dependency_rules_file
+    t = load(name)
+        ^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_deps.py", line 29, in load
+    return rules.load(H2 / name)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 168, in load
+    raise RulesError(f"cannot read rules file: {error}") from error
+rules.RulesError: cannot read rules file: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_ipc.toml'
+
+======================================================================
+ERROR: test_each_dependency_rules_file (tests.test_h2_deps.DependencyRules.test_each_dependency_rules_file) [h2_rm.toml]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 166, in load
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_rm.toml'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_deps.py", line 36, in test_each_dependency_rules_file
+    t = load(name)
+        ^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_deps.py", line 29, in load
+    return rules.load(H2 / name)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 168, in load
+    raise RulesError(f"cannot read rules file: {error}") from error
+rules.RulesError: cannot read rules file: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_rm.toml'
+
+======================================================================
+ERROR: test_each_dependency_rules_file (tests.test_h2_deps.DependencyRules.test_each_dependency_rules_file) [h2_lock.toml]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 166, in load
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_lock.toml'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_deps.py", line 36, in test_each_dependency_rules_file
+    t = load(name)
+        ^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_deps.py", line 29, in load
+    return rules.load(H2 / name)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 168, in load
+    raise RulesError(f"cannot read rules file: {error}") from error
+rules.RulesError: cannot read rules file: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_lock.toml'
+
+======================================================================
+ERROR: test_each_dependency_rules_file (tests.test_h2_deps.DependencyRules.test_each_dependency_rules_file) [h2_mem.toml]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 166, in load
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_mem.toml'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_deps.py", line 36, in test_each_dependency_rules_file
+    t = load(name)
+        ^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_deps.py", line 29, in load
+    return rules.load(H2 / name)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 168, in load
+    raise RulesError(f"cannot read rules file: {error}") from error
+rules.RulesError: cannot read rules file: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_mem.toml'
+
+======================================================================
+ERROR: test_inversion_rules_file (tests.test_h2_deps.InversionRules.test_inversion_rules_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 166, in load
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_inversion.toml'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_deps.py", line 61, in test_inversion_rules_file
+    t = load("h2_inversion.toml")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/tests/test_h2_deps.py", line 29, in load
+    return rules.load(H2 / name)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amina/chaoslab-qnx/host/rules.py", line 168, in load
+    raise RulesError(f"cannot read rules file: {error}") from error
+rules.RulesError: cannot read rules file: [Errno 2] No such file or directory: '/home/amina/chaoslab-qnx/targets/h2_deps/h2_inversion.toml'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+FAILED (errors=6)
+
+Note: the C sources in targets/h2_deps were written before these tests (a break of the tests-first rule, disclosed); this red run shows the rules files missing.

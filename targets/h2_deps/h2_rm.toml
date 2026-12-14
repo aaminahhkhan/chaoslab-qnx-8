@@ -1,0 +1,125 @@
+# Dependency fault: a resource manager (/dev/h2_sensor) the feeder reads every 10 ms. Freeze: read() never returns. Kill: it fails.
+# The guard is the unchanged heater guard (fixed 5 ms poll). The planted bug is a feeder whose heartbeat comes from its own
+# thread, so it keeps beating while its work is stuck; the candidate beats only after the dependency answered.
+schema = 1
+
+[target]
+name = "h2_rm"
+planner = "rm"
+tier_profile = "guard 58, feeder 52, rm 50"
+frozen_limits = false
+stale_files = ["/tmp/h1_beat", "/tmp/h1_safe"]
+collect = []
+report_logs = ["rm.log", "feeder.log", "guard.log", "fault.log"]
+
+[adapter]
+kind = "probe"
+format = "line"
+file = "guard.log"
+
+[[artifact]]
+id = "rm"
+source = "sensor_rm.c"
+
+[[artifact]]
+id = "guard"
+source = "../h1_heater/heater_guard.c"
+flags = ["-DPOLL_MS=5"]
+
+[[build]]
+name = "feeder_lying"
+source = "feeder_dep.c"
+flags = ["-DDEP_RM", "-DLYING_HEARTBEAT"]
+role = "planted_bug"
+detected_by = "stop"
+
+[[build]]
+name = "feeder_honest"
+source = "feeder_dep.c"
+flags = ["-DDEP_RM"]
+role = "candidate"
+
+[[step]]
+op = "start"
+id = "rm"
+exec = "rm"
+args = []
+log = "rm.log"
+ready = "^RM_READY"
+
+[[step]]
+op = "start"
+id = "feeder"
+exec = "${build}"
+args = []
+log = "feeder.log"
+ready = "^FEEDER_READY$"
+
+[[step]]
+op = "start"
+id = "guard"
+exec = "guard"
+args = []
+log = "guard.log"
+ready = "^GUARD_READY$"
+
+[[step]]
+op = "sleep"
+seconds = 0.3
+
+[[step]]
+op = "fault"
+
+[[step]]
+op = "sleep"
+seconds = 0.5
+
+[injector]
+exec = "chaoslab_inject"
+args = ["${signal}", "${planner_pid}", "${jitter_us}"]
+args_loaded = ["${signal}", "${planner_pid}", "${jitter_us}", "${deadline_ns}"]
+
+[[fault]]
+id = "freeze"
+type = "signal"
+signal = "SIGSTOP"
+
+[[fault]]
+id = "kill"
+type = "signal"
+signal = "SIGKILL"
+
+
+[[load]]
+id = "none"
+priority = 0
+copies = 0
+
+[[load]]
+id = "p10"
+priority = 10
+copies = 1
+
+[[load]]
+id = "p49"
+priority = 49
+copies = 1
+
+[[rules]]
+id = "stop"                      # the heater is switched off within 50 ms of the fault
+kind = "stop_within"
+limit_ms = 50
+headline = true
+verdict_on_missing = "FAIL"      # declared before any run: no safe state at all in the 0.5 s after the fault is a missed deadline
+
+[[rules]]
+id = "no_false_trip"
+kind = "no_false_stop"
+verdict_on_missing = "INCONCLUSIVE"
+
+[campaign]
+min_trials = 30
+seed = 5
+jitter_grid_us = [1000, 4000, 8000]
+jitter_max_us = 9900
+trial_timeout_s = 22

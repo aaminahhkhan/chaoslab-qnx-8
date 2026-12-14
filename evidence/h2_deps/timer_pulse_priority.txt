@@ -1,0 +1,40 @@
+Timer pulse priority under load on both vCPUs (QNX 8.0 guest, QEMU/KVM inside WSL2, two vCPUs), 2026-12-14. Diagnostic only; no verdict.
+
+Program: diag_timer_gap.c, a thread at SCHED_FIFO 58 with a 5 ms periodic timer pulse; it records the longest gap between pulses over 2 s.
+Load: hog_ms, started together at a shared deadline, 1000 ms each.
+
+Timer pulse created with SIGEV_PULSE_PRIO_INHERIT (as in targets/h1_heater/feeder.c and heater_guard.c):
+  two loads at 9:   worst gap 5.7 ms
+  two loads at 10:  worst gap 1000.1 ms
+  two loads at 11:  worst gap 1004.6 ms
+  two loads at 34:  worst gap 1005.5 ms
+  two loads at 35:  worst gap 1002.2 to 1003.7 ms (several runs)
+  two loads at 36:  worst gap 1005.4 ms
+  two loads at 49:  worst gap 1005.5 ms
+  ONE load at 49:   worst gap 6.2 ms
+  The same stall was seen when the thread also did pread or open/write/close on /dev/shmem, or printf to a file (1003.8 to 1006.0 ms).
+Timer pulse created with an explicit priority of 58 (diag_timer_gap_explicit.c), two loads at 35: worst gap 6.0 ms.
+
+Reading: on this guest a timer pulse created with the inherit flag was not delivered while busy loads at priority 10 or more
+filled both vCPUs, however high the receiving thread's priority; the threshold matches the process manager's worker threads
+at priority 10. With an explicit pulse priority the timer kept its 5 ms period. One run per setting; virtual machine only;
+not tried on the real PC. Cause inside the kernel not established.
+
+Consequences recorded elsewhere:
+- The heater targets (feeder.c, heater_guard.c and their copies) use the inherit flag. Ordinary rules files use one load copy,
+  which leaves a vCPU free, so they are not affected by this; two copies are.
+- The runaway-load runs (evidence/runaway_load) used two copies: the ~1 s stop times there have two possible causes, the guard
+  below the load and this timer stall, and those runs do not separate them.
+- The new dependency-fault targets (targets/h2_deps) set the pulse priority explicitly.
+
+Inversion smoke test (smoke7.sh; guard_inversion.c with explicit pulses, files in /dev/shmem, two loads at 35, feeder killed):
+  no locker, inheritance:          24.0, 24.1, 24.0 ms
+  locker, no inheritance:          24.0, 999.6, 24.0, 22.1, 996.4 ms   (2 of 5 late)
+  locker, inheritance:             20.7, 22.1, 24.0, 22.0, 28.1 ms
+Earlier smoke runs of the same test with inherit-flag timers gave about 1 s in every case, locker or not; that is what led here.
+
+Dependency smoke test (smoke1.sh, smoke4.sh; ordinary heater guard, no load): with a frozen or killed message server, a frozen
+or killed resource manager, a lock held forever, or the feeder's own memory cap used up, the honest feeder let the guard switch
+the heater off (memory: 24.7 ms after the fault), and the lying-heartbeat feeder kept the guard from noticing in every case.
+A first memory design (a helper taking all system memory but 48 MB) left the guest unable to start any process, the harness
+included ("cannot fork ... Not enough memory"), so it was replaced by a cap on the feeder's own address space.

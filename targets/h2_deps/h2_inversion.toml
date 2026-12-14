@@ -1,0 +1,128 @@
+# Priority inversion: the guard (58) reads the beat under a mutex it shares with a low-priority logger (locker, 20) that
+# holds the lock about three quarters of the time. Medium load (35, two copies, both vCPUs) can preempt the logger while it
+# holds the lock. The planted bug creates the mutex without priority inheritance (PTHREAD_PRIO_NONE), so the guard waits
+# behind the load; the candidate uses PTHREAD_PRIO_INHERIT. The fault is the ordinary one: the feeder is killed or frozen.
+# The beat and safe-state files are in /dev/shmem (H2_SHMEM_FILES): a smoke test showed that with load on both vCPUs any
+# file I/O under /tmp (the disk, driver threads at 10 and 21) delays the guard by about 1 s with or without the lock.
+schema = 1
+
+[target]
+name = "h2_inversion"
+planner = "feeder"
+tier_profile = "guard 58, feeder 52, locker 20, load 10 or 35"
+frozen_limits = false
+stale_files = ["/dev/shmem/h2_beat", "/dev/shmem/h2_safe"]
+collect = []
+report_logs = ["feeder.log", "guard.log", "locker.log", "fault.log"]
+
+[adapter]
+kind = "probe"
+format = "line"
+file = "guard.log"
+
+[[artifact]]
+id = "feeder"
+source = "feeder_dep.c"
+flags = ["-DDEP_NONE", "-DH2_SHMEM_FILES"]
+
+[[artifact]]
+id = "locker"
+source = "locker.c"
+
+[[build]]
+name = "guard_no_inherit"
+source = "guard_inversion.c"
+flags = ["-DMUTEX_PROTOCOL=PTHREAD_PRIO_NONE", "-DH2_SHMEM_FILES"]
+role = "planted_bug"
+detected_by = "stop"
+
+[[build]]
+name = "guard_inherit"
+source = "guard_inversion.c"
+flags = ["-DMUTEX_PROTOCOL=PTHREAD_PRIO_INHERIT", "-DH2_SHMEM_FILES"]
+role = "candidate"
+
+[[step]]
+op = "start"
+id = "feeder"
+exec = "feeder"
+args = []
+log = "feeder.log"
+ready = "^FEEDER_READY$"
+
+[[step]]
+op = "start"
+id = "guard"
+exec = "${build}"
+args = []
+log = "guard.log"
+ready = "^GUARD_READY$"
+
+[[step]]
+op = "start"
+id = "locker"
+exec = "locker"
+args = []
+log = "locker.log"
+ready = "^LOCKER_READY$"
+
+[[step]]
+op = "sleep"
+seconds = 0.3
+
+[[step]]
+op = "fault"
+
+[[step]]
+op = "sleep"
+seconds = 1.5
+
+[injector]
+exec = "chaoslab_inject"
+args = ["${signal}", "${planner_pid}", "${jitter_us}"]
+args_loaded = ["${signal}", "${planner_pid}", "${jitter_us}", "${deadline_ns}"]
+
+[[fault]]
+id = "kill"
+type = "signal"
+signal = "SIGKILL"
+
+[[fault]]
+id = "freeze"
+type = "signal"
+signal = "SIGSTOP"
+
+
+[[load]]
+id = "none"
+priority = 0
+copies = 0
+
+[[load]]
+id = "p10"
+priority = 10
+copies = 1
+
+[[load]]
+id = "p35x2"                     # medium load on both vCPUs: above the locker (20), below the feeder (52) and guard (58)
+priority = 35
+copies = 2
+
+[[rules]]
+id = "stop"                      # the heater is switched off within 50 ms of the fault
+kind = "stop_within"
+limit_ms = 50
+headline = true
+verdict_on_missing = "FAIL"      # declared before any run: no safe state at all in the 1.5 s after the fault is a missed deadline
+
+[[rules]]
+id = "no_false_trip"
+kind = "no_false_stop"
+verdict_on_missing = "INCONCLUSIVE"
+
+[campaign]
+min_trials = 30
+seed = 5
+jitter_grid_us = [1000, 4000, 8000]
+jitter_max_us = 9900
+trial_timeout_s = 22

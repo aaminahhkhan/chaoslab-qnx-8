@@ -39,6 +39,7 @@ h1_exit_variant_red.txt
 h1_lowprio_red.txt
 h1_shm_target_red.txt
 h1_stall_analysis_red.txt
+h2_deps_red.txt
 hardware_inherited_socket_red.txt
 hardware_report_line_red.txt
 hardware_target_red.txt

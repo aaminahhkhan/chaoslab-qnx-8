@@ -12,3 +12,5 @@ p49x2  2 copies at 49 (above)          19         19                  0  988.56.
 
 Reading (planted-bug build only, counts of the trials run): with no load, the below-guard control or one copy above the guard, the stop came at about 200 to 234 ms. With two copies above the guard (both vCPUs busy), it came at about 987 to 1025 ms, close to the end of the 1000 ms load: the guard could not run until the load ended. One copy above the guard did not delay it, consistent with the guard running on the other vCPU. This shows that ChaosLab's load can now starve the code under test; it says nothing yet about the fixed build.
 Limits: virtual-machine timing (QEMU/KVM inside WSL2, two unpinned vCPUs); the safe state is a file the guard writes; incomplete run.
+
+Correction added later the same day: the ~1 s stop times have a second possible cause found afterwards. On this guest a timer pulse created with the inherit-priority flag (as in the heater guard) stalls while two loads at priority 10 or more fill both vCPUs, whatever the receiving thread's priority (evidence/h2_deps/timer_pulse_priority.txt). This run does not separate that from the guard being below the load.
