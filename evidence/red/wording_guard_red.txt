@@ -3,28 +3,28 @@ F..
 FAIL: test_no_repository_file_contains_a_banned_word (tests.test_wording_guard.WordingGuardTests.test_no_repository_file_contains_a_banned_word)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/amina/chaoslab-qnx/host/tests/test_wording_guard.py", line 39, in test_no_repository_file_contains_a_banned_word
+  File "REPO/host/tests/test_wording_guard.py", line 41, in test_no_repository_file_contains_a_banned_word
     self.assertEqual(problems, [])
-AssertionError: Lists differ: ['host/tests/test_hp_docs.py:12: judges', [415 chars]ant'] != []
+AssertionError: Lists differ: ['host/tests/test_hp_docs.py:12: word hash[574 chars]ad4'] != []
 
 First list contains 11 additional elements.
 First extra element 0:
-'host/tests/test_hp_docs.py:12: judges'
+'host/tests/test_hp_docs.py:12: word hash 6e9ecebeca'
 
 + []
-- ['host/tests/test_hp_docs.py:12: judges',
--  'host/tests/test_hp_docs.py:12: contest',
--  'host/tests/test_hp_docs.py:12: hackathon',
--  'host/tests/test_hp_docs.py:12: AI',
--  'host/tests/test_hp_docs.py:12: LLM',
--  'host/tests/test_hp_docs.py:49: judges',
--  'host/tests/test_hp_docs.py:50: AI',
--  'host/tests/test_public_wording.py:19: judge-facing',
--  'host/tests/test_rules_init.py:61: ai',
--  'host/tests/test_rules_init.py:61: llm',
--  'host/tests/test_rules_init.py:61: assistant']
+- ['host/tests/test_hp_docs.py:12: word hash 6e9ecebeca',
+-  'host/tests/test_hp_docs.py:12: word hash 5c59d0c160',
+-  'host/tests/test_hp_docs.py:12: word hash a56f3dbc30',
+-  'host/tests/test_hp_docs.py:12: word hash 32e83e92d4',
+-  'host/tests/test_hp_docs.py:12: word hash 487b91042c',
+-  'host/tests/test_hp_docs.py:49: word hash 6e9ecebeca',
+-  'host/tests/test_hp_docs.py:50: word hash 32e83e92d4',
+-  'host/tests/test_public_wording.py:19: word hash 88b8aef491',
+-  'host/tests/test_rules_init.py:61: word hash 32e83e92d4',
+-  'host/tests/test_rules_init.py:61: word hash 487b91042c',
+-  'host/tests/test_rules_init.py:61: word hash a39a7ffad4']
 
 ----------------------------------------------------------------------
-Ran 3 tests in 1.095s
+Ran 3 tests in 0.516s
 
 FAILED (failures=1)

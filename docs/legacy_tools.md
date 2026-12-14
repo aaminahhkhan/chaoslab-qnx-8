@@ -111,7 +111,7 @@ The historical measurements below belong to earlier build profiles and earlier b
 
 | Experiment | Observation |
 |---|---|
-| Original motor under CPU contention | Still RUNNING through a **14,371.781 ms** command gap, with zero recorded STOPs. Counterexample file `counterexample_starvation.json` (in the original local run folder, which is not tracked in this repository) |
+| Original motor under CPU contention | Still RUNNING through a **14,371.781 ms** command gap, with zero recorded STOPs. Counterexample file `results/runs/r2_v2_marked_load49_01/counterexample_starvation.json` |
 | Watchdog V1 under contention | A shorter interruption caused a **151.042 ms** STOP delay, exceeding the 50 ms comparison limit. |
 | Watchdog V2, short contention pulse | A **170.686 ms** command gap produced one STOP **38.031 ms** after the last command. |
 | Watchdog V2, traced run without injected faults | A **53.652 ms** command gap produced an unexpected STOP **53.170 ms** after the last command. |

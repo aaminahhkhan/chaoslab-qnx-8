@@ -21,6 +21,16 @@ Status: results come from a QNX 8.0 guest in QEMU/KVM and from one real HP deskt
 
 **Where to look.** The idea and a worked use case: [docs/use_case_actuator.md](docs/use_case_actuator.md) and [docs/impact-case.md](docs/impact-case.md). Why a verdict can be trusted, and what it does not mean: [docs/why-trust-these-results.md](docs/why-trust-these-results.md). One-page summary with a table that ties each number to its file: [docs/summary.md](docs/summary.md). The limits and an attack on the project's own claims: `evidence/redteam_review.md`. Index of the evidence folders: [evidence/README.md](evidence/README.md).
 
+## What was measured
+
+Counts and their sources. A PASS means no violation was seen in the trials run, not proof.
+
+- **Real PC, nav/motor** (`evidence/hardware/HP_REAL_HARDWARE.md`), 30 trials per build: the planted bug was detected 30 of 30, and the fixed build had no violation seen in 30 (stop at most 30 ms against the 50 ms limit).
+- **Real PC, heater**, 30 trials per build: the planted bug was detected 30 of 30 in the first run but 29 of 30 in the repeat (one planted bug MISSED), and the fixed build false-tripped 2 of 30 and then 3 of 30 (5 of 60 over those two runs).
+- **Cause of the PC's false trips and the miss** (probably, not proven): stalled writes to the USB stick. With the beat file on the stick the fixed build false-tripped in 8 of 90 trials over three runs, and with the file in memory in 0 of 90 over three runs. That strongly supports the stick cause but does not prove it. A run that logged stalls was mixed: each false trip had a stall in its own trial, but two stalls of 25 ms or more caused no false trip, and it also had one unexplained stop of 50.16 ms against the 50 ms limit.
+- **The PC's clock** was checked against the PC's own real-time clock chip and agrees with it to within about 0.3 percent, so times printed from the PC can be read as real time to within that. An earlier probe seemed to show the PC clock running slow; that was wrong, because the laptop's own monotonic clock, used as the reference, runs about 6 percent fast. The laptop's clock is not used for any verdict. Its effect on the VM's timing is not measured, so VM times keep the caveat in "Honest limits".
+- **Long VM soak** (`evidence/soak/summary.txt`), 800 heater trials: the planted bug was detected 400 of 400, and the fixed build false-tripped once in 400 (cause not established). A repeat with the same seed on the same VM had 5 failing fixed-build trials in 400 (2 late stops and 3 false trips; cause not established; `evidence/soak/repeat_a_summary.txt`). A second repeat (seed 6) was cut short by a guest kernel panic twice, at the same place in the kernel's process manager while a trial's feeder was starting, with no verdict (`evidence/soak/repeat_b_guest_crash.txt`, `evidence/soak/repeat_b2_guest_crash.txt`). So the VM soak shows the fixed heater build is not clean on this VM.
+
 ## Test your own process in ten steps
 
 No QNX needed to check a saved run: `./chaoslab view evidence/bundle/h1_bundle.tar --text` verifies and prints it, and `./chaoslab view evidence/blind/blind_bundle.tar --text` does the same for the blind target.
@@ -180,16 +190,6 @@ The command exits with exit code 0 when every selected build passes, exit code 1
 
 `report.md` lists the target, the rules file hash, the adapter level, per-build counts with bounds, every inconclusive trial, and states that each ledger row was re-derived from the raw logs and that `results.jsonl` matches the hash recorded at the end of the run. The counterexample is a failing trial of the buggy build with its candidate twin; the replay reruns that scenario and the timeline draws both side by side with the replay count.
 
-## What was measured
-
-Counts and their sources. A PASS means no violation was seen in the trials run, not proof.
-
-- **Real PC, nav/motor** (`evidence/hardware/HP_REAL_HARDWARE.md`), 30 trials per build: the planted bug was detected 30 of 30, and the fixed build had no violation seen in 30 (stop at most 30 ms against the 50 ms limit).
-- **Real PC, heater**, 30 trials per build: the planted bug was detected 30 of 30 in the first run but 29 of 30 in the repeat (one planted bug MISSED), and the fixed build false-tripped 2 of 30 and then 3 of 30 (5 of 60 over those two runs).
-- **Cause of the PC's false trips and the miss** (probably, not proven): stalled writes to the USB stick. With the beat file on the stick the fixed build false-tripped in 8 of 90 trials over three runs, and with the file in memory in 0 of 90 over three runs. That strongly supports the stick cause but does not prove it. A run that logged stalls was mixed: each false trip had a stall in its own trial, but two stalls of 25 ms or more caused no false trip, and it also had one unexplained stop of 50.16 ms against the 50 ms limit.
-- **The PC's clock** was checked against the PC's own real-time clock chip and agrees with it to within about 0.3 percent, so times printed from the PC can be read as real time to within that. An earlier probe seemed to show the PC clock running slow; that was wrong, because the laptop's own monotonic clock, used as the reference, runs about 6 percent fast. The laptop's clock is not used for any verdict. Its effect on the VM's timing is not measured, so VM times keep the caveat in "Honest limits".
-- **Long VM soak** (`evidence/soak/summary.txt`), 800 heater trials: the planted bug was detected 400 of 400, and the fixed build false-tripped once in 400 (cause not established). A repeat with the same seed on the same VM had 5 failing fixed-build trials in 400 (2 late stops and 3 false trips; cause not established; `evidence/soak/repeat_a_summary.txt`). A second repeat (seed 6) was cut short by a guest kernel panic twice, at the same place in the kernel's process manager while a trial's feeder was starting, with no verdict (`evidence/soak/repeat_b_guest_crash.txt`, `evidence/soak/repeat_b2_guest_crash.txt`). So the VM soak shows the fixed heater build is not clean on this VM.
-
 ## Older phase tools
 
 The earlier nav/motor phase tools (original crash comparison, Watchdog V2 checks, timed matrix and historical results) are kept for the record in [docs/legacy_tools.md](docs/legacy_tools.md). They hard-code the nav/motor programs; the rules-file path above is the supported way to use ChaosLab.
@@ -198,6 +198,7 @@ The earlier nav/motor phase tools (original crash comparison, Watchdog V2 checks
 
 - `host/` contains the Python rules loader, scenario runner, adapters, verdict and report code, the evidence viewer and the host tests.
 - `target/` contains the C programs that run on the QNX guest; `targets/` holds the rules files and example programs.
-- `scripts/` contains the build, deploy, SSH helper, and manual stop-test scripts.
+- `scripts/` contains the build, deploy, SSH helper, check and guest-test scripts (see `scripts/README.md`).
+- `docs/` holds the use case, impact case, trust page and summary; `evidence/` holds the saved runs and checks (see `evidence/README.md`); `spec/limits.toml` holds the frozen limits.
 
 [MIT License](LICENSE)

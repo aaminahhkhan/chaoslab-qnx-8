@@ -25,6 +25,8 @@ def repo_files():
 
 
 class WordingGuardTests(unittest.TestCase):
+    maxDiff = None
+
     def test_no_repository_file_contains_a_banned_word(self):
         problems = []
         for name in repo_files():
@@ -35,7 +37,7 @@ class WordingGuardTests(unittest.TestCase):
                 text = path.read_bytes().decode("utf-8")
             except UnicodeDecodeError:
                 continue
-            problems += [f"{name}:{number}: {token}" for number, token in wording_guard.flagged(text)]
+            problems += [f"{name}:{number}: word hash {wording_guard.digest(token)[:10]}" for number, token in wording_guard.flagged(text)]   # the word itself is never printed
         self.assertEqual(problems, [])
 
     def test_the_scanner_flags_a_word_from_its_extra_list(self):          # negative control with a neutral word

@@ -1,0 +1,20 @@
+F
+======================================================================
+FAIL: test_no_home_folder_of_one_user_in_shipped_files (tests.test_no_machine_paths.MachinePathTests.test_no_home_folder_of_one_user_in_shipped_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/amina/chaoslab-qnx/host/tests/test_no_machine_paths.py", line 29, in test_no_home_folder_of_one_user_in_shipped_files
+    self.assertEqual(hits, [])
+AssertionError: Lists differ: ['scripts/fingerprint.ps1:5'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'scripts/fingerprint.ps1:5'
+
+- ['scripts/fingerprint.ps1:5']
++ []
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=1)

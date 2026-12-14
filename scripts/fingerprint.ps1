@@ -2,7 +2,7 @@ param(
     [Parameter(Mandatory)][string]$Out,
     [Parameter(Mandatory)][int]$QemuPid,
     [string]$Distro = 'Ubuntu-24.04',
-    [string]$WslRepo = '/home/amina/chaoslab-qnx'
+    [Parameter(Mandatory)][string]$WslRepo
 )
 $ErrorActionPreference = 'Stop'
 $target = New-Item -Path $Out -ItemType File -ErrorAction Stop
