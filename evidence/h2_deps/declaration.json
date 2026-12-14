@@ -1,0 +1,20 @@
+{
+  "declared_before_the_runs": true,
+  "declared_at_utc": "2026-12-14T07:24:17Z",
+  "commit_of_the_code": "113cc17",
+  "question": "Does ChaosLab catch a planted bug and pass the honest build for five fault types it could not express before: a hung message server, a stuck resource manager, a lock held forever by a hung owner, a memory leak that uses up the process's own cap, and priority inversion?",
+  "runs": [
+    {"name": "ipc",       "command": "./chaoslab run --suite safety --target targets/h2_deps/h2_ipc.toml --seed 41 --cases 30 --out results/runs/h2_ipc"},
+    {"name": "rm",        "command": "./chaoslab run --suite safety --target targets/h2_deps/h2_rm.toml --seed 42 --cases 30 --out results/runs/h2_rm"},
+    {"name": "lock",      "command": "./chaoslab run --suite safety --target targets/h2_deps/h2_lock.toml --seed 43 --cases 30 --out results/runs/h2_lock"},
+    {"name": "mem",       "command": "./chaoslab run --suite safety --target targets/h2_deps/h2_mem.toml --seed 44 --cases 30 --out results/runs/h2_mem"},
+    {"name": "inversion", "command": "./chaoslab run --suite safety --target targets/h2_deps/h2_inversion.toml --seed 45 --cases 30 --out results/runs/h2_inversion"}
+  ],
+  "why_30": "min_trials in each rules file; the smallest count that can give PASS. Kept small because the guest kernel has panicked six times during trial start-up.",
+  "expected_before_the_runs": {
+    "ipc, rm, lock, mem": "Planted bug (lying heartbeat): FAIL, the guard never switches the heater off, and the stop rule counts a missing stop as FAIL (declared in the rules files before any run). Honest feeder: stop within 50 ms in every trial, so PASS, unless something else intervenes.",
+    "inversion": "Planted bug (mutex without inheritance): FAIL in some of the trials with two loads at 35 (the smoke test had 2 of 5 late), PASS otherwise; one FAIL decides the build. Candidate (inheritance): PASS."
+  },
+  "reading": "Each run's own verdict and counts, as recorded; no trial dropped or retried. If the guest panics, that run is reported as incomplete with no verdict and is not retried; the guest is reset once through QMP system_reset and the next declared run starts (a different run, not a retry).",
+  "limits": "Virtual-machine timing (QEMU/KVM inside WSL2, two unpinned vCPUs). The four dependency targets use the unchanged heater guard, whose timer pulse uses the inherit-priority flag; their loads are one copy, which leaves a vCPU free (evidence/h2_deps/timer_pulse_priority.txt). The safe state is a file write. spec/limits.toml is not used or changed."
+}
